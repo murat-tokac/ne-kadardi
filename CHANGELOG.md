@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.163.16] - 2026-12-18
+### Added
+- Yakıt geçmişi 2010-2015: benzin (2010'dan), motorin (2011 Temmuz'dan) ve otogaz (2013'ten) için Ocak ve Temmuz fiyatları, İstanbul Avrupa Yakası. Kaynak Petrol Ofisi ve Aygaz fiyat arşivleri (tek dağıtıcı; 2016 sonrası EPDK ortalamasıyla en çok 2 kuruş fark).
+
 ## [0.163.15] - 2026-12-18
 ### Fixed
 - Fiyat kutusunda "4." yazıp geri silince 4 de siliniyordu; artık yalnız nokta siliniyor (binlik noktası eskisi gibi).
