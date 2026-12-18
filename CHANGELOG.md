@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.163.15] - 2026-12-18
+### Fixed
+- Fiyat kutusunda "4." yazıp geri silince 4 de siliniyordu; artık yalnız nokta siliniyor (binlik noktası eskisi gibi).
+- Yeni sürüm yüklenince başka uygulamaya geçip dönen oyuncunun sorusu, sonucu ya da arşivi siliniyordu; sayfa artık yalnız menüdeyken yenileniyor.
+- Arşivde "Bu üründen bir soru çöz" aslında aynı kategoriden başka ürün soruyordu; düğme artık "Benzer bir üründen soru çöz".
+- Arşiv dosyası yüklenemezse boş ekran yerine "Yeniden dene" çıkıyor. Klavyeyle oynarken ilk soruda ve Günün Fişi penceresinden arşive geçerken odak kaybolmuyor; tanıtım bitmeden görünmeyen düğmelere basılamıyor.
+- Paylaşım resminde uzun "Güncel" etiketi fiyatla üst üste binmiyor; maaş gibi tutarlarda "Yıllar içinde tutarı", yeni modelli ürünlerde ekrandaki gibi "Aradaki fark". "Metni kopyala" telefonda paylaşım menüsü açmak yerine kopyalıyor.
+- İlk ziyarette tanıtım, dokunuştan önce ses motorunu açıp sayfayı ~0,6 sn donduruyordu; yükleme sırasında alt bilgi kayıyordu.
+
 ## [0.163.14] - 2026-12-18
 ### Changed
 - Gram altın, çeyrek altın ve gram gümüşe Kasım 2026 değeri eklendi; benzin, motorin ve otogaz 18 Aralık 2026 EPDK fiyatına güncellendi.
