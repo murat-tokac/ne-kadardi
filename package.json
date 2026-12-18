@@ -1,6 +1,6 @@
 {
   "name": "ne-kadardi",
-  "version": "0.163.13",
+  "version": "0.163.14",
   "private": true,
   "description": "A static browser game: guess past prices in Turkey, compare with today.",
   "type": "module",
