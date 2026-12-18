@@ -384,6 +384,8 @@ function nextQuestion(productId = null, date = null, { excludeDate = null, exclu
   // Not on the visit's first question: a phone keyboard would pop up over the product before
   // the player has even read it. Afterwards the player is typing anyway.
   if (state.questionsShown++ > 0) $('guess-input').focus();
+  // The button that started it is now hidden; move focus to the question without opening the keyboard.
+  else rescueFocus();
 }
 
 let lastScoredQuestion = null;
@@ -1076,6 +1078,21 @@ async function renderTimelineScreen(focusProductId = null) {
     mod = await loadArchiveUi();
   } catch (err) {
     console.warn('Arşiv yüklenemedi', err);
+    // archive-ui.js itself is missing, so its own error box is not available: draw a minimal one here.
+    if (!$('timeline-screen').hidden && !$('archive-error')) {
+      const box = document.createElement('div');
+      box.id = 'archive-error';
+      box.setAttribute('role', 'alert');
+      const msg = document.createElement('p');
+      msg.textContent = 'Arşiv yüklenemedi. İnternet bağlantını kontrol edip yeniden dene.';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'picker-chip';
+      btn.textContent = 'Yeniden dene';
+      btn.addEventListener('click', () => { box.remove(); renderTimelineScreen(focusProductId); });
+      box.append(msg, btn);
+      $('timeline-screen').querySelector('.timeline-header').after(box);
+    }
     return;
   }
   // On a slow first load the player may have pressed Back meanwhile; do not pull the archive over the menu.
@@ -1321,7 +1338,7 @@ function rescueFocus({ includeBody = false, within = null } = {}) {
   const lost = !document.activeElement
     || (includeBody && document.activeElement === document.body)
     || Boolean(within?.contains(document.activeElement))
-    || Boolean(document.activeElement.closest('[hidden]'));
+    || Boolean(document.activeElement.closest('[hidden], dialog:not([open])'));
   if (!lost) return;
   // The result screen has no heading; its receipt is the natural place to continue.
   const heading = document.querySelector('main > section:not([hidden]) h2')
@@ -1537,8 +1554,9 @@ async function init() {
       const el = e.target;
       let before = el.value;
       let caret = el.selectionStart ?? before.length;
-      // Backspace over a "." would otherwise just get the dot re-inserted: take the digit before it instead.
-      if (e.inputType === 'deleteContentBackward' && caret > 0 && guessPrev.length === before.length + 1 && guessPrev[caret] === '.') {
+      // Backspace over a thousands "." would otherwise just get the dot re-inserted: take the digit before it
+      // instead. A trailing or decimal dot ("4.", "4.5") is simply deleted.
+      if (e.inputType === 'deleteContentBackward' && caret > 0 && guessPrev.length === before.length + 1 && /^\.\d{3}(?!\d)/.test(guessPrev.slice(caret))) {
         before = before.slice(0, caret - 1) + before.slice(caret);
         caret -= 1;
       }
@@ -1686,7 +1704,8 @@ function registerServiceWorker() {
     location.reload();
   };
   const reloadIfHidden = () => {
-    if (document.visibilityState !== 'hidden') return;
+    // A question, result or pinned archive lives in memory: reload only from the menu, like hashchange below.
+    if (document.visibilityState !== 'hidden' || (location.hash && location.hash !== '#')) return;
     reloadOnce();
   };
   navigator.serviceWorker.addEventListener('controllerchange', () => {

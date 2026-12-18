@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.163.15] - 2026-12-18
+### Fixed
+- Fiyat kutusunda "4." yazıp geri silince 4 de siliniyordu; artık yalnız nokta siliniyor (binlik noktası eskisi gibi).
+- Yeni sürüm yüklenince başka uygulamaya geçip dönen oyuncunun sorusu, sonucu ya da arşivi siliniyordu; sayfa artık yalnız menüdeyken yenileniyor.
+- Arşivde "Bu üründen bir soru çöz" aslında aynı kategoriden başka ürün soruyordu; düğme artık "Benzer bir üründen soru çöz".
+- Arşiv dosyası yüklenemezse boş ekran yerine "Yeniden dene" çıkıyor. Klavyeyle oynarken ilk soruda ve Günün Fişi penceresinden arşive geçerken odak kaybolmuyor; tanıtım bitmeden görünmeyen düğmelere basılamıyor.
+- Paylaşım resminde uzun "Güncel" etiketi fiyatla üst üste binmiyor; maaş gibi tutarlarda "Yıllar içinde tutarı", yeni modelli ürünlerde ekrandaki gibi "Aradaki fark". "Metni kopyala" telefonda paylaşım menüsü açmak yerine kopyalıyor.
+- İlk ziyarette tanıtım, dokunuştan önce ses motorunu açıp sayfayı ~0,6 sn donduruyordu; yükleme sırasında alt bilgi kayıyordu.
+
+## [0.163.14] - 2026-12-18
+### Changed
+- Gram altın, çeyrek altın ve gram gümüşe Kasım 2026 değeri eklendi; benzin, motorin ve otogaz 18 Aralık 2026 EPDK fiyatına güncellendi.
+- Dolar, euro, sterlin ve bitcoin 17 Aralık 2026 değerine; İSKİ suyu Aralık 2026 tarifesine güncellendi.
+
+## [0.163.13] - 2026-12-18
+### Changed
+- Amazon Prime aylık ücreti 8 Aralık 2026 zammıyla 99,90 TL; Marlboro 13 Aralık 2026 zammıyla 130 TL.
+
 ## [0.163.12] - 2026-12-10
 ### Changed
 - Daha anlaşılır yazılar: arşivde "Kırmızı yazı: o tarihten bugüne değişim", "Bu üründen bir soru çöz", paylaşımda "Fişin resmi telefonunda kalsın", ikinci ipucunda "puanın toplam %40 düşer".

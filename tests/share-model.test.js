@@ -91,6 +91,51 @@ test('buildShareImageModel handles taxLine and keeps contextLine separate', () =
   assert.equal(modelOnlyTax.taxLine, 'Vergi payı: yaklaşık %51 (₺33.000)');
 });
 
+test('buildShareImageModel sets chartCaption by product kind', () => {
+  const r = { guess: 100, score: 100, direction: 'exact', factor: 1 };
+  const amountModel = buildShareImageModel(
+    { productId: 'asgari-ucret', date: '2015-01', name: 'Asgari ücret', unit: 'Aylık net', price: 949, current: null },
+    r,
+  );
+  assert.equal(amountModel.chartCaption, 'Yıllar içinde tutarı');
+
+  const priceModel = buildShareImageModel(
+    { productId: 'ekmek', date: '2015-01', name: 'Ekmek', unit: '250 gram', price: 1, current: null },
+    r,
+  );
+  assert.equal(priceModel.chartCaption, 'Yıllar içinde fiyatı');
+});
+
+test('buildShareImageModel matches on-screen increaseLabel and wording for labeled current models', () => {
+  const r = { guess: 5000, score: 100, direction: 'exact', factor: 1 };
+
+  const labeledHigh = buildShareImageModel({
+    productId: 'iphone', date: '2019-10', name: 'Yeni iPhone', label: 'iPhone 11', unit: '1 adet', price: 7299,
+    current: { date: '2025-09', price: 77999, label: 'En yeni iPhone 17' },
+  }, r);
+  assert.equal(labeledHigh.increaseLabel, 'Aradaki fark');
+  assert.equal(labeledHigh.increase, '10,7 kat pahalı');
+
+  const labeledLow = buildShareImageModel({
+    productId: 'iphone', date: '2024-09', name: 'Yeni iPhone', label: 'iPhone 16', unit: '1 adet', price: 64999,
+    current: { date: '2025-09', price: 77999, label: 'En yeni iPhone 17' },
+  }, r);
+  assert.equal(labeledLow.increaseLabel, 'Aradaki fark');
+  assert.equal(labeledLow.increase, '%20 arttı');
+
+  const unlabeled = buildShareImageModel({
+    productId: 'ekmek', date: '2015-01', name: 'Ekmek', unit: '1 adet', price: 1,
+    current: { date: '2026-10', price: 10 },
+  }, r);
+  assert.equal(unlabeled.increaseLabel, 'Değişim');
+  assert.equal(unlabeled.increase, '10 katına çıktı');
+
+  const noCurrent = buildShareImageModel({
+    productId: 'ekmek', date: '2015-01', name: 'Ekmek', unit: '1 adet', price: 1, current: null,
+  }, r);
+  assert.equal(noCurrent.increaseLabel, null);
+});
+
 
 test('a model-named question leads with the model and says what it is', () => {
   assert.equal(questionTitle({ productId: 'airpods', name: 'AirPods kablosuz kulaklık (temel model)', label: 'AirPods 5' }), 'AirPods 5 (kablosuz kulaklık, temel model)');

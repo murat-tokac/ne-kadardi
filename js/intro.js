@@ -68,10 +68,13 @@ export function playIntro(dialogEl, rows, { sound = null } = {}) {
   ensureStage(dialogEl, list, fromYear, toYear);
 
   const stage = dialogEl.querySelector('.intro-stage');
+  const finalEl = dialogEl.querySelector('.intro-final');
   const skipBtn = dialogEl.querySelector('#intro-skip');
   const playBtn = dialogEl.querySelector('#intro-play');
   const yearValue = dialogEl.querySelector('.intro-year-value');
   const priceEls = [...dialogEl.querySelectorAll('.intro-row-price')];
+  // Keep invisible CTA buttons out of tab order and activation until the animation ends.
+  if (finalEl) finalEl.inert = true;
 
   const timers = [];
   let rafId = null;
@@ -113,6 +116,7 @@ export function playIntro(dialogEl, rows, { sound = null } = {}) {
     if (finished) {
       clearScheduled();
       cleanupListeners();
+      if (finalEl) finalEl.inert = false;
       return;
     }
     finished = true;
@@ -131,6 +135,7 @@ export function playIntro(dialogEl, rows, { sound = null } = {}) {
     });
     stage?.classList.remove('is-running', 'shake');
     stage?.classList.add('is-printed', 'is-stamped', 'is-done');
+    if (finalEl) finalEl.inert = false;
     if (skipBtn) skipBtn.hidden = true;
     if (moveFocus) playBtn?.focus?.({ preventScroll: true });
   }

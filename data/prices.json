@@ -18,14 +18,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-10",
-        "price": 6522.77,
+        "date": "2026-11",
+        "price": 6186.55,
         "status": "verified",
-        "note": "Türetilmiş değer (piyasa değeri, kuyumcu satış fiyatı değildir): Dünya Bankası Pink Sheet'te 2026-10 ayı altın fiyatı (günlük kurların ortalaması; Haziran 2025'ten önce Londra öğleden sonra fiksingi %99,5, sonrası spot) 4105 $/troy ons, ÷ 31,1034768 (gram/ons) × TCMB döviz satış kurunun o ayki ortalaması 49.4229 TL (20 iş günü). Sonuç iki ondalığa yuvarlandı.",
+        "note": "Türetilmiş değer (piyasa değeri, kuyumcu satış fiyatı değildir): Dünya Bankası Pink Sheet'te 2026-11 ayı altın fiyatı (günlük kurların ortalaması; Haziran 2025'ten önce Londra öğleden sonra fiksingi %99,5, sonrası spot) 3821 $/troy ons, ÷ 31,1034768 (gram/ons) × TCMB döviz satış kurunun o ayki ortalaması 50.3594 TL (21 iş günü). Sonuç iki ondalığa yuvarlandı.",
         "source": {
-          "title": "Dünya Bankası Pink Sheet (altın, aylık ortalama) ve TCMB Gösterge Niteliğindeki Döviz Kurları, 2026-10",
+          "title": "Dünya Bankası Pink Sheet (altın, aylık ortalama) ve TCMB Gösterge Niteliğindeki Döviz Kurları, 2026-11",
           "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
-          "accessed": "2026-11-05",
+          "accessed": "2026-12-18",
           "kind": "derived"
         }
       },
@@ -437,6 +437,18 @@
             "accessed": "2026-10-22",
             "kind": "derived"
           }
+        },
+        {
+          "date": "2026-10",
+          "price": 6522.77,
+          "status": "verified",
+          "note": "Türetilmiş değer (piyasa değeri, kuyumcu satış fiyatı değildir): Dünya Bankası Pink Sheet'te 2026-10 ayı altın fiyatı (günlük kurların ortalaması; Haziran 2025'ten önce Londra öğleden sonra fiksingi %99,5, sonrası spot) 4105 $/troy ons, ÷ 31,1034768 (gram/ons) × TCMB döviz satış kurunun o ayki ortalaması 49.4229 TL (20 iş günü). Sonuç iki ondalığa yuvarlandı.",
+          "source": {
+            "title": "Dünya Bankası Pink Sheet (altın, aylık ortalama) ve TCMB Gösterge Niteliğindeki Döviz Kurları, 2026-10",
+            "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+            "accessed": "2026-11-05",
+            "kind": "derived"
+          }
         }
       ]
     },
@@ -451,14 +463,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-12-09",
-        "price": 51.0695,
+        "date": "2026-12-17",
+        "price": 51.3053,
         "status": "verified",
         "note": "TCMB döviz satış, o günkü gösterge kuru",
         "source": {
-          "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 09.12.2026",
-          "url": "https://www.tcmb.gov.tr/kurlar/202612/09122026.xml",
-          "accessed": "2026-12-10",
+          "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 17.12.2026",
+          "url": "https://www.tcmb.gov.tr/kurlar/202612/17122026.xml",
+          "accessed": "2026-12-18",
           "kind": "official"
         }
       },
@@ -870,6 +882,18 @@
             "accessed": "2026-10-22",
             "kind": "official"
           }
+        },
+        {
+          "date": "2026-12-09",
+          "price": 51.0695,
+          "status": "verified",
+          "note": "TCMB döviz satış, o günkü gösterge kuru",
+          "source": {
+            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 09.12.2026",
+            "url": "https://www.tcmb.gov.tr/kurlar/202612/09122026.xml",
+            "accessed": "2026-12-10",
+            "kind": "official"
+          }
         }
       ]
     },
@@ -885,14 +909,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-11",
-        "price": 71.1875,
+        "date": "2026-12",
+        "price": 74.93375,
         "status": "verified",
-        "note": "EPDK günlük bülten, 18.11.2026: standart satır (\"(Diğer)\" satırı değil). İstanbul Avrupa Yakası bayileri için dağıtıcıların beyan ettiği fiyatların ortalaması, vergiler dahil. Fiyat o güne aittir, aylık ortalama değildir.",
+        "note": "EPDK günlük bülten, 18.12.2026: standart satır (\"(Diğer)\" satırı değil). İstanbul Avrupa Yakası bayileri için dağıtıcıların beyan ettiği fiyatların ortalaması, vergiler dahil. Fiyat o güne aittir, aylık ortalama değildir.",
         "source": {
-          "title": "EPDK Petrol Piyasası Bayi Satış Fiyatı Bülteni, 18.11.2026",
+          "title": "EPDK Petrol Piyasası Bayi Satış Fiyatı Bülteni, 18.12.2026",
           "url": "https://bildirim.epdk.gov.tr/bildirim-portal/faces/pages/tarife/petrol/yonetim/bultenSorgula.xhtml",
-          "accessed": "2026-11-18",
+          "accessed": "2026-12-18",
           "kind": "official"
         }
       },
@@ -1304,6 +1328,18 @@
             "accessed": "2026-10-22",
             "kind": "official"
           }
+        },
+        {
+          "date": "2026-11",
+          "price": 71.1875,
+          "status": "verified",
+          "note": "EPDK günlük bülten, 18.11.2026: standart satır (\"(Diğer)\" satırı değil). İstanbul Avrupa Yakası bayileri için dağıtıcıların beyan ettiği fiyatların ortalaması, vergiler dahil. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "EPDK Petrol Piyasası Bayi Satış Fiyatı Bülteni, 18.11.2026",
+            "url": "https://bildirim.epdk.gov.tr/bildirim-portal/faces/pages/tarife/petrol/yonetim/bultenSorgula.xhtml",
+            "accessed": "2026-11-18",
+            "kind": "official"
+          }
         }
       ]
     },
@@ -1319,14 +1355,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-11",
-        "price": 95.24625,
+        "date": "2026-12",
+        "price": 85.93375,
         "status": "verified",
-        "note": "EPDK günlük bülten, 18.11.2026: standart satır (\"(Diğer)\" satırı değil). İstanbul Avrupa Yakası bayileri için dağıtıcıların beyan ettiği fiyatların ortalaması, vergiler dahil. Fiyat o güne aittir, aylık ortalama değildir.",
+        "note": "EPDK günlük bülten, 18.12.2026: standart satır (\"(Diğer)\" satırı değil). İstanbul Avrupa Yakası bayileri için dağıtıcıların beyan ettiği fiyatların ortalaması, vergiler dahil. Fiyat o güne aittir, aylık ortalama değildir.",
         "source": {
-          "title": "EPDK Petrol Piyasası Bayi Satış Fiyatı Bülteni, 18.11.2026",
+          "title": "EPDK Petrol Piyasası Bayi Satış Fiyatı Bülteni, 18.12.2026",
           "url": "https://bildirim.epdk.gov.tr/bildirim-portal/faces/pages/tarife/petrol/yonetim/bultenSorgula.xhtml",
-          "accessed": "2026-11-18",
+          "accessed": "2026-12-18",
           "kind": "official"
         }
       },
@@ -1702,6 +1738,18 @@
             "accessed": "2026-10-22",
             "kind": "official"
           }
+        },
+        {
+          "date": "2026-11",
+          "price": 95.24625,
+          "status": "verified",
+          "note": "EPDK günlük bülten, 18.11.2026: standart satır (\"(Diğer)\" satırı değil). İstanbul Avrupa Yakası bayileri için dağıtıcıların beyan ettiği fiyatların ortalaması, vergiler dahil. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "EPDK Petrol Piyasası Bayi Satış Fiyatı Bülteni, 18.11.2026",
+            "url": "https://bildirim.epdk.gov.tr/bildirim-portal/faces/pages/tarife/petrol/yonetim/bultenSorgula.xhtml",
+            "accessed": "2026-11-18",
+            "kind": "official"
+          }
         }
       ]
     },
@@ -1717,14 +1765,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-11",
-        "price": 51.68375,
+        "date": "2026-12",
+        "price": 47.55875,
         "status": "verified",
-        "note": "EPDK LPG günlük bülten, 17.11.2026: 'Otogaz' satırı. İstanbul Avrupa Yakası bayileri için dağıtıcıların beyan ettiği fiyatların ortalaması, vergiler dahil. Fiyat o güne aittir, aylık ortalama değildir.",
+        "note": "EPDK LPG günlük bülten, 18.12.2026: 'Otogaz' satırı. İstanbul Avrupa Yakası bayileri için dağıtıcıların beyan ettiği fiyatların ortalaması, vergiler dahil. Fiyat o güne aittir, aylık ortalama değildir.",
         "source": {
-          "title": "EPDK LPG Piyasası Bayi Satış Fiyatı Bülteni, 17.11.2026",
+          "title": "EPDK LPG Piyasası Bayi Satış Fiyatı Bülteni, 18.12.2026",
           "url": "https://bildirim.epdk.gov.tr/bildirim-portal/faces/pages/tarife/lpg/yonetim/bultenSorgula.xhtml",
-          "accessed": "2026-11-18",
+          "accessed": "2026-12-18",
           "kind": "official"
         }
       },
@@ -2062,6 +2110,18 @@
             "title": "EPDK LPG Piyasası Bayi Satış Fiyatı Bülteni, 01.07.2026",
             "url": "https://bildirim.epdk.gov.tr/bildirim-portal/faces/pages/tarife/lpg/yonetim/bultenSorgula.xhtml",
             "accessed": "2026-10-22",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2026-11",
+          "price": 51.68375,
+          "status": "verified",
+          "note": "EPDK LPG günlük bülten, 17.11.2026: 'Otogaz' satırı. İstanbul Avrupa Yakası bayileri için dağıtıcıların beyan ettiği fiyatların ortalaması, vergiler dahil. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "EPDK LPG Piyasası Bayi Satış Fiyatı Bülteni, 17.11.2026",
+            "url": "https://bildirim.epdk.gov.tr/bildirim-portal/faces/pages/tarife/lpg/yonetim/bultenSorgula.xhtml",
+            "accessed": "2026-11-18",
             "kind": "official"
           }
         }
@@ -3475,14 +3535,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-12-09",
-        "price": 55.4861,
+        "date": "2026-12-17",
+        "price": 54.8634,
         "status": "verified",
         "note": "TCMB döviz satış, o günkü gösterge kuru",
         "source": {
-          "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 09.12.2026",
-          "url": "https://www.tcmb.gov.tr/kurlar/202612/09122026.xml",
-          "accessed": "2026-12-10",
+          "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 17.12.2026",
+          "url": "https://www.tcmb.gov.tr/kurlar/202612/17122026.xml",
+          "accessed": "2026-12-18",
           "kind": "official"
         }
       },
@@ -3894,6 +3954,18 @@
             "accessed": "2026-10-22",
             "kind": "official"
           }
+        },
+        {
+          "date": "2026-12-09",
+          "price": 55.4861,
+          "status": "verified",
+          "note": "TCMB döviz satış, o günkü gösterge kuru",
+          "source": {
+            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 09.12.2026",
+            "url": "https://www.tcmb.gov.tr/kurlar/202612/09122026.xml",
+            "accessed": "2026-12-10",
+            "kind": "official"
+          }
         }
       ]
     },
@@ -3909,14 +3981,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-12-09",
-        "price": 66.6203,
+        "date": "2026-12-17",
+        "price": 65.6642,
         "status": "verified",
         "note": "TCMB döviz satış, o günkü gösterge kuru",
         "source": {
-          "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 09.12.2026",
-          "url": "https://www.tcmb.gov.tr/kurlar/202612/09122026.xml",
-          "accessed": "2026-12-10",
+          "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 17.12.2026",
+          "url": "https://www.tcmb.gov.tr/kurlar/202612/17122026.xml",
+          "accessed": "2026-12-18",
           "kind": "official"
         }
       },
@@ -4328,6 +4400,18 @@
             "accessed": "2026-10-22",
             "kind": "official"
           }
+        },
+        {
+          "date": "2026-12-09",
+          "price": 66.6203,
+          "status": "verified",
+          "note": "TCMB döviz satış, o günkü gösterge kuru",
+          "source": {
+            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 09.12.2026",
+            "url": "https://www.tcmb.gov.tr/kurlar/202612/09122026.xml",
+            "accessed": "2026-12-10",
+            "kind": "official"
+          }
         }
       ]
     },
@@ -4343,14 +4427,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-10",
-        "price": 10463.83,
+        "date": "2026-11",
+        "price": 9924.46,
         "status": "verified",
-        "note": "Türetilmiş değer (piyasa değeri, kuyumcu satış fiyatı değildir): gram altının (24 ayar) piyasa değeri 6522.77 TL × 1.6042 g has altın (1,75 g × 22/24) = 10463.83 TL. Kaynak: gram altın girdisindeki Dünya Bankası ve TCMB verisi. Çeyrek altın 1,75 gram, 22 ayardır: NTV https://www.ntv.com.tr/ntvpara/altin/ceyrek-altin-fiyatlari-bugun-ne-kadar-oldu25-temmuz2022-guncel-altin-kuru-fiyatlari,cymgcMiBMEeSyFeDOCn19A · CNN Türk https://finans.cnnturk.com/altin/ceyrek-altin-fiyati/tumu (Darphane çeyreği, has altın yaklaşık 1,605 g).",
+        "note": "Türetilmiş değer (piyasa değeri, kuyumcu satış fiyatı değildir): gram altının (24 ayar) piyasa değeri 6186.55 TL × 1.6042 g has altın (1,75 g × 22/24) = 9924.46 TL. Kaynak: gram altın girdisindeki Dünya Bankası ve TCMB verisi. Çeyrek altın 1,75 gram, 22 ayardır: NTV https://www.ntv.com.tr/ntvpara/altin/ceyrek-altin-fiyatlari-bugun-ne-kadar-oldu25-temmuz2022-guncel-altin-kuru-fiyatlari,cymgcMiBMEeSyFeDOCn19A · CNN Türk https://finans.cnnturk.com/altin/ceyrek-altin-fiyati/tumu (Darphane çeyreği, has altın yaklaşık 1,605 g).",
         "source": {
-          "title": "Dünya Bankası Pink Sheet (altın, aylık ortalama) ve TCMB Gösterge Niteliğindeki Döviz Kurları, 2026-10",
+          "title": "Dünya Bankası Pink Sheet (altın, aylık ortalama) ve TCMB Gösterge Niteliğindeki Döviz Kurları, 2026-11",
           "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
-          "accessed": "2026-11-05",
+          "accessed": "2026-12-18",
           "kind": "derived"
         }
       },
@@ -4762,6 +4846,18 @@
             "accessed": "2026-10-22",
             "kind": "derived"
           }
+        },
+        {
+          "date": "2026-10",
+          "price": 10463.83,
+          "status": "verified",
+          "note": "Türetilmiş değer (piyasa değeri, kuyumcu satış fiyatı değildir): gram altının (24 ayar) piyasa değeri 6522.77 TL × 1.6042 g has altın (1,75 g × 22/24) = 10463.83 TL. Kaynak: gram altın girdisindeki Dünya Bankası ve TCMB verisi. Çeyrek altın 1,75 gram, 22 ayardır: NTV https://www.ntv.com.tr/ntvpara/altin/ceyrek-altin-fiyatlari-bugun-ne-kadar-oldu25-temmuz2022-guncel-altin-kuru-fiyatlari,cymgcMiBMEeSyFeDOCn19A · CNN Türk https://finans.cnnturk.com/altin/ceyrek-altin-fiyati/tumu (Darphane çeyreği, has altın yaklaşık 1,605 g).",
+          "source": {
+            "title": "Dünya Bankası Pink Sheet (altın, aylık ortalama) ve TCMB Gösterge Niteliğindeki Döviz Kurları, 2026-10",
+            "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+            "accessed": "2026-11-05",
+            "kind": "derived"
+          }
         }
       ]
     },
@@ -4777,14 +4873,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-10",
-        "price": 90.57,
+        "date": "2026-11",
+        "price": 76.74,
         "status": "verified",
-        "note": "Türetilmiş değer (piyasa değeri, kuyumcu satış fiyatı değildir): Dünya Bankası Pink Sheet'te 2026-10 ayı gümüş fiyatı (aylık ortalama) 57,0 $/troy ons, ÷ 31,1034768 (gram/ons) × TCMB döviz satış kurunun o ayki ortalaması 49.4229 TL (20 iş günü). Sonuç iki ondalığa yuvarlandı.",
+        "note": "Türetilmiş değer (piyasa değeri, kuyumcu satış fiyatı değildir): Dünya Bankası Pink Sheet'te 2026-11 ayı gümüş fiyatı (aylık ortalama) 47,4 $/troy ons, ÷ 31,1034768 (gram/ons) × TCMB döviz satış kurunun o ayki ortalaması 50.3594 TL (21 iş günü). Sonuç iki ondalığa yuvarlandı.",
         "source": {
-          "title": "Dünya Bankası Pink Sheet (gümüş, aylık ortalama) ve TCMB Gösterge Niteliğindeki Döviz Kurları, 2026-10",
+          "title": "Dünya Bankası Pink Sheet (gümüş, aylık ortalama) ve TCMB Gösterge Niteliğindeki Döviz Kurları, 2026-11",
           "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
-          "accessed": "2026-11-05",
+          "accessed": "2026-12-18",
           "kind": "derived"
         }
       },
@@ -5196,6 +5292,18 @@
             "accessed": "2026-10-22",
             "kind": "derived"
           }
+        },
+        {
+          "date": "2026-10",
+          "price": 90.57,
+          "status": "verified",
+          "note": "Türetilmiş değer (piyasa değeri, kuyumcu satış fiyatı değildir): Dünya Bankası Pink Sheet'te 2026-10 ayı gümüş fiyatı (aylık ortalama) 57,0 $/troy ons, ÷ 31,1034768 (gram/ons) × TCMB döviz satış kurunun o ayki ortalaması 49.4229 TL (20 iş günü). Sonuç iki ondalığa yuvarlandı.",
+          "source": {
+            "title": "Dünya Bankası Pink Sheet (gümüş, aylık ortalama) ve TCMB Gösterge Niteliğindeki Döviz Kurları, 2026-10",
+            "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+            "accessed": "2026-11-05",
+            "kind": "derived"
+          }
         }
       ]
     },
@@ -5211,14 +5319,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-12-09",
-        "price": 2575461,
+        "date": "2026-12-17",
+        "price": 2296988,
         "status": "verified",
-        "note": "Türetilmiş değer (borsa fiyatı, alım-satım komisyonu hariç): Bitstamp borsasında 1 BTC'nin 09.12.2026 günlük kapanışı 50.430,51 $ (UTC gün sonu) × TCMB döviz satış kuru 51,0695 TL (09.12.2026) = 2575460.93 TL, tam liraya yuvarlandı. Kur kaynağı: https://www.tcmb.gov.tr/kurlar/202612/09122026.xml",
+        "note": "Türetilmiş değer (borsa fiyatı, alım-satım komisyonu hariç): Bitstamp borsasında 1 BTC'nin 17.12.2026 günlük kapanışı 44.770,96 $ (UTC gün sonu) × TCMB döviz satış kuru 51,3053 TL (17.12.2026) = 2296987.53 TL, tam liraya yuvarlandı. Kur kaynağı: https://www.tcmb.gov.tr/kurlar/202612/17122026.xml",
         "source": {
-          "title": "Bitstamp BTC/USD günlük kapanış ve TCMB dolar kuru, 09.12.2026",
-          "url": "https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=86400&limit=1&start=1796774400",
-          "accessed": "2026-12-10",
+          "title": "Bitstamp BTC/USD günlük kapanış ve TCMB dolar kuru, 17.12.2026",
+          "url": "https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=86400&limit=1&start=1797465600",
+          "accessed": "2026-12-18",
           "kind": "derived"
         }
       },
@@ -5556,6 +5664,18 @@
             "title": "Bitstamp BTC/USD günlük kapanış ve TCMB dolar kuru, 01.07.2026",
             "url": "https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=86400&limit=1&start=1782864000",
             "accessed": "2026-10-26",
+            "kind": "derived"
+          }
+        },
+        {
+          "date": "2026-12-09",
+          "price": 2575461,
+          "status": "verified",
+          "note": "Türetilmiş değer (borsa fiyatı, alım-satım komisyonu hariç): Bitstamp borsasında 1 BTC'nin 09.12.2026 günlük kapanışı 50.430,51 $ (UTC gün sonu) × TCMB döviz satış kuru 51,0695 TL (09.12.2026) = 2575460.93 TL, tam liraya yuvarlandı. Kur kaynağı: https://www.tcmb.gov.tr/kurlar/202612/09122026.xml",
+          "source": {
+            "title": "Bitstamp BTC/USD günlük kapanış ve TCMB dolar kuru, 09.12.2026",
+            "url": "https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=86400&limit=1&start=1796774400",
+            "accessed": "2026-12-10",
             "kind": "derived"
           }
         }
@@ -9565,14 +9685,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-08",
-        "price": 125,
+        "date": "2026-12",
+        "price": 130,
         "status": "verified",
-        "note": "Philip Morris'in Marlboro Kırmızı (Red) 20'li paket satış fiyatı; zam tarihinden itibaren geçerlidir, tarih zam/liste tarihidir. 2010'da kısa boy; 2016 Temmuz'dan itibaren kısa ve uzun aynı fiyat; 2023'ten itibaren Red ve Touch aynı fiyatta. Doğrulama: karar.com, sigara zammı (06.08.2026) https://www.karar.com/ekonomi-haberleri/sigara-fiyatlarina-bir-zam-daha-2063987.",
+        "note": "Philip Morris'in Marlboro Kırmızı (Red) 20'li paket satış fiyatı; zam tarihinden itibaren geçerlidir, tarih zam/liste tarihidir. 2010'da kısa boy; 2016 Temmuz'dan itibaren kısa ve uzun aynı fiyat; 2023'ten itibaren Red ve Touch aynı fiyatta. Doğrulama: haberkenti.com, 13 Aralık sigara zammı (13.12.2026) https://www.haberkenti.com/13-aralik-sigara-zammi-marlboro-parliament-muratti-fiyatlari-kac-tl-oldu (Marlboro Red / Touch 130 TL).",
         "source": {
-          "title": "hisse.net, Philip Morris listesi (06.08.2026)",
-          "url": "https://www.hisse.net/haber/sigara-fiyatlari-yeniden-artti-en-pahali-urun-150-tl-87505",
-          "accessed": "2026-10-14",
+          "title": "politikam.com, sigaraya zam geldi, güncel sigara fiyatları (13.12.2026)",
+          "url": "https://www.politikam.com/sigaraya-zam-geldi-13-aralik-2026-guncel-sigara-fiyatlari",
+          "accessed": "2026-12-18",
           "kind": "news"
         }
       },
@@ -12829,14 +12949,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2025-10",
-        "price": 69.9,
+        "date": "2026-12",
+        "price": 99.9,
         "status": "verified",
-        "note": "Amazon Prime Türkiye aylık üyelik ücreti, yeni üyeler için o tarihten itibaren (mevcut üyelere bir fatura dönemi sonra yansır). 14 Ekim 2025'ten itibaren; Aralık 2026'ya kadar yeni bir zam haberi bulunamadı (Haziran 2026'da gelen reklamsız izleme seçeneği ayrı ücretli, dahil değil). Doğrulama: tamindir.com https://www.tamindir.com/haber/amazon-prime-fiyati-zam_100674/ (\"49,90 TL'den 69,90 TL'ye\"). Milli Gazete 28.11.2026: \"aylık abonelik bedeli 69,90 TL olarak uygulanmaya devam ediyor\" https://www.milligazete.com.tr/amazon-prime-uyelik-ucreti-2026-ne-kadar-prime-video-aylik-kac-tl-ilk-ay-ucretsiz-mi",
+        "note": "Amazon Prime Türkiye aylık üyelik ücreti, yeni üyeler için o tarihten itibaren (mevcut üyelere 8 Ocak 2027'den sonraki ilk fatura döneminde yansır). 8 Aralık 2026'dan itibaren. Haziran 2026'dan beri gelen reklamsız izleme seçeneği ayrı ücretli, dahil değil. Doğrulama: teknoblog.com https://www.teknoblog.com/amazon-prime-turkiye-ucreti-9990-tl-seviyesine-cikti/ (\"69,90 TL'den 99,90 TL'ye\").",
         "source": {
-          "title": "Medyascope: Amazon Prime aylık ücret 69,90 TL oldu",
-          "url": "https://medyascope.tv/2025/10/14/amazon-prime-aylik-ucret-6990-tl-oldu/",
-          "accessed": "2026-10-25",
+          "title": "Webrazzi: Amazon Prime Türkiye aboneliğine zam, aylık ücret 99,90 TL'ye yükseldi (08.12.2026)",
+          "url": "https://webrazzi.com/2026/12/08/amazon-prime-turkiye-aboneligine-zam-aylik-ucret-99-90-tl-ye-yukseldi/",
+          "accessed": "2026-12-18",
           "kind": "news"
         }
       },
@@ -12989,14 +13109,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-10",
-        "price": 65.52,
+        "date": "2026-12",
+        "price": 67.72,
         "status": "verified",
-        "note": "İSKİ konut suyu, en düşük kademe, 1 m³ (1 ton), su + atık su toplamı, KDV hariç (İSKİ yalnız KDV hariç yayımlıyor); yılın ilk tarifesi. 2012-2014 tek kademe, 2015-2019 ilk kademe 0-10 m³, 2020'den beri 0-15 m³. 2023'ten beri tabloda su ve atık su ayrı, toplamı alındı; önceki tek sütun aynı toplamdır (Aralık 2022 14,61 = Ocak 2023 9,74 + 4,87). 2023'ten beri fiyat her ay güncelleniyor; bu, 5 Ekim 2026 tarifesi. İSKİ sayfası: \"Konut 0 - 15 m³/ay 43,70 21,82 65,52\" (2026 su satış tarifeleri, KDV hariç), 22.10.2026'da sayfadan okundu.",
+        "note": "İSKİ konut suyu, en düşük kademe, 1 m³ (1 ton), su + atık su toplamı, KDV hariç (İSKİ yalnız KDV hariç yayımlıyor); 2026 tarifesi. 2012-2014 tek kademe, 2015-2019 ilk kademe 0-10 m³, 2020'den beri 0-15 m³. 2023'ten beri tabloda su ve atık su ayrı, toplamı alındı; önceki tek sütun aynı toplamdır (Aralık 2022 14,61 = Ocak 2023 9,74 + 4,87). 2023'ten beri fiyat her ay güncelleniyor; bu, 18.12.2026'da sayfada geçerli olan Aralık tarifesidir (sayfa tarife günü belirtmiyor). İSKİ sayfası: \"Konut 0 - 15 m³/ay 45,17 22,55 67,72\" (2026 su satış tarifeleri, KDV hariç), 18.12.2026'da sayfadan okundu.",
         "source": {
           "title": "İSKİ su birim fiyatları (2026 tarifeleri, KDV hariç)",
           "url": "https://iski.istanbul/abone-hizmetleri/abone-rehberi/su-birim-fiyatlari/",
-          "accessed": "2026-10-22",
+          "accessed": "2026-12-18",
           "kind": "official"
         }
       },
@@ -13177,6 +13297,18 @@
           "source": {
             "title": "İSKİ 2026 su birim fiyatları (KDV hariç)",
             "url": "https://iskiapi.iski.gov.tr/uploads/2026_aylik_su_ve_atiksu_birim_fiyatlari_KLAS_Oe_R_cc27482ca8.pdf",
+            "accessed": "2026-10-22",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2026-10",
+          "price": 65.52,
+          "status": "verified",
+          "note": "İSKİ konut suyu, en düşük kademe, 1 m³ (1 ton), su + atık su toplamı, KDV hariç (İSKİ yalnız KDV hariç yayımlıyor); yılın ilk tarifesi. 2012-2014 tek kademe, 2015-2019 ilk kademe 0-10 m³, 2020'den beri 0-15 m³. 2023'ten beri tabloda su ve atık su ayrı, toplamı alındı; önceki tek sütun aynı toplamdır (Aralık 2022 14,61 = Ocak 2023 9,74 + 4,87). 2023'ten beri fiyat her ay güncelleniyor; bu, 5 Ekim 2026 tarifesi. İSKİ sayfası: \"Konut 0 - 15 m³/ay 43,70 21,82 65,52\" (2026 su satış tarifeleri, KDV hariç), 22.10.2026'da sayfadan okundu.",
+          "source": {
+            "title": "İSKİ su birim fiyatları (2026 tarifeleri, KDV hariç)",
+            "url": "https://iski.istanbul/abone-hizmetleri/abone-rehberi/su-birim-fiyatlari/",
             "accessed": "2026-10-22",
             "kind": "official"
           }

@@ -2528,3 +2528,6 @@ h1, h2, h3, .intro-final p, .home-intro p, .verdict, .product { text-wrap: balan
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* The short loading card would park the footer at the bottom, then the menu pushes it down (layout shift). */
+main:has(#message-screen:not([hidden])) ~ .site-footer { visibility: hidden; }
