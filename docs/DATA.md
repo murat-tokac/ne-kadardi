@@ -141,7 +141,11 @@ Source: EPDK "Petrol Piyasası Bayi Satış Fiyatı Bülteni"
 (https://bildirim.epdk.gov.tr/bildirim-portal/faces/pages/tarife/petrol/yonetim/bultenSorgula.xhtml).
 
 - Enter a report date in the query form; the page returns that day's bulletin. The portal only
-  serves dates from 2016-01-01. Earlier prices need another source (still TODO).
+  serves dates from 2016-01-01. For 2010-2015 (January and July) the entries use single-distributor archives instead:
+  benzin and motorin from the Petrol Ofisi price archive (https://www.petrolofisi.com.tr/arsiv-fiyatlari, İstanbul / Bakırköy, VAT included;
+  rows "V/Max Kurşunsuz 95" and "V/Pro Diesel", the latter empty before 2011-02-24, so motorin starts 2011-07), otogaz from the Aygaz
+  ceiling-price archive (İstanbul Avrupa, dated at the price-change day). Cross-check: PO matches the EPDK bulletin within 2 kuruş on
+  02.01.2016, 01.07.2016, 01.01.2017, 01.07.2017 and the PETDER Dec 2013 chart (EPDK data) on 31.12.2013. Each note says it is one distributor, not the EPDK average.
 - The value is the average of the prices that distributors declared for their İstanbul (Avrupa
   yakası) dealers, taxes included. It is a daily value, not a monthly average.
 - Take the standard rows "Kurşunsuz Benzin 95 Oktan" and "Motorin". Older bulletins also list

@@ -922,6 +922,150 @@
       },
       "prices": [
         {
+          "date": "2010-01",
+          "price": 3.63,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.01.2010: 'V/Max Kurşunsuz 95' satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.01.2010",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2010-07",
+          "price": 3.67,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.07.2010: 'V/Max Kurşunsuz 95' satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.07.2010",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2011-01",
+          "price": 3.86,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.01.2011: 'V/Max Kurşunsuz 95' satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.01.2011",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2011-07",
+          "price": 4.17,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.07.2011: 'V/Max Kurşunsuz 95' satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.07.2011",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2012-01",
+          "price": 4.32,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.01.2012: 'V/Max Kurşunsuz 95' satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.01.2012",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2012-07",
+          "price": 4.18,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.07.2012: 'V/Max Kurşunsuz 95' satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.07.2012",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2013-01",
+          "price": 4.66,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.01.2013: 'V/Max Kurşunsuz 95' satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.01.2013",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2013-07",
+          "price": 4.72,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.07.2013: 'V/Max Kurşunsuz 95' satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.07.2013",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2014-01",
+          "price": 4.94,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.01.2014: 'V/Max Kurşunsuz 95' satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.01.2014",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2014-07",
+          "price": 5.12,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.07.2014: 'V/Max Kurşunsuz 95' satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.07.2014",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2015-01",
+          "price": 4.25,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.01.2015: 'V/Max Kurşunsuz 95' satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.01.2015",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2015-07",
+          "price": 4.76,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.07.2015: 'V/Max Kurşunsuz 95' satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.07.2015",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
           "date": "2016-01",
           "price": 4.27764,
           "status": "verified",
@@ -1224,6 +1368,114 @@
       },
       "prices": [
         {
+          "date": "2011-07",
+          "price": 3.52,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.07.2011: 'V/Pro Diesel' (standart motorin) satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Arşivde bu satır 24.02.2011'den önce boştur, bu yüzden motorin 2011-07'den başlar. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.07.2011",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2012-01",
+          "price": 3.76,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.01.2012: 'V/Pro Diesel' (standart motorin) satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Arşivde bu satır 24.02.2011'den önce boştur, bu yüzden motorin 2011-07'den başlar. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.01.2012",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2012-07",
+          "price": 3.62,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.07.2012: 'V/Pro Diesel' (standart motorin) satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Arşivde bu satır 24.02.2011'den önce boştur, bu yüzden motorin 2011-07'den başlar. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.07.2012",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2013-01",
+          "price": 4.09,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.01.2013: 'V/Pro Diesel' (standart motorin) satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Arşivde bu satır 24.02.2011'den önce boştur, bu yüzden motorin 2011-07'den başlar. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.01.2013",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2013-07",
+          "price": 4.22,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.07.2013: 'V/Pro Diesel' (standart motorin) satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Arşivde bu satır 24.02.2011'den önce boştur, bu yüzden motorin 2011-07'den başlar. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.07.2013",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2014-01",
+          "price": 4.57,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.01.2014: 'V/Pro Diesel' (standart motorin) satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Arşivde bu satır 24.02.2011'den önce boştur, bu yüzden motorin 2011-07'den başlar. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.01.2014",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2014-07",
+          "price": 4.46,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.07.2014: 'V/Pro Diesel' (standart motorin) satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Arşivde bu satır 24.02.2011'den önce boştur, bu yüzden motorin 2011-07'den başlar. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.07.2014",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2015-01",
+          "price": 3.75,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.01.2015: 'V/Pro Diesel' (standart motorin) satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Arşivde bu satır 24.02.2011'den önce boştur, bu yüzden motorin 2011-07'den başlar. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.01.2015",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2015-07",
+          "price": 3.99,
+          "status": "verified",
+          "note": "Petrol Ofisi geçmiş fiyat arşivi, 01.07.2015: 'V/Pro Diesel' (standart motorin) satırı, İstanbul (Bakırköy; Avrupa Yakası ilçeleri aynı fiyatta), KDV dahil pompa fiyatı. EPDK dağıtıcı ortalaması değil, tek dağıtıcının (Petrol Ofisi) fiyatıdır; aynı arşivin 02.01.2016, 01.07.2016, 01.01.2017 ve 01.07.2017 değerleri EPDK bülteniyle en çok 2 kuruş farklıdır. Arşivde bu satır 24.02.2011'den önce boştur, bu yüzden motorin 2011-07'den başlar. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Petrol Ofisi Geçmiş Akaryakıt Fiyatları, İstanbul/Bakırköy, 01.07.2015",
+            "url": "https://www.petrolofisi.com.tr/arsiv-fiyatlari",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
           "date": "2016-01",
           "price": 3.4632,
           "status": "verified",
@@ -1525,6 +1777,78 @@
         }
       },
       "prices": [
+        {
+          "date": "2013-01",
+          "price": 2.7,
+          "status": "verified",
+          "note": "Aygaz otogaz tavan pompa satış fiyatı, İstanbul (Avrupa), KDV dahil, Aygaz'ın sitesindeki fiyat arşivinde 04.01.2013 tarihli kayıt (fiyat değişiklik tarihi). EPDK dağıtıcı ortalaması değil, tek dağıtıcının tavan fiyatıdır; bayiler tavanı aşmamak koşuluyla serbesttir. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Aygaz Otogaz Fiyatları, İstanbul (Avrupa), 04.01.2013",
+            "url": "https://www.aygaz.com.tr/fiyatlar/otogaz/istanbul",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2013-07",
+          "price": 2.64,
+          "status": "verified",
+          "note": "Aygaz otogaz tavan pompa satış fiyatı, İstanbul (Avrupa), KDV dahil, Aygaz'ın sitesindeki fiyat arşivinde 04.07.2013 tarihli kayıt (fiyat değişiklik tarihi). EPDK dağıtıcı ortalaması değil, tek dağıtıcının tavan fiyatıdır; bayiler tavanı aşmamak koşuluyla serbesttir. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Aygaz Otogaz Fiyatları, İstanbul (Avrupa), 04.07.2013",
+            "url": "https://www.aygaz.com.tr/fiyatlar/otogaz/istanbul",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2014-01",
+          "price": 3.07,
+          "status": "verified",
+          "note": "Aygaz otogaz tavan pompa satış fiyatı, İstanbul (Avrupa), KDV dahil, Aygaz'ın sitesindeki fiyat arşivinde 08.01.2014 tarihli kayıt (fiyat değişiklik tarihi). EPDK dağıtıcı ortalaması değil, tek dağıtıcının tavan fiyatıdır; bayiler tavanı aşmamak koşuluyla serbesttir. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Aygaz Otogaz Fiyatları, İstanbul (Avrupa), 08.01.2014",
+            "url": "https://www.aygaz.com.tr/fiyatlar/otogaz/istanbul",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2014-07",
+          "price": 2.79,
+          "status": "verified",
+          "note": "Aygaz otogaz tavan pompa satış fiyatı, İstanbul (Avrupa), KDV dahil, Aygaz'ın sitesindeki fiyat arşivinde 02.07.2014 tarihli kayıt (fiyat değişiklik tarihi). EPDK dağıtıcı ortalaması değil, tek dağıtıcının tavan fiyatıdır; bayiler tavanı aşmamak koşuluyla serbesttir. Haber karşılaştırması: Posta, 2 Temmuz 2014 zammını İstanbul'da 2,78-2,81 TL olarak veriyor. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Aygaz Otogaz Fiyatları, İstanbul (Avrupa), 02.07.2014",
+            "url": "https://www.aygaz.com.tr/fiyatlar/otogaz/istanbul",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2015-01",
+          "price": 2.26,
+          "status": "verified",
+          "note": "Aygaz otogaz tavan pompa satış fiyatı, İstanbul (Avrupa), KDV dahil, Aygaz'ın sitesindeki fiyat arşivinde 03.01.2015 tarihli kayıt (fiyat değişiklik tarihi). EPDK dağıtıcı ortalaması değil, tek dağıtıcının tavan fiyatıdır; bayiler tavanı aşmamak koşuluyla serbesttir. Haber karşılaştırması: AA'ya dayanan haberler 3 Ocak 2015 indirimini İstanbul'da 2,24 TL olarak veriyor (dağıtıcılar arası 2 kuruş fark). Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Aygaz Otogaz Fiyatları, İstanbul (Avrupa), 03.01.2015",
+            "url": "https://www.aygaz.com.tr/fiyatlar/otogaz/istanbul",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2015-07",
+          "price": 2.37,
+          "status": "verified",
+          "note": "Aygaz otogaz tavan pompa satış fiyatı, İstanbul (Avrupa), KDV dahil, Aygaz'ın sitesindeki fiyat arşivinde 03.07.2015 tarihli kayıt (fiyat değişiklik tarihi). EPDK dağıtıcı ortalaması değil, tek dağıtıcının tavan fiyatıdır; bayiler tavanı aşmamak koşuluyla serbesttir. Fiyat o güne aittir, aylık ortalama değildir.",
+          "source": {
+            "title": "Aygaz Otogaz Fiyatları, İstanbul (Avrupa), 03.07.2015",
+            "url": "https://www.aygaz.com.tr/fiyatlar/otogaz/istanbul",
+            "accessed": "2026-12-18",
+            "kind": "official"
+          }
+        },
         {
           "date": "2016-01",
           "price": 2.52625,
