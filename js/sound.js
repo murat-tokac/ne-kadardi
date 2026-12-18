@@ -138,6 +138,10 @@ export function createSoundPlayer(options = {}) {
 
   function ensureContext() {
     if (!AudioContextCtor) return null;
+    // Before any tap the browser keeps a new context suspended, so the first-visit intro would pay
+    // ~600 ms of main-thread time for silence. Wait for the first gesture (wake() runs on it).
+    const activation = globalThis.navigator?.userActivation;
+    if (!ctx && activation && !activation.hasBeenActive) return null;
     try {
       if (!ctx) {
         ctx = new AudioContextCtor();
