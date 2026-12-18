@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.163.14] - 2026-12-18
+### Changed
+- Gram altın, çeyrek altın ve gram gümüşe Kasım 2026 değeri eklendi; benzin, motorin ve otogaz 18 Aralık 2026 EPDK fiyatına güncellendi.
+- Dolar, euro, sterlin ve bitcoin 17 Aralık 2026 değerine; İSKİ suyu Aralık 2026 tarifesine güncellendi.
+
 ## [0.163.13] - 2026-12-18
 ### Changed
 - Amazon Prime aylık ücreti 8 Aralık 2026 zammıyla 99,90 TL; Marlboro 13 Aralık 2026 zammıyla 130 TL.
