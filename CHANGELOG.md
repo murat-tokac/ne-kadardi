@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.163.13] - 2026-12-18
+### Changed
+- Amazon Prime aylık ücreti 8 Aralık 2026 zammıyla 99,90 TL; Marlboro 13 Aralık 2026 zammıyla 130 TL.
+
 ## [0.163.12] - 2026-12-10
 ### Changed
 - Daha anlaşılır yazılar: arşivde "Kırmızı yazı: o tarihten bugüne değişim", "Bu üründen bir soru çöz", paylaşımda "Fişin resmi telefonunda kalsın", ikinci ipucunda "puanın toplam %40 düşer".
