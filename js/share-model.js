@@ -1,5 +1,5 @@
 import { formatPeriod, formatPrice, formatRatio, formatIncrease, unitLine } from './format.js';
-import { actualLabel, scoreTier } from './game.js';
+import { actualLabel, isAmount, scoreTier } from './game.js';
 import { taxBreakdown } from './tax.js';
 import { stampTitle } from './banter.js';
 
@@ -60,6 +60,7 @@ export function shareImageKey(q, r, { played = 0, total = 0, round = 0 } = {}) {
 export function buildShareImageModel(q, r, { contextLine = null, taxLine = null } = {}) {
   const hasCurrent = q.current !== null && q.current !== undefined &&
     !(q.current.date === q.date && q.current.price === q.price);
+  const ratio = hasCurrent ? q.current.price / q.price : null;
 
   let compactTaxLine = taxLine;
   if (compactTaxLine === null && q?.tax && q?.price && q?.date) {
@@ -84,7 +85,12 @@ export function buildShareImageModel(q, r, { contextLine = null, taxLine = null 
       ? (q.current.label ? q.current.label.replace(/^En yeni /, '') : `Güncel (${formatPeriod(q.current.date)})`)
       : null,
     current: hasCurrent ? formatPrice(q.current.price) : null,
-    increase: hasCurrent ? formatIncrease(q.current.price / q.price) : null,
+    // Match on-screen receipt: a newer model series is a different item, not the same item getting pricier.
+    increaseLabel: hasCurrent ? (q.current.label ? 'Aradaki fark' : 'Değişim') : null,
+    increase: hasCurrent
+      ? (q.current.label && ratio >= 2 ? `${formatRatio(ratio)} kat pahalı` : formatIncrease(ratio))
+      : null,
+    chartCaption: `Yıllar içinde ${isAmount(q.productId) ? 'tutarı' : 'fiyatı'}`,
     score: `${r.score}/100`,
     tier: scoreTier(r.score),
     stamp: stampTitle(r.score),
