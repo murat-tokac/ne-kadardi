@@ -177,7 +177,15 @@ export async function renderShareImage(model) {
   
   // Row helper
   function drawRow(label, value, isBold = false) {
-    ctx.font = (isBold ? 'bold ' : '') + '44px "Space Mono", ui-monospace, monospace';
+    const rowW = (endX - 80) - (startX + 80);
+    const weight = isBold ? 'bold ' : '';
+    let size = 44;
+    ctx.font = `${weight}${size}px "Space Mono", ui-monospace, monospace`;
+    // Shrink long label/value pairs so they never overlap in the 760px row.
+    while (ctx.measureText(label).width + ctx.measureText(value).width + 24 > rowW && size > 28) {
+      size -= 2;
+      ctx.font = `${weight}${size}px "Space Mono", ui-monospace, monospace`;
+    }
     ctx.fillStyle = COLORS.ink;
     ctx.textAlign = 'left';
     ctx.fillText(label, startX + 80, y);
@@ -216,7 +224,7 @@ export async function renderShareImage(model) {
   
   if (model.hasCurrent) {
     drawRow(model.currentLabel, model.current);
-    drawRow('Değişim', model.increase);
+    drawRow(model.increaseLabel || 'Değişim', model.increase);
     y += 20;
   }
 
@@ -349,7 +357,7 @@ export async function renderShareImage(model) {
     ctx.font = '26px "Space Mono", ui-monospace, monospace';
     ctx.fillStyle = COLORS.muted;
     ctx.textAlign = 'center';
-    ctx.fillText('Yıllar içinde fiyatı', cx, y);
+    ctx.fillText(model.chartCaption || 'Yıllar içinde fiyatı', cx, y);
     ctx.restore();
     y += 100; // the score below is drawn at 64px from its baseline
   }

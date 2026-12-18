@@ -359,7 +359,7 @@ function initSharePreview() {
   const dlg = $('share-preview');
   $('share-preview-save').addEventListener('click', saveFromPreview);
   $('share-preview-share').addEventListener('click', sharePreviewFile);
-  $('share-preview-text').addEventListener('click', () => { if (previewText) shareTextWithStatus(previewText, $('share-preview-text')); });
+  $('share-preview-text').addEventListener('click', () => { if (previewText) shareTextWithStatus(previewText, $('share-preview-text'), { copyOnly: true }); });
   $('share-preview-close').addEventListener('click', closePreview);
   // Backdrop clicks target the dialog itself, but so do clicks on its padding: check the box.
   dlg.addEventListener('click', (e) => {
@@ -376,8 +376,8 @@ function initSharePreview() {
   });
 }
 
-async function shareTextWithStatus(text, btn) {
-  if (navigator.share) {
+async function shareTextWithStatus(text, btn, { copyOnly = false } = {}) {
+  if (!copyOnly && navigator.share) {
     try { await navigator.share({ text }); } catch (err) { if (err.name !== 'AbortError') console.warn(err); }
     return;
   }
