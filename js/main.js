@@ -1,6 +1,6 @@
 // UI wiring: loads data, renders screens, handles input. Logic lives in game.js and format.js.
 import { parseGuess, formatPrice, formatPeriod, formatIncrease, escapeHTML, inPeriod, shortTitle, unitLine, formatRatio, readoutText, formatInputThousands, keyboardFitDelta, dayKey } from './format.js';
-import { actualLabel, buildQuestions, isAmount, isOlderThan, cutoffKey, openerFor, OPENER_IDS, buildContextLine, pickByCategory, pickForProduct, pickForYear, pickFollowUp, scoreGuess, scoreTier, streakAlive, updateStreak, isFirstAnswerOfDay, yearOf, shouldReplaceBestGuess, resolveBestGuess, matchGuessedPeriod, timeWarpText, TIME_WARP_MIN_FACTOR, homeStreakText } from './game.js';
+import { actualLabel, buildQuestions, isAmount, isOlderThan, cutoffKey, openerFor, OPENER_IDS, buildContextLine, buildContextPair, pickByCategory, pickForProduct, pickForYear, pickFollowUp, scoreGuess, scoreTier, streakAlive, updateStreak, isFirstAnswerOfDay, yearOf, shouldReplaceBestGuess, resolveBestGuess, matchGuessedPeriod, timeWarpText, TIME_WARP_MIN_FACTOR, homeStreakText } from './game.js';
 import { createSoundPlayer, soundForResult, haptic } from './sound.js';
 import { buildTimelines } from './timeline.js';
 import { applyUpcoming } from './upcoming.js';
@@ -737,6 +737,31 @@ function renderResultImage(q) {
 }
 
 // Decorative before/after bars under the context sentence (the sentence stays the accessible text).
+/** Purchasing power box: two big numbers when they exist, else the sentence. Screen readers always get the sentence. */
+function renderContext(text, pair) {
+  const box = $('r-context');
+  box.classList.toggle('context-pair', Boolean(pair));
+  if (!pair) {
+    box.textContent = text || '';
+    return;
+  }
+  const el = (tag, className, content) => {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (content) node.textContent = content;
+    return node;
+  };
+  const side = (label, { value, unit }, extra = '') => {
+    const col = el('span', `pair-side${extra}`);
+    col.append(el('span', 'pair-when', label), el('strong', 'pair-value', value), el('span', 'pair-unit', unit));
+    return col;
+  };
+  const visual = el('span', 'pair-visual');
+  visual.setAttribute('aria-hidden', 'true');
+  visual.append(el('span', 'pair-title', '1 asgari ücretle'), side('O gün', pair.then), side('Bugün', pair.now, ` pair-${pair.trend}`));
+  box.replaceChildren(el('span', 'visually-hidden', text), visual);
+}
+
 function renderResult(q, r) {
   $('result-screen').classList.remove('revisit');
   stopCountUp();
@@ -843,7 +868,7 @@ function renderResult(q, r) {
   $('r-meter').style.setProperty('--score', '0%');
 
   const contextText = buildContextLine(q, state.all);
-  $('r-context').textContent = contextText || '';
+  renderContext(contextText, buildContextPair(q, state.all));
   $('r-context').hidden = !contextText;
 
   renderPriceChart('r-chart', q.productId, q.date, r.guess);

@@ -271,6 +271,24 @@ export const PRODUCT_POOLS = {
     'Sanayideki usta parçasını gözü kapalı bulur.',
     'Bayramda köye giderken bagaj, yolcudan önce dolar.',
   ],
+  yumurta: [
+    'Bakkal tek tek gazeteye sarardı, eve sağlam varan şanslıydı.',
+    'Menemen soğanlı mı soğansız mı, onu burada tartışmayalım.',
+    'Misafir geldi mi yumurta kırılır, konu kapanır.',
+    'Otuzluğu arabada kucağında taşıyan bilir o stresi.',
+  ],
+  tavuk: [
+    'Pazar günü fırında tavuk varsa evde herkes erken toplanır.',
+    'But kavgası her sofrada çıkar, göğüs hep babaya kalır.',
+    'Suyuna çorba, etine pilav; annem bir tavuktan üç gün çıkarır.',
+    'Mangalda kanatlar bitti mi, sohbet de biter.',
+  ],
+  'dana-eti': [
+    'Kasaba "yağsız olsun abi" denir, o yine bildiğini koyar.',
+    'Yarım kilo iste, terazide hep yedi yüz çıkar.',
+    'Bir kilo etten yirmi kişilik köfte: anne matematiği.',
+    'Kuşbaşı düdüklüye girdi mi, bütün apartman haberdar.',
+  ],
   simit: [
     'Simitçi abi "taze" diyorsa sorgulamayacaksın, o kadar.',
     'Çay ocağından bir çay, bir simit; kahvaltı tamam, yürü.',

@@ -15499,6 +15499,516 @@
           }
         }
       ]
+    },
+    {
+      "id": "yumurta",
+      "name": "Yumurta",
+      "unit": "1 adet",
+      "region": "Türkiye ortalaması",
+      "source_hint": "TEPGE Kümes Hayvancılığı Durum Tahmin, Ek Tablo 45; güncel: marketfiyati.org.tr",
+      "image": {
+        "src": "img/yumurta.svg",
+        "alt": "Yumurta",
+        "credit": "Original illustration, CC0"
+      },
+      "current": {
+        "date": "2026-12",
+        "price": 6.14,
+        "status": "verified",
+        "note": "Altı zincir markette 30'lu orta boy yumurtanın indirimsiz raf fiyatlarının ortancası, 30'a bölündü: Hakmar 159, Tarım Kredi 179, CarrefourSA 179,50, A101 189, ŞOK 189, Migros 189,95 TL. Eski fiyatlar TÜİK ortalaması olduğu için karşılaştırma yaklaşıktır.",
+        "source": {
+          "title": "TÜBİTAK Market Fiyatı, zincir market raf fiyatları (23.12.2026)",
+          "url": "https://marketfiyati.org.tr/",
+          "accessed": "2026-12-23",
+          "kind": "dataset"
+        }
+      },
+      "prices": [
+        {
+          "date": "2015-01",
+          "price": 0.37,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2015-07",
+          "price": 0.37,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2016-01",
+          "price": 0.43,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2016-07",
+          "price": 0.32,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2017-01",
+          "price": 0.51,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2017-07",
+          "price": 0.36,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2018-01",
+          "price": 0.5,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2018-07",
+          "price": 0.54,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2019-01",
+          "price": 0.64,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2019-07",
+          "price": 0.41,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2020-01",
+          "price": 0.54,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2020-07",
+          "price": 0.59,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2021-01",
+          "price": 0.9,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2021-07",
+          "price": 0.75,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2022-01",
+          "price": 1.45,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2022-04",
+          "price": 1.62,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tavuk",
+      "name": "Tavuk eti",
+      "unit": "1 kilo",
+      "region": "Türkiye ortalaması",
+      "source_hint": "TEPGE Kümes Hayvancılığı Durum Tahmin, Ek Tablo 45; güncel: marketfiyati.org.tr",
+      "image": {
+        "src": "img/tavuk.svg",
+        "alt": "Bütün tavuk",
+        "credit": "Original illustration, CC0"
+      },
+      "current": {
+        "date": "2026-12",
+        "price": 135,
+        "status": "verified",
+        "note": "Zincir marketlerde taze bütün tavuğun indirimsiz raf fiyatlarının ortancası: ŞOK 135, BİM 135, Tarım Kredi 135, CarrefourSA 139,95, Migros 169,95 TL. Eski fiyatlar TÜİK ortalaması olduğu için karşılaştırma yaklaşıktır.",
+        "source": {
+          "title": "TÜBİTAK Market Fiyatı, zincir market raf fiyatları (23.12.2026)",
+          "url": "https://marketfiyati.org.tr/",
+          "accessed": "2026-12-23",
+          "kind": "dataset"
+        }
+      },
+      "prices": [
+        {
+          "date": "2015-01",
+          "price": 6.91,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2015-07",
+          "price": 7.78,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2016-01",
+          "price": 7.44,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2016-07",
+          "price": 8.37,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2017-01",
+          "price": 8.43,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2017-07",
+          "price": 10.08,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2018-01",
+          "price": 8.26,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2018-07",
+          "price": 10.14,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2019-01",
+          "price": 10.84,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2019-07",
+          "price": 14.06,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2020-01",
+          "price": 11.59,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2020-07",
+          "price": 12.52,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2021-01",
+          "price": 14.99,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2021-07",
+          "price": 19.57,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2022-01",
+          "price": 29.01,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2022-04",
+          "price": 41.52,
+          "status": "verified",
+          "note": "O ayın Türkiye ortalaması (TÜİK tüketici fiyatı). TÜİK ürün fiyatlarını Nisan 2022'den sonra yayımlamadığı için liste orada bitiyor.",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kümes Hayvancılığı Durum Tahmin 2026, Ek Tablo 45 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2026%20Durum-Tahmin%20Raporlar%C4%B1/K%C3%BCmes%20Hayvanc%C4%B1l%C4%B1%C4%9F%C4%B1%20Durum%20Tahmin%20Raporu%202026-435%20TEPGE.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dana-eti",
+      "name": "Dana eti",
+      "unit": "1 kilo",
+      "region": "Türkiye ortalaması",
+      "source_hint": "TEPGE Kırmızı Et Durum Tahmin, Tablo 10; güncel: marketfiyati.org.tr",
+      "image": {
+        "src": "img/dana-eti.svg",
+        "alt": "Et parçası",
+        "credit": "Original illustration, CC0"
+      },
+      "current": {
+        "date": "2026-12",
+        "price": 875,
+        "status": "verified",
+        "note": "Zincir marketlerde taze dana kuşbaşının kilo fiyatının ortancası: BİM, A101, Migros, Tarım Kredi ve Hakmar 875, ŞOK 997,50 TL. Eski fiyatlar TÜİK ortalaması olduğu için karşılaştırma yaklaşıktır.",
+        "source": {
+          "title": "TÜBİTAK Market Fiyatı, zincir market raf fiyatları (23.12.2026)",
+          "url": "https://marketfiyati.org.tr/",
+          "accessed": "2026-12-23",
+          "kind": "dataset"
+        }
+      },
+      "prices": [
+        {
+          "date": "2014",
+          "price": 28.4,
+          "status": "verified",
+          "note": "O yılın Türkiye ortalaması (TÜİK tüketici fiyatı).",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kırmızı Et Durum Tahmin 2025, bölüm 2.7 ve Tablo 10 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2025%20Durum-Tahmin%20Raporlar%C4%B1/K%C4%B1rm%C4%B1z%C4%B1%20Et%20Durum%20Tahmin%20Raporu%202025-422.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2019",
+          "price": 45.6,
+          "status": "verified",
+          "note": "O yılın Türkiye ortalaması (TÜİK tüketici fiyatı).",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kırmızı Et Durum Tahmin 2025, bölüm 2.7 ve Tablo 10 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2025%20Durum-Tahmin%20Raporlar%C4%B1/K%C4%B1rm%C4%B1z%C4%B1%20Et%20Durum%20Tahmin%20Raporu%202025-422.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2020",
+          "price": 51.4,
+          "status": "verified",
+          "note": "O yılın Türkiye ortalaması (TÜİK tüketici fiyatı).",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kırmızı Et Durum Tahmin 2025, bölüm 2.7 ve Tablo 10 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2025%20Durum-Tahmin%20Raporlar%C4%B1/K%C4%B1rm%C4%B1z%C4%B1%20Et%20Durum%20Tahmin%20Raporu%202025-422.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2021",
+          "price": 62.7,
+          "status": "verified",
+          "note": "O yılın Türkiye ortalaması (TÜİK tüketici fiyatı).",
+          "source": {
+            "title": "Tarım ve Orman Bakanlığı (TEPGE), Kırmızı Et Durum Tahmin 2025, bölüm 2.7 ve Tablo 10 (kaynağı TÜİK)",
+            "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20Durum-Tahmin%20Raporlar%C4%B1/2025%20Durum-Tahmin%20Raporlar%C4%B1/K%C4%B1rm%C4%B1z%C4%B1%20Et%20Durum%20Tahmin%20Raporu%202025-422.pdf",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        }
+      ]
     }
   ]
 }

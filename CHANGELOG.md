@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.169.0] - 2026-12-23
+### Added
+- Üç yeni ürün: yumurta (1 adet), tavuk eti (1 kilo) ve dana eti (1 kilo). Eski fiyatlar TÜİK ortalaması (Tarım Bakanlığı raporlarından), bugünkü fiyat zincir marketlerin raf fiyatı (TÜBİTAK Market Fiyatı).
+### Changed
+- Sonuçta "1 asgari ücretle kaç tane alınırdı" artık uzun cümle değil, yan yana iki büyük sayı: o gün ve bugün. Bugün daha çok alınıyorsa yeşil, daha azsa kırmızı.
+
 ## [0.168.0] - 2026-12-23
 ### Added
 - Yeni ürün: GTA oyunu. GTA IV (2008), GTA V (2015 ve 2023) ve GTA VI (2026) fiyatları, kaynaklarıyla.

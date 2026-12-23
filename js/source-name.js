@@ -20,6 +20,8 @@ const NAMES = {
   'iski.istanbul': 'İSKİ',
   'ibb.gov.tr': 'İBB',
   'worldbank.org': 'Dünya Bankası',
+  'tarimorman.gov.tr': 'Tarım Bak.',
+  'marketfiyati.org.tr': 'Market Fiyatı',
   'haberturk.com': 'Habertürk',
   'alomaliye.com': 'Alomaliye',
   'bitstamp.net': 'Bitstamp',
