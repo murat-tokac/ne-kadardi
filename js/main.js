@@ -1334,6 +1334,14 @@ function rescueFocus({ includeBody = false, within = null } = {}) {
 }
 window.addEventListener('hashchange', onHashChange);
 
+// "#arsiv" and "#tahmin" match no element, so the browser keeps the old scroll position and a link tapped
+// low on the menu opened the archive halfway down. Only taps reset it: Back must keep its restored position.
+document.addEventListener('click', (e) => {
+  const link = e.target.closest?.('a[href="#arsiv"], a[href="#tahmin"]');
+  if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  window.addEventListener('hashchange', () => window.scrollTo(0, 0), { once: true });
+});
+
 const THEME_KEY = 'ne-kadardi-theme';
 
 function currentTheme() {

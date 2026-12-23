@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.170.0] - 2026-12-24
+### Changed
+- Telefonda kaydırmadan oynanıyor: "Tahmin et" düğmesi ve sonuçtaki puan çoğu telefonda artık ilk bakışta ekranda. Fişte ürünün resmi adının yanında duruyor.
+### Fixed
+- Menüde aşağıdayken açılan Fiyat Arşivi sayfanın ortasından değil en üstünden başlıyor.
+- Kaynak adı "Petrolofisi" değil "Petrol Ofisi".
+
 ## [0.169.1] - 2026-12-24
 ### Changed
 - Oyunun adresi değişti: murat-tokac.github.io/ne-kadardi. Paylaşım, hata bildirme ve yapımcı bağlantıları yeni adrese gidiyor.

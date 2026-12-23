@@ -15,7 +15,8 @@ test('maps frequent publishers explicitly', () => {
     'https://www.ntv.com.tr/e': 'NTV',
     'https://dokuman.osym.gov.tr/f': 'ÖSYM',
     'https://thedocs.worldbank.org/x.xlsx': 'Dünya Bankası',
-    'https://uzmanpara.milliyet.com.tr/g': 'Milliyet'
+    'https://uzmanpara.milliyet.com.tr/g': 'Milliyet',
+    'https://www.petrolofisi.com.tr/h': 'Petrol Ofisi'
   };
   for (const [url, name] of Object.entries(cases)) assert.equal(sourceName(url), name, url);
 });
