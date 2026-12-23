@@ -5,7 +5,7 @@ import { FOLLOW_UP_IDS, scoreTier, streakAlive } from './game.js';
 import { categoryOf } from './categories.js';
 import { questionTitle } from './share-model.js';
 import { resetShareBtn, shareTextWithStatus, shareDailyImage } from './share-ui.js';
-import { dayKey, resolveSavedDaily, dailyQuestions, dailyTitle, dailyShareText, nextReceiptIn, dailyProgressMenuText, reviewNextLine, trimLog, dailyStats, dailyMenuMeta, dailyTotalLine, dailyRowText, dailyReviewTotalLine, dailyProgressDots, dailyMilestoneLine, lastSevenDays, weekStripVisible, dailyBiggestJump, dailyBiggestJumpLine } from './daily.js';
+import { dailyProductIds, dayKey, resolveSavedDaily, dailyQuestions, dailyTitle, dailyShareText, nextReceiptIn, dailyProgressMenuText, reviewNextLine, trimLog, dailyStats, dailyMenuMeta, dailyTotalLine, dailyRowText, dailyReviewTotalLine, dailyProgressDots, dailyMilestoneLine, lastSevenDays, weekStripVisible, dailyBiggestJump, dailyBiggestJumpLine } from './daily.js';
 import { dailyIconUrls, preloadIcons } from './icon-preload.js';
 
 const $ = (id) => document.getElementById(id);
@@ -68,6 +68,13 @@ function saveDaily(daily) {
 const DAILY_LOG_KEY = 'ne-kadardi-daily-log';
 // One-shot celebration queued when a daily receipt is first logged; consumed once by the summary card.
 let pendingMilestone = null;
+
+/** Products of today's Günün Fişi while it is unfinished: other questions must not give them away. */
+export function unplayedDailyIds() {
+  const saved = loadDaily();
+  if (saved?.key === dayKey() && saved.ids.length > 0 && saved.scores.length >= saved.ids.length) return new Set();
+  return dailyProductIds(getState().all, dayKey(), categoryOf);
+}
 
 export function loadDailyLog() {
   try {

@@ -189,8 +189,21 @@ export function pickByCategory(
   today = new Date(),
   excludeProducts = null,
 ) {
-  const products = [...new Set(questions.map((q) => q.productId))];
   const cutoff = cutoffKey(today);
+  const products = [];
+  const seenProducts = new Set();
+  const hasUnseen = new Set();
+  const hasUnseenOld = new Set();
+  for (const q of questions) {
+    if (!seenProducts.has(q.productId)) {
+      seenProducts.add(q.productId);
+      products.push(q.productId);
+    }
+    if (!seen?.has(q.id) && q.id !== previousId) {
+      hasUnseen.add(q.productId);
+      if (isOlderThan(q, cutoff)) hasUnseenOld.add(q.productId);
+    }
+  }
   let own = questions;
   if (products.length >= 2) {
     let pool = products;
@@ -219,12 +232,20 @@ export function pickByCategory(
       const freshFamily = pool.filter((id) => !recentFamilies.has(familyOf(id)));
       if (freshFamily.length > 0) pool = freshFamily;
     }
+    // Prefer products that still have an unseen older question, else any unseen question,
+    // so short series do not repeat while other products still have fresh questions.
+    const withUnseenOld = pool.filter((id) => hasUnseenOld.has(id));
+    if (withUnseenOld.length > 0) pool = withUnseenOld;
+    else {
+      const withUnseen = pool.filter((id) => hasUnseen.has(id));
+      if (withUnseen.length > 0) pool = withUnseen;
+    }
     const productId = pool[Math.floor(rng() * pool.length)];
     own = questions.filter((q) => q.productId === productId);
   }
   own = preferOlder(own, cutoff);
   // Prefer years the player has not answered yet; once all are seen, cycle through them again.
-  const unseen = own.filter((q) => !seen.has(q.id) && q.id !== previousId);
+  const unseen = own.filter((q) => !seen?.has(q.id) && q.id !== previousId);
   return pickRandom(unseen.length > 0 ? unseen : own, previousId, rng);
 }
 
@@ -672,20 +693,36 @@ export const FOLLOW_UP_IDS = [
 ];
 
 /**
- * Follow-up question from the same year as `q` for a different product. Prefers everyday
- * products (FOLLOW_UP_IDS) not among the last 8 of `recentProducts`, then a different category;
- * never the product offered last time (`lastFollowId`). When every candidate is recent, the one
- * answered longest ago wins.
+ * Follow-up question from the same year as `q` for a different product. Softly skips
+ * `excludeProducts` (e.g. today's unplayed daily products), then prefers everyday products
+ * (FOLLOW_UP_IDS), unseen ones first, not among the last 8 of `recentProducts`, then a
+ * different category; never the product offered last time (`lastFollowId`). When every candidate
+ * is recent, the one answered longest ago wins.
  */
-export function pickFollowUp(q, questions, recentProducts = [], rng = Math.random, lastFollowId = null) {
+export function pickFollowUp(
+  q,
+  questions,
+  recentProducts = [],
+  rng = Math.random,
+  lastFollowId = null,
+  { seen = new Set(), excludeProducts = null } = {},
+) {
   if (!q || !Array.isArray(questions)) return null;
   const year = yearOf(q.date);
   let anyKnown = questions.filter((x) => x.productId !== q.productId && yearOf(x.date) === year);
-  if (anyKnown.some((x) => x.productId !== lastFollowId)) anyKnown = anyKnown.filter((x) => x.productId !== lastFollowId);
   if (anyKnown.length === 0) return null;
+  const excluded = toExcludedSet(null, excludeProducts);
+  if (excluded.size > 0) {
+    const allowed = anyKnown.filter((x) => !excluded.has(x.productId));
+    if (allowed.length > 0) anyKnown = allowed;
+  }
+  if (anyKnown.some((x) => x.productId !== lastFollowId)) anyKnown = anyKnown.filter((x) => x.productId !== lastFollowId);
   // A hook only tempts with something everyone has bought; obscure caps and fees fall back last.
   const known = anyKnown.filter((x) => FOLLOW_UP_IDS.includes(x.productId));
-  const sameYear = known.length > 0 ? known : anyKnown;
+  let sameYear = known.length > 0 ? known : anyKnown;
+  // After the everyday rule: a seen loaf of bread is still a better hook than an unseen notary fee.
+  const unseen = sameYear.filter((x) => !seen?.has(x.id));
+  if (unseen.length > 0) sameYear = unseen;
   const blocked = new Set(recentProducts.slice(-8));
   const fresh = sameYear.filter((x) => !blocked.has(x.productId));
   let pool = fresh.length > 0 ? fresh : sameYear;
@@ -705,12 +742,40 @@ export function pickFollowUp(q, questions, recentProducts = [], rng = Math.rando
   return own[Math.floor(rng() * own.length)];
 }
 
-/** Pick a question in `categoryId` from another product (the archive already shows `excludeProductId`). */
-export function pickFromCategory(questions, categoryId, excludeProductId, catOf = categoryOf, rng = Math.random) {
+/**
+ * Pick a question in `categoryId` from another product (the archive already shows `excludeProductId`).
+ * Softly skips `excludeProducts`, prefers dates older than `cutoff` and unseen questions, then
+ * chooses the product first so products with many rows are not favoured.
+ */
+export function pickFromCategory(
+  questions,
+  categoryId,
+  excludeProductId,
+  catOf = categoryOf,
+  rng = Math.random,
+  { seen = new Set(), excludeProducts = null, cutoff = null } = {},
+) {
   if (!Array.isArray(questions) || !categoryId || typeof catOf !== 'function') return null;
-  const pool = questions.filter((q) => q.productId !== excludeProductId && catOf(q.productId) === categoryId);
+  let pool = questions.filter((q) => q.productId !== excludeProductId && catOf(q.productId) === categoryId);
   if (pool.length === 0) return null;
-  return pool[Math.floor(rng() * pool.length)];
+  const excluded = toExcludedSet(null, excludeProducts);
+  if (excluded.size > 0) {
+    const allowed = pool.filter((q) => !excluded.has(q.productId));
+    if (allowed.length > 0) pool = allowed;
+  }
+  if (cutoff) {
+    const older = pool.filter((q) => isOlderThan(q, cutoff));
+    if (older.length > 0) pool = older;
+  }
+  if (seen?.size > 0) {
+    const unseen = pool.filter((q) => !seen.has(q.id));
+    if (unseen.length > 0) pool = unseen;
+  }
+  // Choose the product first so products with many rows are not favoured.
+  const ids = [...new Set(pool.map((q) => q.productId))];
+  const id = ids[Math.floor(rng() * ids.length)];
+  const own = pool.filter((q) => q.productId === id);
+  return own[Math.floor(rng() * own.length)];
 }
 
 const DAY_MS = 86_400_000;
