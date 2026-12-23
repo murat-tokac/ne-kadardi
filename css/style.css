@@ -1237,6 +1237,11 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 .pc-tick { font: 400 10px var(--font-mono); fill: var(--muted-on-paper); }
 .pc-draw .pc-line { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: pc-draw 0.9s ease-out 0.3s forwards; }
 @keyframes pc-draw { to { stroke-dashoffset: 0; } }
+/* On the receipt the line waits for the player to scroll to it (js/reveal.js); a revisited result shows it at once. */
+#result-screen:not(.revisit) #r-chart:not(.seen) .pc-draw .pc-line { animation-play-state: paused; }
+#r-chart .pc-draw .pc-line { animation-delay: 0s; }
+#r-chart .pc-draw .pc-area { transition: opacity 0.5s ease-out 0.6s; }
+#result-screen:not(.revisit) #r-chart:not(.seen) .pc-draw .pc-area { opacity: 0; transition: none; }
 
 /* Archive receipt: product icon and the then-vs-now takeaway above the chart */
 .timeline-receipt .result-image { display: block; margin: 0 auto 8px; }

@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.171.0] - 2026-12-24
+### Changed
+- Sonuçta fiyat grafiği sen aşağı kaydırıp ona gelince çiziliyor; "O gün" ve "Bugün" sayıları da o anda sıfırdan sayıyor. Eskiden bu hareketler fiş basılırken ekranın altında olup bitiyordu.
+
 ## [0.170.0] - 2026-12-24
 ### Changed
 - Telefonda kaydırmadan oynanıyor: "Tahmin et" düğmesi ve sonuçtaki puan çoğu telefonda artık ilk bakışta ekranda. Fişte ürünün resmi adının yanında duruyor.

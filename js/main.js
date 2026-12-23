@@ -26,6 +26,7 @@ import { initShareUi, resetShareBtn, closePreview, warmShareImage } from './shar
 import { sanitizeGuesses, rememberGuess } from './guess-memory.js';
 import { questionIconUrl, preloadIcon } from './icon-preload.js';
 import { sessionTendencyLine, advanceColdStreak } from './tendency.js';
+import { startReveal, stopReveal } from './reveal.js';
 
 const DATA_URL = 'data/prices.json';
 const $ = (id) => document.getElementById(id);
@@ -540,6 +541,7 @@ function startScoreRoll(target) {
 // Cancel any in-flight print timer, click listener, and printer audio when leaving the result screen early.
 function stopPrinting() {
   sound.stop('print');
+  stopReveal();
   stopCountUp();
   stopScoreRoll();
   clearTimeout(printTimer);
@@ -577,6 +579,7 @@ function turnIntoMachine() {
 function handOver() {
   handTimer = null;
   warmShareImage();
+  startReveal($('r-chart'), $('r-context'), document.querySelector('.session-actions'));
   const qs = $('question-screen');
   $('result-screen').classList.add('handed');
   if (qs.hidden || !qs.classList.contains('as-machine')) return;
@@ -871,6 +874,8 @@ function renderResult(q, r) {
   renderContext(contextText, buildContextPair(q, state.all));
   $('r-context').hidden = !contextText;
 
+  $('r-chart').classList.remove('seen');
+  $('r-context').classList.remove('seen');
   renderPriceChart('r-chart', q.productId, q.date, r.guess);
 
   const taxText = buildTaxLine(q);

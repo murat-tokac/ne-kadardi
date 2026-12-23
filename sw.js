@@ -3,7 +3,7 @@
 // everywhere yet, so the version is repeated here and tests/version.test.js checks it
 // against package.json. A release bump therefore always changes this file, which makes
 // browsers install the new worker, precache fresh files and drop the old cache.
-const VERSION = '0.170.0';
+const VERSION = '0.171.0';
 const CACHE = `ne-kadardi-v${VERSION}`;
 const FONT_CACHE = 'ne-kadardi-fonts';
 
@@ -21,6 +21,7 @@ const PRECACHE = [
   'js/categories.js',
   'js/confetti.js',
   'js/count-up.js',
+  'js/reveal.js',
   'js/fact.js',
   'js/format.js',
   'js/game.js',
