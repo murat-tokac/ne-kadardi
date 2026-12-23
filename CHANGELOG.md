@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.169.1] - 2026-12-24
+### Changed
+- Oyunun adresi değişti: murat-tokac.github.io/ne-kadardi. Paylaşım, hata bildirme ve yapımcı bağlantıları yeni adrese gidiyor.
+
 ## [0.169.0] - 2026-12-23
 ### Added
 - Üç yeni ürün: yumurta (1 adet), tavuk eti (1 kilo) ve dana eti (1 kilo). Eski fiyatlar TÜİK ortalaması (Tarım Bakanlığı raporlarından), bugünkü fiyat zincir marketlerin raf fiyatı (TÜBİTAK Market Fiyatı).

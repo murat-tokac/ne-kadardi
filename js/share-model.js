@@ -98,7 +98,7 @@ export function buildShareImageModel(q, r, { contextLine = null, taxLine = null 
     contextText: contextLine || null,
     taxLine: compactTaxLine || null,
     iconSrc: q.image ? q.image.src : null,
-    siteAddress: 'murtibad.github.io/ne-kadardi'
+    siteAddress: 'murat-tokac.github.io/ne-kadardi'
   };
 }
 

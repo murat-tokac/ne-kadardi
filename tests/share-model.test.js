@@ -6,7 +6,7 @@ import { formatPrice } from '../js/format.js';
 test('buildShareText formats exactly like the old share text', () => {
   const q = { date: '2015-01', name: 'Benzin', label: 'Kurşunsuz 95', price: 4.2 };
   const r = { guess: 4, score: 98 };
-  const url = 'https://murtibad.github.io/ne-kadardi/';
+  const url = 'https://murat-tokac.github.io/ne-kadardi/';
   const txt = buildShareText(q, r, url);
   assert.equal(txt, [
     'Ne Kadardı? 🤔',

@@ -4,7 +4,7 @@ A small browser game about inflation in Turkey. You see a product and a date
 ("Ocak 2012 · 1 litre benzin"), guess the price, and get a receipt-style result:
 the real price, how many times off you were, and what it costs today.
 
-**Play:** https://murtibad.github.io/ne-kadardi/
+**Play:** https://murat-tokac.github.io/ne-kadardi/
 
 ## Features
 
