@@ -285,3 +285,9 @@ test('dayKey formats the local calendar date as YYYY-MM-DD', async () => {
   assert.equal(dayKey(new Date(2026, 9, 26, 23, 45)), '2026-10-26');
   assert.equal(dayKey(new Date(2026, 0, 5, 0, 10)), '2026-01-05');
 });
+
+test('parseGuess reads grouped kuruş; readoutText rounds up to a thousand', async () => {
+  const { parseGuess, readoutText } = await import('../js/format.js');
+  assert.equal(parseGuess('1.500 kuruş'), 15);
+  assert.equal(readoutText(999.999), readoutText(1000));
+});

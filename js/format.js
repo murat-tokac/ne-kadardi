@@ -56,9 +56,9 @@ export function parseGuess(input) {
   if (typeof input !== 'string') return null;
   const trimmed = input.trim();
   // Kuruş-only shorthand has no lira/TL/₺ part; convert to lira directly.
-  const kurusMatch = trimmed.match(/^(\d+)\s*(?:kuruş|krş|kr)$/i);
+  const kurusMatch = trimmed.match(/^(\d+|[1-9]\d{0,2}(?:\.\d{3})+)\s*(?:kuruş|krş|kr)$/i);
   if (kurusMatch) {
-    const value = Number(kurusMatch[1]) / 100;
+    const value = Number(kurusMatch[1].replace(/\./g, '')) / 100;
     return Number.isFinite(value) && value > 0 ? value : null;
   }
   // People write the unit by habit ("4,5 lira", "20 TL"); the box already shows ₺, so the word is dropped.
@@ -228,7 +228,8 @@ export function readAmount(value) {
  */
 export function readoutText(value) {
   if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) return '';
-  if (value >= 1000) return readAmount(value);
+  // 999,999 rounds up to a full thousand.
+  if (Math.round(value * 100) >= 100000) return readAmount(value);
 
   const totalKurus = Math.round(value * 100);
   if (totalKurus <= 0) return '';

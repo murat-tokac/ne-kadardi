@@ -147,16 +147,22 @@ function renderProgress() {
   $('archive-progress-text').textContent = text;
   el.hidden = text === '';
   // Opening an unticked product shows its prices; this asks about one before they are seen.
-  const pool = getState().timelines.map((t) => t.id).filter((id) => !guessed.has(id) && getState().all.some((q) => q.productId === id));
+  const askable = new Set(getState().all.map((q) => q.productId));
+  const pool = getState().timelines.map((t) => t.id).filter((id) => !guessed.has(id) && askable.has(id));
   $('archive-try-new').hidden = pool.length === 0;
   $('archive-try-new').onclick = () => {
+    // Not the product on screen: its prices are right there.
+    const hidden = pool.filter((id) => id !== getState().selectedTimelineProduct);
+    const from = hidden.length > 0 ? hidden : pool;
     history.pushState(null, '', '#tahmin');
-    deps.nextQuestion(pool[Math.floor(Math.random() * pool.length)]);
+    deps.nextQuestion(from[Math.floor(Math.random() * from.length)]);
   };
 }
 
 function renderCategoryChips() {
   const catPicker = $('category-picker');
+  // Typing in the search box renders on every key; the categories only change when one is tapped.
+  if (catPicker.querySelector('[aria-pressed="true"]')?.dataset.cat === getState().timelineCategory) return;
   catPicker.textContent = '';
   for (const c of [{ id: 'all', label: 'Tümü' }, ...CATEGORIES]) {
     if (c.id !== 'all' && filterTimelines(getState().timelines, c.id).length === 0) continue;

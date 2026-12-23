@@ -27,6 +27,12 @@ test('rank bar fills between two titles', () => {
   assert.equal(rankPercent(NaN), 0);
 });
 
+test('no unbreakable piece is wider than a 320 px phone (about 35 mono letters)', () => {
+  for (const total of [0, 1, 250, 1000, 2500, 5000, 10000, 20000, 20001, 40000]) {
+    for (const piece of rankText(total).split(' ')) assert.ok(piece.length <= 35, piece);
+  }
+});
+
 test('thresholds rise', () => {
   for (let i = 1; i < RANKS.length; i += 1) assert.ok(RANKS[i].from > RANKS[i - 1].from);
 });
