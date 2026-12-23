@@ -2375,7 +2375,9 @@ main:has(#message-screen:not([hidden])) ~ .site-footer { visibility: hidden; }
 
 /* iPhone tick: a see-through label over the button; the finger must land on it (js/touch-tick.js). */
 .touch-tick { position: absolute; inset: 0; border-radius: inherit; cursor: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.touch-tick input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.touch-tick input { position: absolute; width: 1px; height: 1px; min-height: 0 !important; margin: 0; padding: 0 !important; opacity: 0; pointer-events: none; }
+/* The label's anchor; :where() has no weight, so any button with its own position keeps it. */
+:where(button, a.mode-card) { position: relative; }
 
 /* New Year snow behind the menu (js/season.js); the other screens stay calm for reading. */
 #snow { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }

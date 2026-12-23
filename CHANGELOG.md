@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.166.1] - 2026-12-23
+### Fixed
+- Çok oynayınca hep aynı birkaç ürünün eski soruları dönüp duruyordu; artık bütün ürünler sırayla geliyor.
+- Yılbaşı gecesi oyun başka bir ekrandayken açık kalırsa yeni asgari ücret de geliyor.
+- Arşivdeki "Yeni bir ürün dene" ekranda fiyatları açık duran ürünü sormuyor.
+- iPhone'da titreşim düğmeleri klavye ve ekran okuyucu odağını kaybettirmiyor.
+- En uzun unvan satırı küçük telefonda taşmıyor. "1.500 kuruş" yazılınca kabul ediliyor.
+
 ## [0.166.0] - 2026-12-23
 ### Removed
 - Günün Fişi ve ona bağlı "2026 Fişin" yıl özeti. Oyun artık tek oyun modu (Fiyat Tahmini) ve Fiyat Arşivi. Gün serisi normal sorularla devam ediyor.

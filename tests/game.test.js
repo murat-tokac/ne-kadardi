@@ -1143,3 +1143,13 @@ test('pickFollowUp keeps an everyday product even when only obscure ones are uns
   const pick = followUp(all[0], all, [], () => 0, null, { seen: new Set(['benzin@2015']) });
   assert.equal(pick.productId, 'benzin');
 });
+
+test('pickByCategory does not get stuck on products whose only unseen row is too recent to be asked', () => {
+  const today = new Date(2026, 9, 26);
+  const mk = (productId, date) => ({ id: `${productId}@${date}`, productId, date });
+  const qs = [mk('dolar', '2015-01'), mk('dolar', '2026-07'), mk('ekmek', '2015-01'), mk('netflix', '2015-01')];
+  const seen = new Set(['dolar@2015-01', 'ekmek@2015-01', 'netflix@2015-01']);
+  const got = new Set();
+  for (let i = 0; i < 30; i += 1) got.add(pickByCategory(qs, [], null, () => i / 30, seen, today).productId);
+  assert.deepEqual([...got].sort(), ['dolar', 'ekmek', 'netflix']);
+});

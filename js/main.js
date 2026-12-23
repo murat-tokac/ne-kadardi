@@ -1054,10 +1054,15 @@ function loadPrices(rawData) {
   state.timelines = buildTimelines(state.raw);
 }
 
+// Midnight can pass on any screen, so every navigation checks too, not only the visible menu.
+function applyNewPrices() {
+  if (applyUpcoming(state.raw, dayKey()) !== state.raw) loadPrices(state.raw);
+}
+
 function refreshHomeIfNewDay() {
   if (document.visibilityState !== 'visible' || $('home-screen').hidden || homeDay === null) return;
   if (dayKey() === homeDay) return;
-  if (applyUpcoming(state.raw, dayKey()) !== state.raw) loadPrices(state.raw);
+  applyNewPrices();
   renderHome();
 }
 
@@ -1254,6 +1259,7 @@ function onHashChange() {
   closePreview(); // Back while the preview is open must not leave the modal over another screen
   const hash = location.hash;
   if (state.all.length === 0) return;
+  applyNewPrices();
   if (hash !== '#tahmin' || !state.question || state.lastGameScreen !== 'result-screen') {
     stopPrinting();
   }

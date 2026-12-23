@@ -194,14 +194,17 @@ export function pickByCategory(
   const seenProducts = new Set();
   const hasUnseen = new Set();
   const hasUnseenOld = new Set();
+  const hasOld = new Set();
   for (const q of questions) {
     if (!seenProducts.has(q.productId)) {
       seenProducts.add(q.productId);
       products.push(q.productId);
     }
+    const older = isOlderThan(q, cutoff);
+    if (older) hasOld.add(q.productId);
     if (!seen?.has(q.id) && q.id !== previousId) {
       hasUnseen.add(q.productId);
-      if (isOlderThan(q, cutoff)) hasUnseenOld.add(q.productId);
+      if (older) hasUnseenOld.add(q.productId);
     }
   }
   let own = questions;
@@ -237,7 +240,9 @@ export function pickByCategory(
     const withUnseenOld = pool.filter((id) => hasUnseenOld.has(id));
     if (withUnseenOld.length > 0) pool = withUnseenOld;
     else {
-      const withUnseen = pool.filter((id) => hasUnseen.has(id));
+      // preferOlder below never asks a recent row of a product that has older ones: counting it as
+      // unseen would keep the same few products coming back forever.
+      const withUnseen = pool.filter((id) => hasUnseen.has(id) && !hasOld.has(id));
       if (withUnseen.length > 0) pool = withUnseen;
     }
     const productId = pool[Math.floor(rng() * pool.length)];

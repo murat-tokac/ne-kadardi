@@ -31,7 +31,8 @@ function addSwitch(host, allowed) {
     e.stopPropagation();
     host.click();
   });
-  if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  // The hidden switch may take the focus on a tap; it belongs to the button (Enter, screen readers).
+  input.addEventListener('focus', () => host.focus({ preventScroll: true }));
   host.append(label);
 }
 

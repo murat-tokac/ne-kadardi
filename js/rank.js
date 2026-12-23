@@ -17,11 +17,11 @@ function rankIndex(total) {
   return RANKS.findLastIndex((r) => r.from <= Math.max(0, t));
 }
 
-/** Menu line (the second half wraps as one piece), e.g. "Unvanın: Kasiyer · Bakkal için 320 puan daha". */
+/** Menu line (the second half wraps as one piece; only a two-word title may split, it is too long for a 320 px phone), e.g. "Unvanın: Kasiyer · Bakkal için 320 puan daha". */
 export function rankText(total) {
   const i = rankIndex(total);
   const next = RANKS[i + 1];
-  return `Unvanın: ${RANKS[i].name}${next ? ` · ${`${next.name} için ${formatNumber(next.from - Math.max(0, total || 0))} puan daha`.replaceAll(' ', '\u00a0')}` : ''}`;
+  return `Unvanın: ${RANKS[i].name}${next ? ` · ${next.name}\u00a0için\u00a0${formatNumber(next.from - Math.max(0, total || 0))}\u00a0puan\u00a0daha` : ''}`;
 }
 
 /** Receipt line on the answer that crosses a threshold, else ''. */
