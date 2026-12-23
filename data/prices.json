@@ -2149,6 +2149,21 @@
           "kind": "official"
         }
       },
+      "upcoming": [
+        {
+          "date": "2027-01",
+          "effective_from": "2027-01-01",
+          "price": 36521.1,
+          "status": "verified",
+          "note": "Net asgari ücret. 22.12.2026'da açıklandı, 01.01.2027'den itibaren geçerli.",
+          "source": {
+            "title": "ÇSGB, 2027 Yılında Geçerli Olacak Yeni Asgari Ücret 36 Bin 521 Lira Olarak Belirlendi",
+            "url": "https://www.csgb.gov.tr/haberler/2027-yilinda-gecerli-olacak-yeni-asgari-ucret-36-bin-521-lira-olarak-belirlendi/",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        }
+      ],
       "prices": [
         {
           "date": "2010-01",

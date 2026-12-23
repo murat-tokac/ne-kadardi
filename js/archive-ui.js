@@ -6,6 +6,8 @@ import { pickFromCategory, isAmount } from './game.js';
 import { renderPriceChart } from './chart-ui.js';
 import { guessedProductIds, progressText } from './progress.js';
 import { guessFor } from './guess-memory.js';
+import { dayKey } from './daily.js';
+import { upcomingText } from './upcoming.js';
 
 const $ = (id) => document.getElementById(id);
 let deps = null;
@@ -310,6 +312,9 @@ function renderTimelineHeader(product) {
     : '';
   $('t-summary').textContent = summary;
   $('t-summary').hidden = !summary;
+  const upcoming = upcomingText(getState().raw?.products.find((p) => p.id === product.id), dayKey(), isAmount(product.id));
+  $('t-upcoming').textContent = upcoming;
+  $('t-upcoming').hidden = !upcoming;
   const playBtn = $('t-play');
   if (playBtn) {
     // Ask another product from the same category: this product's prices are right on screen.

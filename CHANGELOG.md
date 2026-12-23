@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.164.0] - 2026-12-23
+### Added
+- 2027 asgari ücreti (net 36.521,10 TL, ÇSGB): arşivde "Yeni tutar 1 Ocak 2027'de başlıyor" satırı çıkıyor; 1 Ocak'ta kendiliğinden güncel tutar oluyor ve sorulara ekleniyor. Önceden açıklanan diğer fiyatlar da aynı yolla eklenebilir (`upcoming`, docs/DATA.md).
+
 ## [0.163.16] - 2026-12-18
 ### Added
 - Yakıt geçmişi 2010-2015: benzin (2010'dan), motorin (2011 Temmuz'dan) ve otogaz (2013'ten) için Ocak ve Temmuz fiyatları, İstanbul Avrupa Yakası. Kaynak Petrol Ofisi ve Aygaz fiyat arşivleri (tek dağıtıcı; 2016 sonrası EPDK ortalamasıyla en çok 2 kuruş fark).

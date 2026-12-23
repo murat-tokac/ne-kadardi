@@ -3,6 +3,7 @@ import { parseGuess, formatPrice, formatPeriod, formatIncrease, escapeHTML, inPe
 import { actualLabel, buildQuestions, isAmount, openerFor, OPENER_IDS, buildContextLine, pickByCategory, pickForProduct, pickForYear, pickFollowUp, scoreGuess, scoreTier, streakAlive, updateStreak, isFirstAnswerOfDay, yearOf, shouldReplaceBestGuess, resolveBestGuess, matchGuessedPeriod, timeWarpText, TIME_WARP_MIN_FACTOR, homeStreakText } from './game.js';
 import { createSoundPlayer, soundForResult, haptic } from './sound.js';
 import { buildTimelines } from './timeline.js';
+import { applyUpcoming } from './upcoming.js';
 import { CATEGORIES, categoryOf } from './categories.js';
 import { sourceKindLabel } from './source-kind.js';
 import { sourceLinkText } from './source-name.js';
@@ -1103,9 +1104,18 @@ async function renderTimelineScreen(focusProductId = null) {
 // Day the menu was last drawn for: the streak lines ("Serini koru", "🔥 N gün") go stale after midnight.
 let homeDay = null;
 let streakFlarePending = false;
+// Announced prices (e.g. next year's minimum wage) join the game on the day they take effect.
+function loadPrices(rawData) {
+  state.raw = applyUpcoming(rawData, dayKey());
+  state.all = buildQuestions(state.raw);
+  state.timelines = buildTimelines(state.raw);
+}
+
 function refreshHomeIfNewDay() {
   if (document.visibilityState !== 'visible' || $('home-screen').hidden || homeDay === null) return;
-  if (dayKey() !== homeDay) renderHome();
+  if (dayKey() === homeDay) return;
+  if (applyUpcoming(state.raw, dayKey()) !== state.raw) loadPrices(state.raw);
+  renderHome();
 }
 
 function renderHome() {
@@ -1506,9 +1516,7 @@ async function init() {
     const res = await fetch(DATA_URL);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const rawData = await res.json();
-    state.raw = rawData;
-    state.all = buildQuestions(rawData);
-    state.timelines = buildTimelines(rawData);
+    loadPrices(rawData);
     initFactYearPicker();
   } catch (err) {
     console.error(err);
