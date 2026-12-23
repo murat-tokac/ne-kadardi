@@ -6,6 +6,8 @@ import { pickFromCategory, isAmount } from './game.js';
 import { renderPriceChart } from './chart-ui.js';
 import { guessedProductIds, progressText } from './progress.js';
 import { guessFor } from './guess-memory.js';
+import { dayKey, dailyProductIds } from './daily.js';
+import { upcomingText } from './upcoming.js';
 
 const $ = (id) => document.getElementById(id);
 let deps = null;
@@ -143,8 +145,19 @@ let guessed = new Set();
 function renderProgress() {
   const el = $('archive-progress');
   const text = progressText(getState().timelines.length, guessed.size);
-  el.textContent = text;
+  $('archive-progress-text').textContent = text;
   el.hidden = text === '';
+  // Opening an unticked product shows its prices; this asks about one before they are seen.
+  const today = dailyProductIds(getState().all, dayKey(), categoryOf);
+  const fresh = getState().timelines.map((t) => t.id).filter((id) => !guessed.has(id) && getState().all.some((q) => q.productId === id));
+  const unspoiled = fresh.filter((id) => !today.has(id));
+  const pool = unspoiled.length > 0 ? unspoiled : fresh;
+  $('archive-try-new').hidden = pool.length === 0;
+  $('archive-try-new').onclick = () => {
+    if (getState().daily) { getState().daily = null; deps.syncSkipBtn(); }
+    history.pushState(null, '', '#tahmin');
+    deps.nextQuestion(pool[Math.floor(Math.random() * pool.length)]);
+  };
 }
 
 function renderCategoryChips() {
@@ -310,6 +323,9 @@ function renderTimelineHeader(product) {
     : '';
   $('t-summary').textContent = summary;
   $('t-summary').hidden = !summary;
+  const upcoming = upcomingText(getState().raw?.products.find((p) => p.id === product.id), dayKey(), isAmount(product.id));
+  $('t-upcoming').textContent = upcoming;
+  $('t-upcoming').hidden = !upcoming;
   const playBtn = $('t-play');
   if (playBtn) {
     // Ask another product from the same category: this product's prices are right on screen.

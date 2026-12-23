@@ -44,26 +44,35 @@ export function formatNumber(value, options = {}, locale = 'tr-TR') {
 /**
  * Parse a price typed by the user. Returns a positive number or null.
  *
- * Accepted: "4,5", "4.5", "1.250", "1.250,75", "12 ₺", "3,5 TL".
+ * Accepted: "4,5", "4.5", ",75", ".75", "1.250", "1.250,75", "12 ₺", "3,5 TL",
+ * "50 kuruş", "50 kr", "50 krş".
  * Rules:
+ *  - A bare kuruş amount ("50 kuruş", "50 kr", "50 krş", no lira/TL/₺ part) divides by 100.
  *  - If a comma exists, it is the decimal separator and dots are thousands separators.
  *  - If only dots exist and they look like thousands groups ("1.250", "12.000.000"),
- *    they are thousands separators; otherwise a single dot is a decimal point ("4.5").
+ *    they are thousands separators; otherwise a single dot is a decimal point ("4.5", ".75").
  */
 export function parseGuess(input) {
   if (typeof input !== 'string') return null;
+  const trimmed = input.trim();
+  // Kuruş-only shorthand has no lira/TL/₺ part; convert to lira directly.
+  const kurusMatch = trimmed.match(/^(\d+)\s*(?:kuruş|krş|kr)$/i);
+  if (kurusMatch) {
+    const value = Number(kurusMatch[1]) / 100;
+    return Number.isFinite(value) && value > 0 ? value : null;
+  }
   // People write the unit by habit ("4,5 lira", "20 TL"); the box already shows ₺, so the word is dropped.
-  const s = input.trim().replace(/₺|t\.?l\.?|lira/gi, '').replace(/\s+/g, '');
+  const s = trimmed.replace(/₺|t\.?l\.?|lira/gi, '').replace(/\s+/g, '');
   if (s === '') return null;
 
   let normalized;
   if (s.includes(',')) {
-    if (!/^[1-9]\d{0,2}(\.\d{3})*(,\d+)?$|^\d+(,\d+)?$/.test(s)) return null;
+    if (!/^[1-9]\d{0,2}(\.\d{3})*(,\d+)?$|^\d*(,\d+)$/.test(s)) return null;
     normalized = s.replace(/\./g, '').replace(',', '.');
   // The first group may not start with 0: "0.250" is 0,25 (a decimal point), not a thousands group.
   } else if (/^[1-9]\d{0,2}(\.\d{3})+$/.test(s)) {
     normalized = s.replace(/\./g, '');
-  } else if (/^\d+(\.\d+)?$/.test(s)) {
+  } else if (/^\d+(\.\d+)?$|^\.\d+$/.test(s)) {
     normalized = s;
   } else {
     return null;
@@ -174,7 +183,7 @@ export function formatPeriod(date) {
 
 /**
  * Convert a positive number into a readable Turkish magnitude string so players
- * do not lose count of zeros when typing large prices, e.g. 1250000 -> "1 milyon 250 bin ₺".
+ * do not lose count of zeros when typing large prices, e.g. 1250000 -> "1 milyon 250 bin lira".
  */
 export function readAmount(value) {
   if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) return '';
@@ -210,17 +219,16 @@ export function readAmount(value) {
     parts.push(`0,${decStr}`);
   }
 
-  return `${parts.join(' ')} ₺`;
+  return `${parts.join(' ')} lira`;
 }
 
 /**
  * Convert a typed price into a plain-language readout so players can confirm
- * decimal kuruş or large thousands before submitting.
+ * what they typed (kuruş, whole liras, or large thousands) before submitting.
  */
 export function readoutText(value) {
   if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) return '';
   if (value >= 1000) return readAmount(value);
-  if (Number.isInteger(value)) return '';
 
   const totalKurus = Math.round(value * 100);
   if (totalKurus <= 0) return '';
@@ -229,7 +237,7 @@ export function readoutText(value) {
   const kurus = totalKurus % 100;
 
   if (lira === 0) return `${kurus} kuruş`;
-  // When kuruş rounds to 0 (e.g. 4.999), show whole liras without a trailing zero kuruş.
+  // Whole liras (and values whose kuruş rounds to 0, e.g. 4.999) omit a trailing zero kuruş.
   if (kurus === 0) return `${lira} lira`;
   return `${lira} lira ${kurus} kuruş`;
 }

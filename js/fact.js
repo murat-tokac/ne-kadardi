@@ -39,29 +39,43 @@ export function factYears(timelines, { minProducts = DEFAULT_MIN_YEAR_PRODUCTS }
 
 /**
  * Pick a fact from the archive timelines: a verified price of a product next to its
- * current price (oldest verified price by default, or the product's price from `year`
- * when given). `random` is injectable for tests. Avoids `skipId` (the fact shown just
- * before) when another product qualifies. Returns null when no product qualifies.
+ * current price (a random qualifying row of the chosen product by default, or the
+ * product's price from `year` when given). `random` is injectable for tests. Avoids
+ * `skipId` (the fact shown just before) when another product qualifies, and softly
+ * filters out `avoidIds` ("productId@date") unless doing so would empty the choice.
+ * Returns null when no product qualifies.
  */
-export function pickFact(timelines, { random = Math.random, skipId = null, year = null } = {}) {
+export function pickFact(timelines, { random = Math.random, skipId = null, year = null, avoidIds = null } = {}) {
   const targetYear = year === null || year === undefined || year === '' ? null : Number(year);
   if (targetYear !== null && !Number.isInteger(targetYear)) return null;
 
+  const hasAvoid = Boolean(avoidIds && avoidIds.size > 0);
   const candidates = [];
   for (const t of timelines ?? []) {
     const current = t.rows?.find((r) => r.isCurrent);
     if (!current) continue;
-    const picked = targetYear === null
-      ? t.rows?.[0]
-      : t.rows?.find((r) => !r.isCurrent && r !== current && rowYear(r.date) === targetYear && current.price / r.price >= MIN_RATIO);
-    if (!picked || picked === current || picked.isCurrent) continue;
-    const ratio = current.price / picked.price;
-    if (!(ratio >= MIN_RATIO)) continue;
-    candidates.push({ t, picked, current, ratio });
+    const rows = (t.rows ?? []).filter((r) => (
+      !r.isCurrent
+      && r !== current
+      && r.price > 0
+      && (targetYear === null || rowYear(r.date) === targetYear)
+      && current.price / r.price >= MIN_RATIO
+    ));
+    if (rows.length === 0) continue;
+    const freshRows = hasAvoid ? rows.filter((r) => !avoidIds.has(`${t.id}@${r.date}`)) : rows;
+    candidates.push({ t, current, rows, freshRows });
   }
-  const pool = candidates.length > 1 ? candidates.filter((c) => c.t.id !== skipId) : candidates;
+  const bySkip = candidates.length > 1 ? candidates.filter((c) => c.t.id !== skipId) : candidates;
+  const withFresh = hasAvoid ? bySkip.filter((c) => c.freshRows.length > 0) : bySkip;
+  // Soft filter: fall back when avoiding would leave nothing to show.
+  const pool = withFresh.length > 0 ? withFresh : bySkip;
   if (pool.length === 0) return null;
-  const { t, picked, current, ratio } = pool[Math.floor(random() * pool.length) % pool.length];
+
+  const pick = (list) => list[Math.floor(random() * list.length) % list.length];
+  const { t, current, rows, freshRows } = pick(pool);
+  const rowPool = freshRows.length > 0 ? freshRows : rows;
+  const picked = targetYear === null ? pick(rowPool) : rowPool[0];
+  const ratio = current.price / picked.price;
   return {
     productId: t.id,
     date: picked.date,

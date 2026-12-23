@@ -16,6 +16,7 @@
     "source_hint": "...",              // where to look; not shown in the UI
     "image": { "src": "img/benzin.svg", "alt": "Benzin pompası", "credit": "Original illustration, CC0" }, // optional
     "current": { /* entry: today's price */ },
+    "upcoming": [ /* optional: announced entries plus "effective_from": "2027-01-01" */ ],
     "prices": [ /* entries */ ]
   }]
 }
@@ -52,6 +53,9 @@ Entry:
 - Prices from 2005 to 2008 were in YTL; 1 YTL = 1 TL today, so no conversion is needed.
   Nothing before 2005.
 - `current` is "today's price" and goes stale. Update it with its date; the UI shows the date.
+- A price announced before it takes effect goes in `upcoming` with `effective_from`. The archive mentions it,
+  and on that local day the game turns it into `current` and a history row by itself (`js/upcoming.js`).
+  Add only officially announced values; move them into `prices`/`current` at the next data update.
 
 ## Source kind
 

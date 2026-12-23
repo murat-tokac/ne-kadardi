@@ -69,7 +69,7 @@ const DAILY_LOG_KEY = 'ne-kadardi-daily-log';
 // One-shot celebration queued when a daily receipt is first logged; consumed once by the summary card.
 let pendingMilestone = null;
 
-function loadDailyLog() {
+export function loadDailyLog() {
   try {
     return trimLog(JSON.parse(localStorage.getItem(DAILY_LOG_KEY)));
   } catch(e) {}
@@ -359,7 +359,7 @@ export function initDailyReview() {
     shareTextWithStatus(dailyShareText({
       key: saved.key,
       scores: saved.scores,
-      url: location.origin + location.pathname,
+      url: `${location.origin}${location.pathname}#gunun-fisi`, // a friend lands on the same five questions
       streak: reviewStreak(),
     }), $('daily-review-share'));
   });

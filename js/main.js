@@ -1,8 +1,12 @@
 // UI wiring: loads data, renders screens, handles input. Logic lives in game.js and format.js.
 import { parseGuess, formatPrice, formatPeriod, formatIncrease, escapeHTML, inPeriod, shortTitle, unitLine, formatRatio, readoutText, formatInputThousands, keyboardFitDelta } from './format.js';
-import { actualLabel, buildQuestions, isAmount, openerFor, OPENER_IDS, buildContextLine, pickByCategory, pickForProduct, pickForYear, pickFollowUp, scoreGuess, scoreTier, streakAlive, updateStreak, isFirstAnswerOfDay, yearOf, shouldReplaceBestGuess, resolveBestGuess, matchGuessedPeriod, timeWarpText, TIME_WARP_MIN_FACTOR, homeStreakText } from './game.js';
+import { actualLabel, buildQuestions, isAmount, isOlderThan, cutoffKey, openerFor, OPENER_IDS, buildContextLine, pickByCategory, pickForProduct, pickForYear, pickFollowUp, scoreGuess, scoreTier, streakAlive, updateStreak, isFirstAnswerOfDay, yearOf, shouldReplaceBestGuess, resolveBestGuess, matchGuessedPeriod, timeWarpText, TIME_WARP_MIN_FACTOR, homeStreakText } from './game.js';
 import { createSoundPlayer, soundForResult, haptic } from './sound.js';
 import { buildTimelines } from './timeline.js';
+import { applyUpcoming } from './upcoming.js';
+import { initTouchTick } from './touch-tick.js';
+import { renderSnow } from './season.js';
+import { recapYear, buildYearRecap, recapTitle, recapHtml, recapShareText } from './year-recap.js';
 import { CATEGORIES, categoryOf } from './categories.js';
 import { sourceKindLabel } from './source-kind.js';
 import { sourceLinkText } from './source-name.js';
@@ -18,10 +22,10 @@ import { buildPriceChart } from './price-chart.js';
 import { initChartUi, renderPriceChart } from './chart-ui.js';
 import { countUpFrames, easeOutCubic } from './count-up.js';
 import { parseQuestionParam, resolveFriendLink, LINK_NOT_FOUND_TEXT, friendIntroText, compareFriendScore } from './ask-link.js';
-import { initShareUi, resetShareBtn, closePreview, warmShareImage } from './share-ui.js';
-import { dayKey, dailyProductIds } from './daily.js';
+import { shareTextWithStatus, initShareUi, resetShareBtn, closePreview, warmShareImage } from './share-ui.js';
+import { dayKey, dailyProductIds, reviewNextLine } from './daily.js';
 import { sanitizeGuesses, rememberGuess } from './guess-memory.js';
-import { initDailyUi, isDailyEndTurn, setDailyEndTurn, syncSkipBtn, recordDailyAnswer, dailyNextId, skipDaily, startOrShareDaily, renderDailyCard, renderDailyMenu, endDailyDetour, closeDailyReview, renderDailyRound } from './daily-ui.js';
+import { loadDailyLog, initDailyUi, isDailyEndTurn, setDailyEndTurn, syncSkipBtn, recordDailyAnswer, dailyNextId, skipDaily, startOrShareDaily, renderDailyCard, renderDailyMenu, endDailyDetour, closeDailyReview, renderDailyRound } from './daily-ui.js';
 import { questionIconUrl, preloadIcon } from './icon-preload.js';
 import { sessionTendencyLine, advanceColdStreak } from './tendency.js';
 
@@ -827,7 +831,9 @@ function renderResult(q, r) {
   // The slip already showed its everyday product; dollar and wage only if hint 2 (or the rates-only hint) was used.
   const ratesSeen = r.hintsUsed >= 2 || (r.hinted && !r.hintProductId);
   const hintSeen = new Set([r.hintProductId, ...(ratesSeen ? ['dolar', 'asgari-ucret'] : [])]);
-  const followPool = r.hinted ? state.all.filter((x) => !hintSeen.has(x.productId)) : state.all;
+  // Same rule as normal questions: a price from the last 12 months is no fun to guess.
+  const followCutoff = cutoffKey();
+  const followPool = state.all.filter((x) => isOlderThan(x, followCutoff) && !(r.hinted && hintSeen.has(x.productId)));
   const followUp = state.daily && state.daily.scores.length < state.daily.ids.length
     ? null
     : (state.lastFollow?.qid === q.id && state.lastFollow.pick) || pickFollowUp(q, followPool, state.recentProducts, Math.random, state.lastFollow?.pick?.productId ?? null);
@@ -845,7 +851,7 @@ function renderResult(q, r) {
     }
   }
   // renderReportCard ends a finished daily run, so read the run first for the line under the receipt.
-  const dailyRun = state.daily ? { done: state.daily.scores.length, of: state.daily.ids.length, total: state.daily.scores.reduce((s, n) => s + n, 0) } : null;
+  const dailyRun = state.daily ? { done: state.daily.scores.length, of: state.daily.ids.length, total: state.daily.scores.reduce((s, n) => s + n, 0), key: state.daily.key } : null;
   renderReportCard();
   const ytl = ytlNote(yearOf(q.date), q.price);
   $('r-ytl').textContent = ytl || '';
@@ -891,7 +897,9 @@ function renderResult(q, r) {
   // One line on a 360 px phone: the best score already sits on the home menu.
   const streakHint = r.streakBump >= 2 ? ` · 🔥 ${r.streakBump} gün` : '';
   // During Günün Fişi the line follows the receipt (its own total), not the free-play counters.
-  const sessionText = dailyRun
+  const sessionText = dailyRun && dailyRun.done >= dailyRun.of
+    ? `Günün fişi tamam · ${reviewNextLine(dailyRun.key, dayKey())}` // the card above already has the total
+    : dailyRun
     ? `Günün fişi ${dailyRun.done}/${dailyRun.of} · toplam ${dailyRun.total}`
     // After one question an "ortalama" is just the score above it again.
     : state.played === 1 ? 'İlk soru tamam'
@@ -1103,9 +1111,29 @@ async function renderTimelineScreen(focusProductId = null) {
 // Day the menu was last drawn for: the streak lines ("Serini koru", "🔥 N gün") go stale after midnight.
 let homeDay = null;
 let streakFlarePending = false;
+// Announced prices (e.g. next year's minimum wage) join the game on the day they take effect.
+function loadPrices(rawData) {
+  state.raw = applyUpcoming(rawData, dayKey());
+  state.all = buildQuestions(state.raw);
+  state.timelines = buildTimelines(state.raw);
+}
+
 function refreshHomeIfNewDay() {
   if (document.visibilityState !== 'visible' || $('home-screen').hidden || homeDay === null) return;
-  if (dayKey() !== homeDay) renderHome();
+  if (dayKey() === homeDay) return;
+  if (applyUpcoming(state.raw, dayKey()) !== state.raw) loadPrices(state.raw);
+  renderHome();
+}
+
+// "2026 Fişin": the year's Günün Fişi results, on the menu around New Year.
+function renderYearRecap(today) {
+  const year = recapYear(today);
+  const recap = year === null ? null : buildYearRecap(loadDailyLog(), year);
+  $('year-recap').hidden = !recap;
+  if (!recap) return;
+  $('year-recap-title').textContent = recapTitle(recap);
+  $('year-recap-body').innerHTML = recapHtml(recap);
+  $('year-recap-share').onclick = () => shareTextWithStatus(recapShareText(recap, `${location.origin}${location.pathname}#gunun-fisi`), $('year-recap-share'));
 }
 
 function renderHome() {
@@ -1125,6 +1153,8 @@ function renderHome() {
     ? (state.played === 1 ? `1 soru · puanın ${state.total}` : `${state.played} soru · ortalama ${Math.round(state.total / state.played)}` + (state.best > 0 ? ` · en yüksek ${state.best}` : '')) + streakMeta
     : alive ? `🔥 ${state.streak.count} gün üst üste` : '';
   renderDailyMenu();
+  renderSnow(today);
+  renderYearRecap(today);
   const prices = state.timelines.reduce((n, t) => n + t.rows.length, 0);
   $('home-stats').textContent = `${state.timelines.length} ürün · ${prices} gerçek fiyat`;
   $('home-stats').hidden = state.timelines.length === 0;
@@ -1256,7 +1286,9 @@ function swapFact({ spin = true } = {}) {
 
 function renderFact() {
   const yearFact = state.factYear !== null ? pickFact(state.timelines, { skipId: lastFactId, year: state.factYear }) : null;
-  const f = yearFact ?? pickFact(state.timelines, { skipId: lastFactId });
+  // A new player's first questions are fixed (OPENER_IDS): do not print their answers on the menu.
+  const avoidIds = state.firstVisit ? new Set(OPENER_IDS.map((_, i) => openerFor(state.all, i)?.id)) : undefined;
+  const f = yearFact ?? pickFact(state.timelines, { skipId: lastFactId, avoidIds });
   $('fact-card').hidden = !f;
   if (!f) return;
   const chosenYear = yearFact ? state.factYear : null;
@@ -1488,6 +1520,7 @@ async function init() {
   syncOnline();
   // The tax breakdown prints like a receipt strip.
   $('r-tax-details').addEventListener('toggle', (e) => { if (e.target.open) sound.play('print'); });
+  initTouchTick({ allowed: () => sound.isEnabled(), vibrate: hapticIfAllowed });
   renderSoundToggle();
   $('sound-toggle').addEventListener('click', toggleSound);
   // iOS Safari only treats touchend/click (not pointerdown) as user activation for Web Audio; decoding then keeps the first print in sync.
@@ -1506,9 +1539,7 @@ async function init() {
     const res = await fetch(DATA_URL);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const rawData = await res.json();
-    state.raw = rawData;
-    state.all = buildQuestions(rawData);
-    state.timelines = buildTimelines(rawData);
+    loadPrices(rawData);
     initFactYearPicker();
   } catch (err) {
     console.error(err);
@@ -1671,7 +1702,7 @@ async function init() {
   }
 
   onHashChange();
-  if (!loadIntroSeen() && (location.hash === '' || location.hash === '#') && state.played === 0) {
+  if (!loadIntroSeen() && (location.hash === '' || location.hash === '#') && state.played === 0 && state.seen.size === 0) {
     openIntro();
   }
 }

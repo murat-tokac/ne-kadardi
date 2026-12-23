@@ -159,7 +159,7 @@ function canShareImageFiles() {
 async function share() {
   const q = getState().question;
   const r = getState().result;
-  const text = buildShareText(q, r, location.href);
+  const text = buildShareText(q, r, location.origin + location.pathname);
   if ($('share-btn').hasAttribute('aria-busy')) return;
 
   // Only draw the image when the browser can actually share files (mostly phones).
@@ -275,7 +275,7 @@ function saveFromPreview() {
 
 async function sharePreviewFile() {
   if (!previewFile) return;
-  const text = previewText ?? buildShareText(getState().question, getState().result, location.href);
+  const text = previewText ?? buildShareText(getState().question, getState().result, location.origin + location.pathname);
   try {
     if (navigator.canShare({ files: [previewFile] })) await navigator.share({ files: [previewFile], text });
   } catch (err) {
@@ -415,7 +415,7 @@ async function shareDailyImage({ key, ids, scores, streak, btn }) {
     cleanupPreview();
     previewFile = new File([blob], `ne-kadardi-gunun-fisi-${key}.png`, { type: 'image/png' });
     previewUrl = URL.createObjectURL(blob);
-    previewText = dailyShareText({ key, scores, url, streak });
+    previewText = dailyShareText({ key, scores, url: `${url}#gunun-fisi`, streak });
     previewReturnFocus = btn ?? null;
     $('share-preview-img').src = previewUrl;
     $('share-preview-img').alt = 'Paylaşılacak Günün Fişi görseli';
@@ -445,7 +445,7 @@ async function shareReportCard(e) {
   if (card.daily) {
     const streak = streakAlive(getState().streak, dayKey()) ? (getState().streak?.count ?? 0) : 0;
     if (card.ids && await shareDailyImage({ key: card.key, ids: card.ids, scores: card.scores, streak, btn })) return;
-    await shareTextWithStatus(dailyShareText({ key: card.key, scores: card.scores, url, streak }), btn);
+    await shareTextWithStatus(dailyShareText({ key: card.key, scores: card.scores, url: `${url}#gunun-fisi`, streak }), btn);
   }
 }
 

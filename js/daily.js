@@ -171,11 +171,18 @@ export function dailyStats(log, todayKey) {
   };
 }
 
-/** Menu line while today's receipt is not started, e.g. 'Dünkü fişin 331/500 · en iyin 412'. */
+/**
+ * Menu line while today's receipt is not started: yesterday's score when available,
+ * otherwise overall played count and score/best so returning players still see their history.
+ */
 export function dailyMenuMeta(stats) {
-  if (stats.yesterday === null) return '';
-  const best = stats.best !== null && stats.best > stats.yesterday ? ` · en iyin ${stats.best}` : '';
-  return `Dünkü fişin ${stats.yesterday}/500${best}`;
+  if (stats.yesterday !== null) {
+    const best = stats.best !== null && stats.best > stats.yesterday ? ` · en iyin ${stats.best}` : '';
+    return `Dünkü fişin ${stats.yesterday}/500${best}`;
+  }
+  if (!stats.played || stats.best === null || stats.best === undefined) return '';
+  if (stats.played === 1) return `1 fiş çözdün · puanın ${stats.best}/500`;
+  return `${stats.played} fiş çözdün · en iyin ${stats.best}/500`;
 }
 
 /** Result total line, with the change against yesterday when there is one. */

@@ -80,6 +80,23 @@ test('prices.json follows the data policy', () => {
       dates.add(e.date);
       checkEntry(e, where);
     }
+
+    // A newer row than "current" would draw the chart backwards and show a fake price drop.
+    if (p.current.status === 'verified') {
+      for (const e of p.prices) {
+        const n = Math.min(e.date.length, p.current.date.length);
+        assert.ok(e.date.slice(0, n) <= p.current.date.slice(0, n), `${p.id}@${e.date}: newer than current, update current too`);
+      }
+    }
+
+    for (const e of p.upcoming ?? []) {
+      const where = `${p.id}.upcoming@${e.date}`;
+      assert.ok(!dates.has(e.date), `${where}: already in prices, remove it from upcoming`);
+      dates.add(e.date);
+      checkEntry(e, where);
+      assert.match(e.effective_from ?? '', /^\d{4}-\d{2}-\d{2}$/, `${where}: effective_from must be YYYY-MM-DD`);
+      assert.ok(e.effective_from.startsWith(e.date), `${where}: effective_from must fall in the entry's date`);
+    }
   }
 });
 
@@ -87,7 +104,7 @@ test('prices.json follows the data policy', () => {
 // two separate news reports. A news-backed price must name its second report's link in the note.
 test('every news-backed price carries a second source link', () => {
   for (const p of data.products) {
-    for (const e of [...p.prices, p.current]) {
+    for (const e of [...p.prices, p.current, ...(p.upcoming ?? [])]) {
       if (!e || e.status !== 'verified' || e.source?.kind !== 'news') continue;
       assert.match(e.note ?? '', /https?:\/\//, `${p.id} ${e.date}: news price needs a second source link in its note`);
     }
