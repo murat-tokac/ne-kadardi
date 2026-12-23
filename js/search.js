@@ -84,6 +84,7 @@ export const ALIASES = {
   'asgari-ucret': 'maas',
   'emekli-en-dusuk-aylik': 'maas',
   iphone: 'telefon',
+  gta: 'grand theft auto oyun',
   'imei-kayit-harci': 'telefon',
   netflix: 'dizi film',
   'disney-plus': 'dizi film',

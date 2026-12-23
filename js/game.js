@@ -331,6 +331,7 @@ export const COUNT_UNITS = {
   'yurtdisi-cikis-harci': 'yurt dışı çıkış harcı',
   'basvurma-harci': 'dava harcı',
   'ea-fc-oyun': 'FIFA/EA FC oyunu',
+  gta: 'GTA oyunu',
   'kyk-yurt-ucreti': 'aylık yurt ücreti',
   'firin-ekmegi': 'fırın ekmeği',
 };
@@ -694,7 +695,7 @@ export function openerFor(questions, index) {
 export const FOLLOW_UP_IDS = [
   'ekmek', 'simit', 'cay', 'big-mac', 'benzin', 'dolar', 'gram-altin', 'ceyrek-altin', 'iphone',
   'netflix', 'spotify', 'sigara-marlboro', 'taksi-acilis', 'istanbul-ulasim', 'kopru', 'asgari-ucret',
-  'sinema-ortalama-bilet', 'playstation', 'mektup-pulu', 'pasaport-harci', 'fiat-egea-easy',
+  'sinema-ortalama-bilet', 'playstation', 'gta', 'mektup-pulu', 'pasaport-harci', 'fiat-egea-easy',
 ];
 
 /**

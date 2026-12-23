@@ -36,6 +36,7 @@ const MODEL_KIND = {
   airpods: 'kablosuz kulaklık, temel model',
   playstation: 'oyun konsolu',
   'ea-fc-oyun': 'PlayStation futbol oyunu, standart sürüm',
+  gta: '',
 };
 
 export function questionTitle(q) {

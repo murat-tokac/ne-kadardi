@@ -11595,6 +11595,85 @@
       ]
     },
     {
+      "id": "gta",
+      "name": "GTA oyunu",
+      "unit": "1 oyun, standart sürüm",
+      "region": null,
+      "source_hint": "GTA oyunlarının Türkiye'deki indirimsiz TL fiyatı. 2013-09 (PS3/Xbox 360) kaynaklar çelişkili (220/199), 2014 PS4 ve 2022 PS5 bulunamadı; Kasım 2023'ten sonra Steam TL satmıyor.",
+      "image": {
+        "src": "img/gta.svg",
+        "alt": "Yıldızların altında araba çizimi",
+        "credit": "Original illustration, CC0"
+      },
+      "current": {
+        "date": "2026-11",
+        "label": "En yeni GTA VI",
+        "price": 3999,
+        "status": "verified",
+        "note": "PS5, Standard Edition, PlayStation Store Türkiye fiyatı (çıkış 19 Kasım 2026). DonanımHaber aynı fiyatı veriyor: https://www.donanimhaber.com/gta-6-on-siparise-acildi-iste-gta-vi-fiyati-ve-cikis-tarihi--207261 (\"GTA 6 Standart Edition PS5 : 3.999 TL\").",
+        "source": {
+          "title": "PlayStation Türkiye: Grand Theft Auto VI",
+          "url": "https://www.playstation.com/tr-tr/games/grand-theft-auto-vi/",
+          "accessed": "2026-12-23",
+          "kind": "official"
+        }
+      },
+      "prices": [
+        {
+          "date": "2008-05",
+          "label": "GTA IV",
+          "price": 180,
+          "status": "verified",
+          "note": "Mağaza fiyatı, \"180 YTL\" (YTL ile TL aynı değer, 2009'da yalnız adı değişti). İkinci kaynak: Sabah, 15.05.2008 https://arsiv.sabah.com.tr/2008/05/15/haber,780C927DCCDA45ACBDE09C929C983C20.html (\"180 YTL fiyatla satışa çıktı\").",
+          "source": {
+            "title": "Milliyet: GTA 4 oynadım, suçsuzum! (05.05.2008)",
+            "url": "https://www.milliyet.com.tr/teknoloji/gta-4-oynadim-sucsuzum-886421",
+            "accessed": "2026-12-23",
+            "kind": "news"
+          }
+        },
+        {
+          "date": "2015-01",
+          "label": "GTA V",
+          "price": 199,
+          "status": "verified",
+          "note": "PC, Steam ön sipariş fiyatı. Kutulu sürüm 180 liraydı. İkinci kaynak: Haberler.com https://www.haberler.com/gta-5-in-200-liralik-turkiye-fiyati-reddit-te-6881141-haberi/ (\"Steam'de 199 lira\").",
+          "source": {
+            "title": "ShiftDelete: GTA 5'in Steam fiyatı belli oldu",
+            "url": "https://shiftdelete.net/?p=24589",
+            "accessed": "2026-12-23",
+            "kind": "news"
+          }
+        },
+        {
+          "date": "2023-02",
+          "label": "GTA V",
+          "price": 550,
+          "status": "verified",
+          "note": "PC, Steam indirimsiz fiyatı; zamdan önce 169 TL idi. İkinci kaynak: Cumhuriyet https://www.cumhuriyet.com.tr/bilim-teknoloji/rockstar-gamesden-gta-ve-buyuk-zam-2048114 (\"169 TL olan oyun artık 550 TL'den satışa sunulacak\").",
+          "source": {
+            "title": "DonanımHaber: Steam'deki oyunlara büyük zam",
+            "url": "https://www.donanimhaber.com/steam-deki-oyunlara-buyuk-zam-fiyatlar-yuzde-100-den-fazla-artti--160126",
+            "accessed": "2026-12-23",
+            "kind": "news"
+          }
+        },
+        {
+          "date": "2026-11",
+          "label": "GTA VI",
+          "price": 3999,
+          "status": "verified",
+          "note": "PS5, Standard Edition, PlayStation Store Türkiye fiyatı (çıkış 19 Kasım 2026). DonanımHaber aynı fiyatı veriyor: https://www.donanimhaber.com/gta-6-on-siparise-acildi-iste-gta-vi-fiyati-ve-cikis-tarihi--207261 (\"GTA 6 Standart Edition PS5 : 3.999 TL\").",
+          "source": {
+            "title": "PlayStation Türkiye: Grand Theft Auto VI",
+            "url": "https://www.playstation.com/tr-tr/games/grand-theft-auto-vi/",
+            "accessed": "2026-12-23",
+            "kind": "official"
+          }
+        }
+      ]
+    },
+    {
       "id": "kyk-yurt-ucreti",
       "name": "KYK yurt ücreti (aylık, en düşük)",
       "unit": "1 ay, en ucuz oda tipi",

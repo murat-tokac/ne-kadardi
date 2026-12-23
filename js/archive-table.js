@@ -175,7 +175,8 @@ export function buildWageChartSeries(product, wageRows) {
 }
 
 function rowHtml(r, seen, extra, hidden, pinned = false, wageText = undefined, guess = null) {
-  const period = r.isCurrent ? `${r.currentLabel || 'Güncel'} (${formatPeriod(r.date)})` : formatPeriod(r.date);
+  const period = r.isCurrent ? `${r.currentLabel || 'Güncel'} (${formatPeriod(r.date)})`
+    : r.label ? `${r.label} (${formatPeriod(r.date)})` : formatPeriod(r.date); // which iPhone, which GTA
   const ratio = r.ratioToCurrent ? `<span class="timeline-ratio">${formatIncrease(r.ratioToCurrent)}</span>` : '';
   const kindLabel = r.source ? sourceKindLabel(r.source.kind) : '';
   const kindTitle = r.source?.kind === 'derived' ? ` title="${escapeHTML(DERIVED_HELP)}"` : '';

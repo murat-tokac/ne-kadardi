@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.168.0] - 2026-12-23
+### Added
+- Yeni ürün: GTA oyunu. GTA IV (2008), GTA V (2015 ve 2023) ve GTA VI (2026) fiyatları, kaynaklarıyla.
+### Changed
+- Arşiv satırlarında model adı da yazıyor: "iPhone 16 (Eylül 2024)", "GTA IV (Mayıs 2008)".
+
 ## [0.167.0] - 2026-12-23
 ### Changed
 - Daha az yazı, daha büyük yazı: menü sadeleşti, soru ve sonuç ekranında alt bilgi yok, okunması gereken yazılar büyüdü.

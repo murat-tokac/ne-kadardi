@@ -235,6 +235,12 @@ export const PRODUCT_POOLS = {
     'Annem "yemek soğudu" dedi, maç uzatmaya gitti.',
     'Her yıl yenisi çıkar, eski oyun rafta küser.',
   ],
+  gta: [
+    'Görev yapacaktık, üç saat taksiyle gezdik.',
+    'Hile kodları deftere yazılırdı, ders notu değil.',
+    'Annem görünce "bu ne biçim oyun" deyip fişi çekti.',
+    'Polisten kaçarken okula geç kalan çok oldu.',
+  ],
   'youtube-premium': [
     'Videonun en heyecanlı yerinde reklam çıkmaz artık.',
     'Babam reklam çıkınca kumandayı arardı, artık aramıyor.',
