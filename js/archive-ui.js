@@ -1,13 +1,11 @@
 // Fiyat Arşivi screen: category/product chips, search, order toggle and the rows-to-chart link.
 // main.js owns `state`; it is read through getters so there is never a second copy.
-import { formatPeriod, formatIncrease, unitLine } from './format.js';
+import { formatPeriod, formatIncrease, unitLine, dayKey } from './format.js';
 import { CATEGORIES, filterTimelines, categoryOf } from './categories.js';
 import { pickFromCategory, isAmount, cutoffKey } from './game.js';
 import { renderPriceChart } from './chart-ui.js';
 import { guessedProductIds, progressText } from './progress.js';
 import { guessFor } from './guess-memory.js';
-import { dayKey } from './daily.js';
-import { unplayedDailyIds } from './daily-ui.js';
 import { upcomingText } from './upcoming.js';
 
 const $ = (id) => document.getElementById(id);
@@ -105,7 +103,7 @@ export async function renderTimelineScreen(focusProductId = null) {
   const seenDates = new Set(
     product.rows.filter((r) => getState().seen.has(`${product.id}@${r.date}`)).map((r) => r.date),
   );
-  // Opened from a result or a Günün Fişi row: pin that question's date (only for that same product).
+  // Opened from a result or the menu's best guess: pin that question's date (only for that same product).
   // archivePin is cleared in nextQuestion/renderHome; archiveFromResult only controls the Back target.
   const pin = getState().archivePin?.productId === product.id ? getState().archivePin : null;
   if (pin && tableMod.pinHiddenByCollapse(product.rows, pin.date)) expandedFor = product.id;
@@ -149,13 +147,9 @@ function renderProgress() {
   $('archive-progress-text').textContent = text;
   el.hidden = text === '';
   // Opening an unticked product shows its prices; this asks about one before they are seen.
-  const today = unplayedDailyIds();
-  const fresh = getState().timelines.map((t) => t.id).filter((id) => !guessed.has(id) && getState().all.some((q) => q.productId === id));
-  const unspoiled = fresh.filter((id) => !today.has(id));
-  const pool = unspoiled.length > 0 ? unspoiled : fresh;
+  const pool = getState().timelines.map((t) => t.id).filter((id) => !guessed.has(id) && getState().all.some((q) => q.productId === id));
   $('archive-try-new').hidden = pool.length === 0;
   $('archive-try-new').onclick = () => {
-    if (getState().daily) { getState().daily = null; deps.syncSkipBtn(); }
     history.pushState(null, '', '#tahmin');
     deps.nextQuestion(pool[Math.floor(Math.random() * pool.length)]);
   };
@@ -330,11 +324,9 @@ function renderTimelineHeader(product) {
   const playBtn = $('t-play');
   if (playBtn) {
     // Ask another product from the same category: this product's prices are right on screen.
-    const q = pickFromCategory(getState().all, categoryOf(product.id), product.id, categoryOf, Math.random, { seen: getState().seen, excludeProducts: unplayedDailyIds(), cutoff: cutoffKey() });
+    const q = pickFromCategory(getState().all, categoryOf(product.id), product.id, categoryOf, Math.random, { seen: getState().seen, cutoff: cutoffKey() });
     playBtn.hidden = !q;
     playBtn.onclick = q ? () => {
-      // A detour out of Günün Fişi: this question must not land on the daily receipt.
-      if (getState().daily) { getState().daily = null; deps.syncSkipBtn(); }
       history.pushState(null, '', '#tahmin');
       deps.nextQuestion(q.productId, q.date);
     } : null;
@@ -342,8 +334,7 @@ function renderTimelineHeader(product) {
   // Coming from a result, the way back is the game, not the menu.
   const back = $('timeline-back');
   const toResult = getState().archiveFromResult && getState().lastGameScreen === 'result-screen';
-  // During Günün Fişi the run lives on #gunun-fisi; #tahmin would drop the player out of it.
-  back.href = toResult ? (getState().daily ? '#gunun-fisi' : '#tahmin') : '#';
+  back.href = toResult ? '#tahmin' : '#';
   back.textContent = toResult ? '← Sonuca dön' : '← Ana menü';
 }
 

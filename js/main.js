@@ -1,13 +1,12 @@
 // UI wiring: loads data, renders screens, handles input. Logic lives in game.js and format.js.
-import { parseGuess, formatPrice, formatPeriod, formatIncrease, escapeHTML, inPeriod, shortTitle, unitLine, formatRatio, readoutText, formatInputThousands, keyboardFitDelta } from './format.js';
+import { parseGuess, formatPrice, formatPeriod, formatIncrease, escapeHTML, inPeriod, shortTitle, unitLine, formatRatio, readoutText, formatInputThousands, keyboardFitDelta, dayKey } from './format.js';
 import { actualLabel, buildQuestions, isAmount, isOlderThan, cutoffKey, openerFor, OPENER_IDS, buildContextLine, pickByCategory, pickForProduct, pickForYear, pickFollowUp, scoreGuess, scoreTier, streakAlive, updateStreak, isFirstAnswerOfDay, yearOf, shouldReplaceBestGuess, resolveBestGuess, matchGuessedPeriod, timeWarpText, TIME_WARP_MIN_FACTOR, homeStreakText } from './game.js';
 import { createSoundPlayer, soundForResult, haptic } from './sound.js';
 import { buildTimelines } from './timeline.js';
 import { applyUpcoming } from './upcoming.js';
-import { rankText, promotionText } from './rank.js';
+import { rankText, rankPercent, promotionText } from './rank.js';
 import { initTouchTick } from './touch-tick.js';
 import { renderSnow } from './season.js';
-import { recapYear, buildYearRecap, recapTitle, recapHtml, recapShareText } from './year-recap.js';
 import { CATEGORIES, categoryOf } from './categories.js';
 import { sourceKindLabel } from './source-kind.js';
 import { sourceLinkText } from './source-name.js';
@@ -23,10 +22,8 @@ import { buildPriceChart } from './price-chart.js';
 import { initChartUi, renderPriceChart } from './chart-ui.js';
 import { countUpFrames, easeOutCubic } from './count-up.js';
 import { parseQuestionParam, resolveFriendLink, LINK_NOT_FOUND_TEXT, friendIntroText, compareFriendScore } from './ask-link.js';
-import { shareTextWithStatus, initShareUi, resetShareBtn, closePreview, warmShareImage } from './share-ui.js';
-import { dayKey, reviewNextLine } from './daily.js';
+import { initShareUi, resetShareBtn, closePreview, warmShareImage } from './share-ui.js';
 import { sanitizeGuesses, rememberGuess } from './guess-memory.js';
-import { unplayedDailyIds, loadDailyLog, initDailyUi, isDailyEndTurn, setDailyEndTurn, syncSkipBtn, recordDailyAnswer, dailyNextId, skipDaily, startOrShareDaily, renderDailyCard, renderDailyMenu, endDailyDetour, closeDailyReview, renderDailyRound } from './daily-ui.js';
 import { questionIconUrl, preloadIcon } from './icon-preload.js';
 import { sessionTendencyLine, advanceColdStreak } from './tendency.js';
 
@@ -41,7 +38,7 @@ const hapticIfAllowed = (ms) => {
 
 const state = {
   recentProducts: [], seen: new Set(), guesses: {}, anchorShown: {}, questionCounter: 0, lastFollow: null,
-  hintsUsed: 0, hintProductId: null, questionsShown: 0, friendScore: null, daily: null, raw: null, all: [], timelines: [], question: null, result: null, 
+  hintsUsed: 0, hintProductId: null, questionsShown: 0, friendScore: null, raw: null, all: [], timelines: [], question: null, result: null, 
   played: 0, skips: 0, total: 0, best: 0, bestGuess: null, round: 0, recentScores: [], recentLines: [], // in-memory only: last ~12 comment lines shown
   streak: { last: null, count: 0, best: 0 },
   lastGameScreen: 'question-screen', selectedTimelineProduct: null, timelineCategory: 'all', timelineQuery: '',
@@ -182,7 +179,6 @@ function show(screenId) {
   clearTimeout(handTimer);
   handTimer = null; // a stale id would make the next stopPrinting() hand over a receipt that was never torn
   if (screenId !== 'result-screen') stopPrinting();
-  if (screenId !== 'question-screen') $('q-round')?.querySelector('.daily-dot-pop')?.classList.remove('daily-dot-pop');
   $('question-screen').classList.remove('as-machine', 'folded');
   // Cancelled animations never reach onfinish, so undo their inline clipping here too.
   $('question-screen').getAnimations?.({ subtree: true })?.forEach((a) => a.cancel());
@@ -231,7 +227,7 @@ function showMessage(text, { retry = false } = {}) {
 }
 
 // Opens the archive on one product with `date` pinned. `fromResult` only decides where Back goes:
-// the result screen (true) or the menu (false, e.g. the Günün Fişi review dialog).
+// the result screen (true) or the menu (false, e.g. the best-guess line).
 function pinArchive(productId, date, fromResult) {
   state.selectedTimelineProduct = productId;
   state.timelineCategory = 'all';
@@ -247,7 +243,6 @@ function pinArchive(productId, date, fromResult) {
 function nextQuestion(productId = null, date = null, { excludeDate = null, excludeDates = null, excludeId = null, excludeIds = null } = {}) {
   lastScoredQuestion = null; // the same question can come back (fact card, friend link): it must be answerable again
   $('next-btn').textContent = 'Sonraki soru →';
-  setDailyEndTurn(false);
   stopPrinting();
   state.archiveFromResult = false;
   state.archivePin = null;
@@ -266,8 +261,6 @@ function nextQuestion(productId = null, date = null, { excludeDate = null, exclu
   const forProduct = !exact && productId
     ? pickForProduct(state.all, productId, { excludeDates: excludedDateList, previousId: state.question?.id, seen: state.seen, today })
     : null;
-  // Free play skips products reserved for today's "Günün Fişi" so the two modes do not repeat each other.
-  const dailyExclude = !exact && !forProduct ? unplayedDailyIds() : null;
   const spoiledIds = new Set([
     ...(excludeId ? [excludeId] : []),
     ...(excludeIds ?? []),
@@ -275,7 +268,6 @@ function nextQuestion(productId = null, date = null, { excludeDate = null, exclu
   ].filter(Boolean));
   // Someone who has never played starts with the openers (game.js OPENER_IDS), skips included.
   let opener = null;
-  // The curated openers stay as they are: a first-time player has not seen today's daily yet.
   const factPath = Boolean(excludeId || excludeIds?.length || excludedDateList.length);
   // 2. An opener the player just answered (e.g. arrived via a ?soru= link) is skipped, not repeated.
   while (!productId && !factPath && state.firstVisit && !opener && state.openerIndex < OPENER_IDS.length) {
@@ -285,7 +277,7 @@ function nextQuestion(productId = null, date = null, { excludeDate = null, exclu
   // Soft: the home fact card's printed prices stay out of the random pick while others exist.
   for (const id of state.factSpoiled ?? []) spoiledIds.add(id);
   const fallbackPool = spoiledIds.size > 0 ? state.all.filter((x) => !spoiledIds.has(x.id)) : state.all;
-  const q = exact ?? opener ?? forProduct ?? pickByCategory(fallbackPool, state.recentProducts, state.question?.id, Math.random, state.seen, today, dailyExclude);
+  const q = exact ?? opener ?? forProduct ?? pickByCategory(fallbackPool, state.recentProducts, state.question?.id, Math.random, state.seen, today);
   if (!q) {
     showMessage('Gösterilecek soru yok.');
     return;
@@ -300,13 +292,7 @@ function nextQuestion(productId = null, date = null, { excludeDate = null, exclu
   // stats still use state.played only.
   state.round = state.played + state.skips + 1;
   const roundEl = $('q-round');
-  if (state.daily) {
-    renderDailyRound(roundEl);
-  } else {
-    roundEl.classList.remove('is-daily');
-    roundEl.textContent = cat ? `Soru ${state.round} · ${cat.label}` : `Soru ${state.round}`;
-  }
-  syncSkipBtn();
+  roundEl.textContent = cat ? `Soru ${state.round} · ${cat.label}` : `Soru ${state.round}`;
   // Shown for exactly one card: a normal next question clears it.
   const skippedLine = skipRevealText(state.pendingSkip);
   state.pendingSkip = null;
@@ -398,7 +384,6 @@ let lastScoredQuestion = null;
 // Before the very first answer, the empty line under the box says how to write a price; it sits in the
 // readout's reserved line, so nothing moves when it is replaced by "4 lira 50 kuruş" while typing.
 function emptyReadout() {
-  // Günün Fişi answers do not count in played, but they do mark seen: a daily player is not new any more.
   return state.played === 0 && state.seen.size === 0 ? 'Rakamla yaz, örneğin 4,5' : '';
 }
 function onGuess(event) {
@@ -437,27 +422,23 @@ function onGuess(event) {
     streakBump: firstToday && state.streak.count >= 2 ? state.streak.count : 0,
   };
   if (state.result.streakBump) streakFlarePending = true;
-  // Günün Fişi keeps its own total out of 500; the free-play counters ("N soru · ortalama")
-  // only count free questions, so the two never mix.
-  if (!state.daily) {
-    const prevBest = state.best;
-    state.played += 1;
-    state.result.promotion = promotionText(state.total, state.total + state.result.score);
-    state.total += state.result.score;
-    state.best = Math.max(state.best, state.result.score);
-    state.wrap.count += 1;
-    state.wrap.sum += state.result.score;
-    state.recentScores = [...state.recentScores, state.result.score].slice(-RECENT_MAX);
-    state.result.badge = sessionBadge({ prevBest, score: state.result.score, playedAfter: state.played, recent: state.recentScores });
-    state.sessionDirections.push(state.result.direction);
-    const cold = advanceColdStreak(state.coldStreak, state.result.score);
-    state.coldStreak = cold.state;
-    state.result.coldTip = cold.text;
-    // Once per sitting: by the second time it is just another line between the verdict and the quote.
-    // One extra note per receipt: on a tip's turn the tendency waits for its next 5th answer.
-    state.result.tendencyLine = state.tendencyShown || cold.text ? '' : sessionTendencyLine(state.sessionDirections);
-    if (state.result.tendencyLine) state.tendencyShown = true;
-  }
+  const prevBest = state.best;
+  state.played += 1;
+  state.result.promotion = promotionText(state.total, state.total + state.result.score);
+  state.total += state.result.score;
+  state.best = Math.max(state.best, state.result.score);
+  state.wrap.count += 1;
+  state.wrap.sum += state.result.score;
+  state.recentScores = [...state.recentScores, state.result.score].slice(-RECENT_MAX);
+  state.result.badge = sessionBadge({ prevBest, score: state.result.score, playedAfter: state.played, recent: state.recentScores });
+  state.sessionDirections.push(state.result.direction);
+  const cold = advanceColdStreak(state.coldStreak, state.result.score);
+  state.coldStreak = cold.state;
+  state.result.coldTip = cold.text;
+  // Once per sitting: by the second time it is just another line between the verdict and the quote.
+  // One extra note per receipt: on a tip's turn the tendency waits for its next 5th answer.
+  state.result.tendencyLine = state.tendencyShown || cold.text ? '' : sessionTendencyLine(state.sessionDirections);
+  if (state.result.tendencyLine) state.tendencyShown = true;
   state.seen.delete(q.id);
   state.guesses = rememberGuess(state.guesses, q.id, guess);
   saveGuesses();
@@ -468,7 +449,6 @@ function onGuess(event) {
     state.bestGuess = { productId: q.productId, date: q.date, score: state.result.score };
     saveBestGuess();
   }
-  recordDailyAnswer(state.result.score, state.result.guess);
   saveSession();
   hapticIfAllowed(10);
   renderResult(q, state.result);
@@ -487,7 +467,6 @@ let cancelPrint = null;
 let countUpRaf = null;
 let scoreRaf = null;
 let recordRing = null;
-let dailyRing = null;
 
 // Stops the price count-up, leaves the real price on the receipt, and reveals the current/change rows.
 function stopCountUp() {
@@ -582,18 +561,6 @@ function turnIntoMachine() {
     };
 }
 
-// On a card turn the card starts just under the score, below the fold on most phones:
-// scroll just enough to show it above the sticky action bar, never past the card's top.
-function revealReportCard() {
-  const card = $('r-card');
-  if (card.hidden || $('result-screen').hidden) return;
-  const bar = document.querySelector('#result-screen .session-actions');
-  const limit = bar ? bar.getBoundingClientRect().top : window.innerHeight;
-  const box = card.getBoundingClientRect();
-  const delta = Math.min(box.bottom + 12 - limit, box.top - 72);
-  if (delta > 0) window.scrollBy({ top: delta, behavior: 'smooth' });
-}
-
 function handOver() {
   handTimer = null;
   warmShareImage();
@@ -639,7 +606,6 @@ function announceResult() {
 function printReceipt(extraSound) {
   announceResult();
   recordRing?.cancel();
-  dailyRing?.cancel();
   const wrap = document.querySelector('#result-screen .receipt-wrapper');
   stopPrinting();
   wrap.classList.remove('printing', 'torn');
@@ -669,12 +635,6 @@ function printReceipt(extraSound) {
           [{ boxShadow: '0 0 0 0 rgba(224,160,32,.55)' }, { boxShadow: '0 0 0 8px rgba(224,160,32,0)' }],
           { duration: 900, easing: 'ease-out', delay: skipped ? 0 : SCORE_ROLL_MS, fill: 'backwards' });
       }
-      // A new all-time daily best or played-count milestone gets the same gold ring on the summary card.
-      if (isDailyEndTurn() && $('r-card-milestone') && !$('r-card-milestone').hidden) {
-        dailyRing = $('r-card')?.animate(
-          [{ boxShadow: '0 0 0 0 rgba(224,160,32,.55)' }, { boxShadow: '0 0 0 8px rgba(224,160,32,0)' }],
-          { duration: 900, easing: 'ease-out', delay: skipped ? 0 : 760, fill: 'backwards' });
-      }
       $('r-meter').style.setProperty('--score', `${state.result.score}%`);
       const tier = scoreTier(state.result.score);
       if (tier === 'great') $('r-image').classList.add('bounce');
@@ -685,13 +645,10 @@ function printReceipt(extraSound) {
     if (state.result?.direction === 'exact' || state.result?.promotion) burstConfetti();
     // Let the tear finish (0.3 s) before the till leaves.
     handTimer = setTimeout(handOver, 320);
-    // The till takes 0.38 s to leave; then the report card would still sit behind the sticky bar.
-    setTimeout(revealReportCard, 760);
   };
   const skipPrint = () => finish({ skipped: true });
   cancelPrint = () => {
     recordRing?.cancel();
-    dailyRing?.cancel();
     stopCountUp();
     stopScoreRoll();
     wrap.removeEventListener('click', skipPrint);
@@ -839,9 +796,7 @@ function renderResult(q, r) {
   // Same rule as normal questions: a price from the last 12 months is no fun to guess.
   const followCutoff = cutoffKey();
   const followPool = state.all.filter((x) => isOlderThan(x, followCutoff) && !(r.hinted && hintSeen.has(x.productId)));
-  const followUp = state.daily && state.daily.scores.length < state.daily.ids.length
-    ? null
-    : (state.lastFollow?.qid === q.id && state.lastFollow.pick) || pickFollowUp(q, followPool, state.recentProducts, Math.random, state.lastFollow?.pick?.productId ?? null, { seen: state.seen, excludeProducts: unplayedDailyIds() });
+  const followUp = (state.lastFollow?.qid === q.id && state.lastFollow.pick) || pickFollowUp(q, followPool, state.recentProducts, Math.random, state.lastFollow?.pick?.productId ?? null, { seen: state.seen });
   if (followUp && state.lastFollow?.qid !== q.id) state.lastFollow = { qid: q.id, pick: followUp };
   const followBtn = $('followup-btn');
   if (followBtn) {
@@ -855,9 +810,7 @@ function renderResult(q, r) {
       followBtn.onclick = null;
     }
   }
-  // renderReportCard ends a finished daily run, so read the run first for the line under the receipt.
-  const dailyRun = state.daily ? { done: state.daily.scores.length, of: state.daily.ids.length, total: state.daily.scores.reduce((s, n) => s + n, 0), key: state.daily.key } : null;
-  renderReportCard();
+  resetShareBtn();
   const ytl = ytlNote(yearOf(q.date), q.price);
   $('r-ytl').textContent = ytl || '';
   $('r-ytl').hidden = !ytl;
@@ -901,17 +854,12 @@ function renderResult(q, r) {
   $('r-source-kind').hidden = !kindLabel;
   // One line on a 360 px phone: the best score already sits on the home menu.
   const streakHint = r.streakBump >= 2 ? ` · 🔥 ${r.streakBump} gün` : '';
-  // During Günün Fişi the line follows the receipt (its own total), not the free-play counters.
-  const sessionText = dailyRun && dailyRun.done >= dailyRun.of
-    ? `Günün fişi tamam · ${reviewNextLine(dailyRun.key, dayKey())}` // the card above already has the total
-    : dailyRun
-    ? `Günün fişi ${dailyRun.done}/${dailyRun.of} · toplam ${dailyRun.total}`
-    // After one question an "ortalama" is just the score above it again.
-    : state.played === 1 ? 'İlk soru tamam'
+  // After one question an "ortalama" is just the score above it again.
+  const sessionText = state.played === 1 ? 'İlk soru tamam'
     : `${state.played} soru · ortalama ${Math.round(state.total / Math.max(1, state.played))}`;
   const ticks = state.recentScores.map((s, i, a) => `<span class="tally-dot${i === a.length - 1 ? ' tally-last' : ''}" data-tier="${scoreTier(s)}" title="${s} puan"></span>`).join('');
-  $('r-session').innerHTML = `<span>${sessionText}${streakHint}${dailyRun ? '' : r.badge || ''}</span>`
-    + (!dailyRun && state.recentScores.length > 1 ? `<span class="tally" role="img" title="Son ${state.recentScores.length} puanın" aria-label="Son ${state.recentScores.length} puanın: ${state.recentScores.join(', ')}"><span class="tally-label" aria-hidden="true">son ${state.recentScores.length} puanın</span>${ticks}</span>` : '');
+  $('r-session').innerHTML = `<span>${sessionText}${streakHint}${r.badge || ''}</span>`
+    + (state.recentScores.length > 1 ? `<span class="tally" role="img" title="Son ${state.recentScores.length} puanın" aria-label="Son ${state.recentScores.length} puanın: ${state.recentScores.join(', ')}"><span class="tally-label" aria-hidden="true">son ${state.recentScores.length} puanın</span>${ticks}</span>` : '');
   showGameScreen('result-screen');
   window.scrollTo(0, 0);
   $('r-receipt').focus({ preventScroll: true }); // the submit button just disappeared; read the receipt next
@@ -1022,23 +970,6 @@ function closeIntro() {
   if (dlg?.open) dlg.close();
 }
 
-// The receipt card now only sums up Günün Fişi (the every-fifth-answer card was dropped,
-// owner's call 2026-10-26: the daily receipt does the same job better).
-function renderReportCard() {
-  $('r-card').hidden = true;
-  if ($('r-card-milestone')) {
-    $('r-card-milestone').textContent = '';
-    $('r-card-milestone').hidden = true;
-  }
-  if ($('r-card-jump')) {
-    $('r-card-jump').textContent = '';
-    $('r-card-jump').hidden = true;
-  }
-  if (renderDailyCard()) return;
-  setDailyEndTurn(false);
-  resetShareBtn();
-}
-
 function initIntro() {
   const dlg = $('intro');
   if (!dlg) return;
@@ -1130,38 +1061,21 @@ function refreshHomeIfNewDay() {
   renderHome();
 }
 
-// "2026 Fişin": the year's Günün Fişi results, on the menu around New Year.
-function renderYearRecap(today) {
-  const year = recapYear(today);
-  const recap = year === null ? null : buildYearRecap(loadDailyLog(), year);
-  $('year-recap').hidden = !recap;
-  if (!recap) return;
-  $('year-recap-title').textContent = recapTitle(recap);
-  $('year-recap-body').innerHTML = recapHtml(recap);
-  $('year-recap-share').onclick = () => shareTextWithStatus(recapShareText(recap, `${location.origin}${location.pathname}#gunun-fisi`), $('year-recap-share'));
-}
-
 function renderHome() {
   state.archiveFromResult = false;
   state.archivePin = null;
-  // After the daily receipt the question is spent; keeping it would offer "Sonuca dön" into a finished fiş.
-  if (isDailyEndTurn()) {
-    state.question = null;
-    setDailyEndTurn(false);
-  }
   const today = dayKey();
   homeDay = today;
   const alive = streakAlive(state.streak, today) && state.streak.count >= 2;
   const streakMeta = alive ? ` · 🔥 ${state.streak.count} gün üst üste` : '';
   $('m-tahmin').textContent = state.played > 0
     // One question: average and best are the same number, so say it once.
-    ? (state.played === 1 ? `1 soru · puanın ${state.total}` : `${state.played} soru · ortalama ${Math.round(state.total / state.played)}` + (state.best > 0 ? ` · en yüksek ${state.best}` : '')) + streakMeta
+    ? (state.played === 1 ? `1 soru · puanın ${state.total}` : `${state.played} soru · ortalama ${Math.round(state.total / state.played)}` + (state.best > 0 ? ` · en\u00a0yüksek\u00a0${state.best}` : '')) + streakMeta
     : alive ? `🔥 ${state.streak.count} gün üst üste` : '';
   $('home-rank').textContent = state.played > 0 ? rankText(state.total) : '';
+  $('home-rank').style.setProperty('--rank', `${rankPercent(state.total)}%`);
   $('home-rank').hidden = state.played === 0;
-  renderDailyMenu();
   renderSnow(today);
-  renderYearRecap(today);
   const prices = state.timelines.reduce((n, t) => n + t.rows.length, 0);
   $('home-stats').textContent = `${state.timelines.length} ürün · ${prices} gerçek fiyat`;
   $('home-stats').hidden = state.timelines.length === 0;
@@ -1321,7 +1235,6 @@ function renderFact() {
       const q = pickForYear(state.all, chosenYear, {
         excludeProductId: f.productId,
         excludeDates,
-        excludeProducts: unplayedDailyIds(),
         previousId: state.question?.id,
         seen: state.seen,
       });
@@ -1338,24 +1251,15 @@ function onHashChange() {
   // A focused control that hides itself on the new screen (the header house button on the menu)
   // drops focus to <body> before rescueFocus runs; only a real starting point may stay on <body>.
   const hadFocus = document.activeElement && document.activeElement !== document.body;
-  closeDailyReview();
   closePreview(); // Back while the preview is open must not leave the modal over another screen
   const hash = location.hash;
   if (state.all.length === 0) return;
-  // Back from the archive during a daily run lands on #gunun-fisi, which must resume the screen
-  // the player left instead of advancing to the next question.
-  const resumeDaily = hash === '#gunun-fisi' && state.daily && state.question;
-  // Free play entered while a run is active (intro "Hemen oyna", a typed address): the run stays resumable
-  // from the menu, but this must be a plain free question that never touches the saved receipt.
-  if (hash === '#tahmin' && state.daily) endDailyDetour();
-  if ((hash !== '#tahmin' && !resumeDaily) || !state.question || state.lastGameScreen !== 'result-screen') {
+  if (hash !== '#tahmin' || !state.question || state.lastGameScreen !== 'result-screen') {
     stopPrinting();
   }
   if (hash === '#arsiv') {
     renderTimelineScreen();
-  } else if (hash === '#gunun-fisi' && !resumeDaily) {
-    startOrShareDaily();
-  } else if (hash === '#tahmin' || resumeDaily) {
+  } else if (hash === '#tahmin') {
     if (!state.question) nextQuestion();
     else {
       show(state.lastGameScreen);
@@ -1558,8 +1462,7 @@ async function init() {
     return;
   }
   initChartUi({ getState: () => state, onScrubTick: () => hapticIfAllowed(5) });
-  initDailyUi({ getState: () => state, nextQuestion, renderHome, pinArchive });
-  initShareUi({ getState: () => state, isDailyEndTurn });
+  initShareUi({ getState: () => state });
   $('guess-form').addEventListener('submit', onGuess);
   // Runs before the browser follows href="#arsiv", so the archive opens pinned; Back leads to the menu.
   $('home-best').addEventListener('click', (e) => {
@@ -1647,24 +1550,15 @@ async function init() {
     state.pendingSkip = state.question;
     // The screen is already visible, so give the fresh card its own entrance, then the skipped-answer strip.
     const enterCard = () => {
-      if ($('question-screen').hidden) return; // the last daily skip goes to the result instead
       motion(document.querySelector('#question-screen .question-card'), [{ opacity: 0, transform: 'translateX(12px)' }, { opacity: 1, transform: 'none' }], 220, 'cubic-bezier(.2,.8,.2,1)');
       if (!$('q-skipped').hidden) motion($('q-skipped'), [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], 250, 'ease-out', 80);
     };
-    const handled = skipDaily();
-    if (handled) { state.pendingSkip = null; enterCard(); return; }
     state.skips += 1;
     nextQuestion(); // its barcode beep doubles as the skip sound
     enterCard();
   });
   $('next-btn').addEventListener('click', () => {
     resetShareBtn();
-    const dailyId = dailyNextId();
-    if (dailyId) {
-      const [productId, date] = dailyId.split('@');
-      nextQuestion(productId, date);
-      return;
-    }
     nextQuestion();
   });
   // After submitting a guess, focus sits on the non-interactive receipt so Enter can advance without tabbing to the bottom button.

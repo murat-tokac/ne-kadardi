@@ -578,7 +578,7 @@ test('the worked example in "Puan nasıl hesaplanır?" matches the formula', asy
   assert.equal(scoreGuess(50, 100).score, 61);
 });
 
-test('pickByCategory skips excluded (daily) products unless excluding them would empty the pool', () => {
+test('pickByCategory skips excluded products unless excluding them would empty the pool', () => {
   const qs = [
     { id: 'dolar@2015-01', productId: 'dolar', date: '2015-01' },
     { id: 'benzin@2016-01', productId: 'benzin', date: '2016-01' },
@@ -622,22 +622,20 @@ test('pickByCategory avoids the same product family within FAMILY_WINDOW and fal
   assert.equal(pickByCategory(onlyFuel, ['benzin'], null, () => 0, new Set(), today).productId, 'motorin');
 });
 
-test('free play on real data avoids today\'s Günün Fişi products and recent product families', async () => {
+test('free play on real data avoids excluded products and recent product families', async () => {
   const { FAMILY_WINDOW } = await import('../js/game.js');
   const { categoryOf, familyOf } = await import('../js/categories.js');
-  const { dayKey, dailyProductIds } = await import('../js/daily.js');
   const data = JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8'));
   const all = buildQuestions(data);
   const today = new Date(2026, 9, 26);
-  const dailyExclude = dailyProductIds(all, dayKey(today), categoryOf);
-  assert.equal(dailyExclude.size, 5);
+  const excluded = new Set(['ekmek', 'benzin', 'dolar', 'cay', 'netflix']);
 
   let s = 424242;
   const rng = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
   const recent = [];
   for (let i = 0; i < 100; i += 1) {
-    const q = pickByCategory(all, recent, null, rng, new Set(), today, dailyExclude);
-    assert.ok(!dailyExclude.has(q.productId), `picked daily product ${q.productId} at ${i}`);
+    const q = pickByCategory(all, recent, null, rng, new Set(), today, excluded);
+    assert.ok(!excluded.has(q.productId), `picked excluded product ${q.productId} at ${i}`);
     assert.ok(!recent.slice(-15).includes(q.productId), `repeated product ${q.productId} within 15 at ${i}`);
     const recentFams = recent.slice(-FAMILY_WINDOW).map(familyOf);
     assert.ok(!recentFams.includes(familyOf(q.productId)), `repeated family ${familyOf(q.productId)} within ${FAMILY_WINDOW} at ${i}`);
@@ -953,12 +951,11 @@ test('fact card play helpers never spoil the shown fact on real data', async () 
   const { pickFact, factYears } = await import('../js/fact.js');
   const { buildTimelines } = await import('../js/timeline.js');
   const { categoryOf } = await import('../js/categories.js');
-  const { dayKey, dailyProductIds } = await import('../js/daily.js');
   const data = JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8'));
   const all = buildQuestions(data);
   const tls = buildTimelines(data);
   const today = new Date(2026, 9, 26);
-  const dailyExclude = dailyProductIds(all, dayKey(today), categoryOf);
+  const excluded = new Set(['ekmek', 'benzin', 'dolar', 'cay', 'netflix']);
 
   const randomFact = pickFact(tls, { random: () => 0.3 });
   const prodQ = pickForProduct(all, randomFact.productId, { excludeDates: [randomFact.date, randomFact.currentDate], today, rng: () => 0 });
@@ -973,16 +970,16 @@ test('fact card play helpers never spoil the shown fact on real data', async () 
     const q = pickForYear(all, y, {
       excludeProductId: f.productId,
       excludeDates: [f.date, f.currentDate],
-      excludeProducts: dailyExclude,
+      excludeProducts: excluded,
       rng: () => 0,
     });
     assert.ok(q, `expected a non-spoiling question for year ${y}`);
     assert.equal(yearOf(q.date), y);
     assert.notEqual(q.id, `${f.productId}@${f.date}`);
     assert.notEqual(q.id, `${f.productId}@${f.currentDate}`);
-    const hasNonDaily = all.some((x) => yearOf(x.date) === y && !dailyExclude.has(x.productId)
+    const hasOther = all.some((x) => yearOf(x.date) === y && !excluded.has(x.productId)
       && !(x.productId === f.productId && (x.date === f.date || x.date === f.currentDate)));
-    if (hasNonDaily) assert.ok(!dailyExclude.has(q.productId), `year ${y} picked daily product ${q.productId}`);
+    if (hasOther) assert.ok(!excluded.has(q.productId), `year ${y} picked excluded product ${q.productId}`);
   }
 });
 

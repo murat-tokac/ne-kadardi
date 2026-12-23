@@ -42,16 +42,12 @@ Also:
 - Light/dark theme toggle with a circular reveal animation (View Transitions), keyboard friendly
 - Every price is sourced and labelled by source type (official, dataset, news, derived);
   unverified data never reaches the game
-- "Günün Fişi" daily receipt: the same 5 everyday questions for everyone each day, with five tier-coloured progress dots while playing, reviewable from the menu via "Fişini gör" once completed; shared as a spoiler-free receipt image (no prices) or coloured squares
-- Daily records and milestones: a new all-time best and the 3rd/7th/10th/25th/50th/100th receipt get a one-time celebration line; the review shows a "Son 7 gün" strip
-- Günün Fişi rows show the product above your guess and the real price ("Sen ₺20 · Gerçek ₺2,50", or "Geçtin · Gerçek ₺99,00" when skipped) with a tier-coloured score badge on the right, and link to each product's price history pinned at the question's date
-- Finished Günün Fişi card highlights the biggest riser ("Bugünkü fişte en çok artan: Çeyrek altın. 2013'ten bugüne 89 katına çıktı.", omitted when sharing or when it matches the last question)
 - Daily streak ("🔥 3 gün üst üste") on the menu and receipt for answering at least one question every day, with a warm return greeting ("Yeniden hoş geldin!") after 5+ days away
 - Warm wrap-up line on the menu after 3+ questions in a sitting
-- Best guess on the menu ("En iyi tahminin 96 puan: Ocak 2016 · Benzin (kurşunsuz 95)") across free play and Günün Fişi; tapping it opens that product's archive pinned at that date
+- Best guess on the menu ("En iyi tahminin 96 puan: Ocak 2016 · Benzin (kurşunsuz 95)"); tapping it opens that product's archive pinned at that date
 - "Biliyor muydun?" fact card on the menu with a "Hatıra yılın" year picker to browse sourced then-and-now prices from a chosen year (saved across visits); "Bunu tahmin et →" asks a different date of that product instead of the card's price, or becomes "2014 yılından bir soru çöz →" when a year is selected
 - Free-play nudges: a tendency note once per session when most guesses lean one way, and a one-time tip after three zero scores in a row (the tip takes priority if both trigger, and either hides the cashier comment so a receipt shows at most one extra note)
-- Unanswered questions first: prefers product years you haven't seen yet before repeating; free play skips today's Günün Fişi products and keeps product families (two breads, two fuels, two exams) apart for 8 questions
+- Unanswered questions first: prefers product years you haven't seen yet before repeating; keeps product families (two breads, two fuels, two exams) apart for 8 questions
 - One-tap clear (×) in the price box; confetti and a bell for every 100-point guess
 - Archive progress ("81 üründen 19'unu tahmin ettin", correct Turkish suffixes), a ✓ on guessed products, and your remembered guess ("Tahminin: ₺4,50") on previously answered dates (last 500 guesses saved on the device)
 - "1 maaşla kaç tane?" view in Fiyat Arşivi: toggle both the price table and the chart between TL prices and minimum-wage purchasing power over the years ("Yıllar içinde 1 asgari ücretle alınabilen": 304 litre → 394 litre)
@@ -79,8 +75,6 @@ js/timeline.js      price archive rows (pure, tested)
 js/archive-table.js archive price table HTML (pure, tested)
 js/archive-ui.js    price archive screen UI (search, filters, lazy-loaded)
 js/ask-link.js      ?soru= links that open one question without its answer (pure, tested)
-js/daily.js         "Günün Fişi" daily question set and share text (pure, tested)
-js/daily-ui.js      "Günün Fişi" UI, storage and review card
 js/price-chart.js   price chart geometry for the receipt, archive and share image (pure, tested)
 js/chart-ui.js      price chart rendering, finger scrubbing and keyboard navigation
 js/categories.js    product categories for the archive filter (pure, tested)

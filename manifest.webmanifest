@@ -18,9 +18,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Günün Fişi",
-      "short_name": "Günün Fişi",
-      "url": "./#gunun-fisi",
+      "name": "Fiyat Tahmini",
+      "short_name": "Tahmin et",
+      "url": "./#tahmin",
       "icons": [
         { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }
       ]

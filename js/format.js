@@ -271,3 +271,11 @@ export function keyboardFitDelta(buttonRect, inputRect, viewTop, viewHeight, mar
   const room = inputRect.top - viewTop; // scrolling more than this hides the input
   return Math.max(0, Math.min(missing, room));
 }
+
+/** Local calendar date as 'YYYY-MM-DD' so midnight rolls over in the player's own time zone. */
+export function dayKey(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
