@@ -21,9 +21,31 @@ test('parseGuess treats a lone dot as decimal when it cannot be a thousands grou
 });
 
 test('parseGuess rejects invalid input', () => {
-  for (const bad of ['', '   ', 'abc', '0', '-5', '4,5,6', '1.2.3', '4,', ',5', '1,250.75']) {
+  for (const bad of ['', '   ', 'abc', '0', '-5', '4,5,6', '1.2.3', '4,', ',', '.', '4.', '1,250.75', '0 kuruş', '0 kr', '0 krş', 'kuruş', '4 lira 50 kuruş', '50 TL kuruş', '₺50 kuruş']) {
     assert.equal(parseGuess(bad), null, `expected null for "${bad}"`);
   }
+});
+
+test('parseGuess accepts kuruş shorthand and leading decimal separators', () => {
+  assert.equal(parseGuess('50 kuruş'), 0.5);
+  assert.equal(parseGuess('50kuruş'), 0.5);
+  assert.equal(parseGuess('50 KURUŞ'), 0.5);
+  assert.equal(parseGuess('50 kr'), 0.5);
+  assert.equal(parseGuess('50kr'), 0.5);
+  assert.equal(parseGuess('50 KR'), 0.5);
+  assert.equal(parseGuess('50 krş'), 0.5);
+  assert.equal(parseGuess('50krş'), 0.5);
+  assert.equal(parseGuess('50 KRŞ'), 0.5);
+  assert.equal(parseGuess(' 75 Krş '), 0.75);
+  assert.equal(parseGuess(',75'), 0.75);
+  assert.equal(parseGuess('.75'), 0.75);
+  assert.equal(parseGuess(',5'), 0.5);
+  assert.equal(parseGuess('.5'), 0.5);
+  assert.equal(parseGuess(',250'), 0.25);
+  assert.equal(parseGuess('.250'), 0.25);
+  assert.equal(parseGuess(',75 TL'), 0.75);
+  assert.equal(parseGuess(',0'), null);
+  assert.equal(parseGuess('.0'), null);
 });
 
 test('formatPeriod shows Turkish month names', () => {
@@ -37,17 +59,17 @@ test('formatRatio uses a decimal comma', () => {
 });
 
 test('readAmount formats Turkish magnitude groups and decimals', () => {
-  assert.equal(readAmount(1250000), '1 milyon 250 bin ₺');
-  assert.equal(readAmount(1000.5), '1 bin 0,5 ₺');
-  assert.equal(readAmount(2000000.25), '2 milyon 0,25 ₺');
-  assert.equal(readAmount(1250), '1 bin 250 ₺');
-  assert.equal(readAmount(1000000), '1 milyon ₺');
-  assert.equal(readAmount(2500000000), '2 milyar 500 milyon ₺');
-  assert.equal(readAmount(45), '45 ₺');
-  assert.equal(readAmount(4.5), '4,5 ₺');
-  assert.equal(readAmount(1250.75), '1 bin 250,75 ₺');
-  assert.equal(readAmount(12000), '12 bin ₺');
-  assert.equal(readAmount(1000001), '1 milyon 1 ₺');
+  assert.equal(readAmount(1250000), '1 milyon 250 bin lira');
+  assert.equal(readAmount(1000.5), '1 bin 0,5 lira');
+  assert.equal(readAmount(2000000.25), '2 milyon 0,25 lira');
+  assert.equal(readAmount(1250), '1 bin 250 lira');
+  assert.equal(readAmount(1000000), '1 milyon lira');
+  assert.equal(readAmount(2500000000), '2 milyar 500 milyon lira');
+  assert.equal(readAmount(45), '45 lira');
+  assert.equal(readAmount(4.5), '4,5 lira');
+  assert.equal(readAmount(1250.75), '1 bin 250,75 lira');
+  assert.equal(readAmount(12000), '12 bin lira');
+  assert.equal(readAmount(1000001), '1 milyon 1 lira');
 });
 
 test('readAmount returns empty string for null, NaN, and non-positive values', () => {
@@ -181,16 +203,18 @@ test('readoutText returns empty string for non-positive or non-finite values', (
 });
 
 test('readoutText delegates to readAmount for values from 1000 up', () => {
-  assert.equal(readoutText(1000), '1 bin ₺');
-  assert.equal(readoutText(1250), '1 bin 250 ₺');
-  assert.equal(readoutText(1250.75), '1 bin 250,75 ₺');
-  assert.equal(readoutText(1000000), '1 milyon ₺');
+  assert.equal(readoutText(1000), '1 bin lira');
+  assert.equal(readoutText(1250), '1 bin 250 lira');
+  assert.equal(readoutText(1250.75), '1 bin 250,75 lira');
+  assert.equal(readoutText(1000000), '1 milyon lira');
+  assert.equal(readoutText(1e12), 'çok büyük bir sayı');
 });
 
-test('readoutText returns empty string for integers below 1000', () => {
-  for (const intVal of [1, 5, 45, 999]) {
-    assert.equal(readoutText(intVal), '', `expected '' for ${intVal}`);
-  }
+test('readoutText confirms whole numbers 1..999 as lira', () => {
+  assert.equal(readoutText(1), '1 lira');
+  assert.equal(readoutText(5), '5 lira');
+  assert.equal(readoutText(75), '75 lira');
+  assert.equal(readoutText(999), '999 lira');
 });
 
 test('readoutText formats kuruş for values below 1', () => {

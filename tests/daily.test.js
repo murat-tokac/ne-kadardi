@@ -116,10 +116,15 @@ test('dailyStats finds yesterday (also across a month border), best and count', 
   assert.equal(dailyStats({ '2026-09-28': 5 }, '2026-10-01').yesterday, null);
 });
 
-test('dailyMenuMeta omits best when it equals yesterday', () => {
+test('dailyMenuMeta omits best when it equals yesterday and falls back to history when yesterday is missing', () => {
   assert.equal(dailyMenuMeta({ yesterday: 331, best: 412, played: 2 }), 'Dünkü fişin 331/500 · en iyin 412');
   assert.equal(dailyMenuMeta({ yesterday: 331, best: 331, played: 1 }), 'Dünkü fişin 331/500');
-  assert.equal(dailyMenuMeta({ yesterday: null, best: 331, played: 1 }), '');
+  assert.equal(dailyMenuMeta({ yesterday: null, best: null, played: 0 }), '');
+  assert.equal(dailyMenuMeta({ yesterday: null, best: 380, played: 1 }), '1 fiş çözdün · puanın 380/500');
+  assert.equal(dailyMenuMeta({ yesterday: null, best: 0, played: 1 }), '1 fiş çözdün · puanın 0/500');
+  assert.equal(dailyMenuMeta({ yesterday: null, best: 445, played: 14 }), '14 fiş çözdün · en iyin 445/500');
+  assert.equal(dailyMenuMeta(dailyStats({ '2026-09-20': 380 }, '2026-10-01')), '1 fiş çözdün · puanın 380/500');
+  assert.equal(dailyMenuMeta(dailyStats({ '2026-09-20': 380, '2026-09-25': 445 }, '2026-10-01')), '2 fiş çözdün · en iyin 445/500');
 });
 
 test('dailyTotalLine compares with yesterday', () => {

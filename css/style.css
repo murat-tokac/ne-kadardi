@@ -2532,3 +2532,23 @@ h1, h2, h3, .intro-final p, .home-intro p, .verdict, .product { text-wrap: balan
 
 /* The short loading card would park the footer at the bottom, then the menu pushes it down (layout shift). */
 main:has(#message-screen:not([hidden])) ~ .site-footer { visibility: hidden; }
+
+/* iPhone tick: a see-through label over the button; the finger must land on it (js/touch-tick.js). */
+.touch-tick { position: absolute; inset: 0; border-radius: inherit; cursor: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.touch-tick input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+
+/* New Year snow behind the menu (js/season.js); the other screens stay calm for reading. */
+#snow { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+#snow span { position: absolute; top: -12px; border-radius: 50%; background: #fff; opacity: 0.85; animation: snow-fall linear infinite; }
+body:has(#home-screen[hidden]) #snow { display: none; }
+@keyframes snow-fall { to { transform: translate(var(--drift), calc(100vh + 24px)); } }
+
+.year-recap { margin-top: 16px; padding: 14px 16px 16px; background: var(--paper); color: var(--ink); border: 2px dashed var(--line); border-radius: 8px; text-align: center; }
+.year-recap[hidden] { display: none; }
+.recap-title { margin: 0 0 8px; font: 700 1.25rem var(--font-mono); }
+.recap-rows { margin: 0 0 12px; }
+.recap-rows .row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 0.9375rem; text-align: left; }
+.recap-rows dt { color: var(--muted-on-paper); }
+.recap-rows dd { margin: 0; font: 700 0.9375rem var(--font-mono); text-align: right; }
+.year-recap .btn { width: 100%; color: var(--ink); border-color: var(--ink); }
+#archive-try-new { min-height: 44px; white-space: nowrap; }

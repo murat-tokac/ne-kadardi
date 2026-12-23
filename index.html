@@ -62,6 +62,9 @@
   <link rel="modulepreload" href="js/icon-preload.js">
   <link rel="modulepreload" href="js/share-ui.js">
   <link rel="modulepreload" href="js/tendency.js">
+  <link rel="modulepreload" href="js/touch-tick.js">
+  <link rel="modulepreload" href="js/season.js">
+  <link rel="modulepreload" href="js/year-recap.js">
 </head>
 <body>
   <header class="site-header">
@@ -111,6 +114,11 @@
           <span class="mode-desc">Her ürünün yıllar içindeki fiyatı, kaynaklarıyla.</span>
         </a>
       </nav>
+      <aside id="year-recap" class="year-recap" aria-labelledby="year-recap-title" hidden>
+        <h3 id="year-recap-title" class="recap-title"></h3>
+        <div id="year-recap-body"></div>
+        <button type="button" id="year-recap-share" class="btn">Arkadaşına gönder</button>
+      </aside>
       <aside id="fact-card" class="fact-card" aria-labelledby="fact-title" hidden>
         <div class="fact-head">
           <h3 id="fact-title">Biliyor muydun?</h3>
@@ -229,7 +237,7 @@
         <h2>Fiyat Arşivi</h2>
       </div>
 
-      <p id="archive-progress" class="timeline-progress" hidden></p>
+      <p id="archive-progress" class="timeline-progress" hidden><span id="archive-progress-text"></span> <button type="button" id="archive-try-new" class="link-btn" hidden>Yeni bir ürün dene →</button></p>
 
       <div class="timeline-search">
         <label for="product-search" class="visually-hidden">Ürün ara</label>

@@ -144,3 +144,59 @@ test('factPlayLabel names the chosen year or keeps the default label for Rastgel
   assert.equal(factPlayLabel(2014), '2014 yılından bir soru çöz →');
   assert.equal(factPlayLabel('2014'), '2014 yılından bir soru çöz →');
 });
+
+test('pickFact without a year picks the product first, then a random qualifying non-current row', () => {
+  const seq = (values) => {
+    let i = 0;
+    return () => values[i++];
+  };
+  const tls = [
+    {
+      id: 'gold',
+      name: 'Gram altın',
+      unit: '1 gram',
+      image: null,
+      // 2025 (4000 -> 5000) is below MIN_RATIO and must never be chosen.
+      rows: [row('2010-01', 50), row('2015', 100), row('2025', 4000), row('2026-09', 5000, true)],
+    },
+    {
+      id: 'wage',
+      name: 'Asgari ücret',
+      unit: 'aylık',
+      image: null,
+      rows: [row('2012', 700), row('2026', 22000, true)],
+    },
+  ];
+  // First draw picks product 0 ('gold'), second draw picks row 1 ('2015', not the oldest).
+  const f = pickFact(tls, { random: seq([0, 0.9]) });
+  assert.equal(f.productId, 'gold');
+  assert.equal(f.date, '2015');
+  assert.equal(f.thenLabel, '2015');
+  assert.equal(f.ratio, '50 katına');
+
+  // Product choice is uniform: 0.5 lands on the second product even though the first has more rows.
+  const f2 = pickFact(tls, { random: seq([0.5, 0]) });
+  assert.equal(f2.productId, 'wage');
+  assert.equal(f2.date, '2012');
+});
+
+test('pickFact softly filters avoidIds and falls back when every candidate is avoided', () => {
+  const seq = (values) => {
+    let i = 0;
+    return () => values[i++];
+  };
+  // Avoids an individual row of the chosen product.
+  const f1 = pickFact(timelines, { random: seq([0, 0]), avoidIds: new Set(['gold@2010-01']) });
+  assert.equal(f1.productId, 'gold');
+  assert.equal(f1.date, '2015');
+
+  // Avoids a product completely when all its qualifying rows are in avoidIds.
+  const f2 = pickFact(timelines, { random: seq([0, 0]), avoidIds: new Set(['gold@2010-01', 'gold@2015']) });
+  assert.equal(f2.productId, 'wage');
+  assert.equal(f2.date, '2012');
+
+  // Falls back when avoidIds would empty the pool.
+  const f3 = pickFact(timelines, { random: seq([0, 0]), avoidIds: new Set(['gold@2010-01', 'gold@2015', 'wage@2012']) });
+  assert.equal(f3.productId, 'gold');
+  assert.equal(f3.date, '2010-01');
+});
