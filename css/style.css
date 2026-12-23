@@ -2237,6 +2237,15 @@ h1, h2, h3, .intro-final p, .home-intro p, .verdict, .product { text-wrap: balan
 }
 #r-receipt #r-chart.price-chart { margin: 12px 0; }
 #r-receipt .source .followup-btn { margin: 12px 0 4px; border-width: 1.5px; border-radius: 4px; }
+/* Purchasing power as two numbers side by side */
+.context-pair .pair-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 0; }
+.context-pair .pair-title { grid-column: 1 / -1; font-size: 1rem; }
+.context-pair .pair-side { display: flex; flex-direction: column; min-width: 0; padding: 0 6px; }
+.context-pair .pair-side + .pair-side { border-left: 1px dashed var(--line); }
+.context-pair .pair-when, .context-pair .pair-unit { font-size: 1rem; overflow-wrap: anywhere; }
+.context-pair .pair-value { font-family: var(--font-mono); font-size: 1.625rem; line-height: 1.25; color: var(--ink); }
+.context-pair .pair-more .pair-value { color: var(--tier-good); }
+.context-pair .pair-less .pair-value { color: var(--tier-bad); }
 /* end result receipt polish */
 
 /* Source type ("haberlerden", "resmî kayıt") as a caption line under the result's source link. */

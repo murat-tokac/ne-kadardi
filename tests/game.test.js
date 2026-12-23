@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildQuestions, pickFollowUp as followUp, pickRandom, pickByCategory, scoreGuess, buildContextLine, buildContextModel, getShortUnit, getCountUnit, scoreTier, COUNT_UNITS, WAGE_SHARE, percentOf, actualLabel, buildWageBasketLine, WAGE_BASKET_IDS, formatWageDuration } from '../js/game.js';
+import { buildQuestions, pickFollowUp as followUp, pickRandom, pickByCategory, scoreGuess, buildContextLine, buildContextModel, buildContextPair, getShortUnit, getCountUnit, scoreTier, COUNT_UNITS, WAGE_SHARE, percentOf, actualLabel, buildWageBasketLine, WAGE_BASKET_IDS, formatWageDuration } from '../js/game.js';
 import { readFileSync } from 'node:fs';
 
 // Fixture prices are fake and exist only for tests. Never copy them into data/prices.json.
@@ -1152,4 +1152,18 @@ test('pickByCategory does not get stuck on products whose only unseen row is too
   const got = new Set();
   for (let i = 0; i < 30; i += 1) got.add(pickByCategory(qs, [], null, () => i / 30, seen, today).productId);
   assert.deepEqual([...got].sort(), ['dolar', 'ekmek', 'netflix']);
+});
+
+test('buildContextPair gives two numbers for counted items and stays null for everything else', () => {
+  const wage = (date, price) => ({ productId: 'asgari-ucret', date, price, current: { date: '2026-01', price: 28000 } });
+  const all = [wage('2016-01', 1300), wage('2026-01', 28000)];
+  const egg = { productId: 'yumurta', name: 'Yumurta', unit: '1 adet', date: '2016-07', price: 0.32, current: { date: '2026-12', price: 6.14 } };
+  assert.deepEqual(buildContextPair(egg, all), {
+    then: { value: '4.062', unit: 'yumurta' }, now: { value: '4.560', unit: 'yumurta' }, trend: 'more',
+  });
+  assert.equal(buildContextPair({ ...egg, price: 0.2 }, all).trend, 'less');
+  assert.equal(buildContextPair({ ...egg, current: null }, all), null);
+  assert.equal(buildContextPair({ ...egg, productId: 'yks' }, all), null);
+  assert.equal(buildContextPair({ ...egg, productId: 'iphone', price: 4000 }, all), null);
+  assert.equal(buildContextPair(all[0], all), null);
 });

@@ -110,6 +110,8 @@ The `image` field in a product is optional. When present, it shows an icon on th
 | taksi-acilis | Istanbul yellow taxi opening fee | UKOME decisions via news (2023+) | high |
 | playstation | console launch price (PS4, PS5, PS5 Pro) | launch news | high |
 | gta | GTA IV, V and VI, standard edition, undiscounted TL price | launch news (two sites), playstation.com/tr | high |
+| yumurta, tavuk | TÜİK average consumer price, January and July rows until April 2022 (TÜİK stopped publishing item prices after that) | TEPGE Kümes Hayvancılığı report, Ek Tablo 45 (2025 and 2026 editions agree); current: median undiscounted shelf price of the chains on marketfiyati.org.tr | high |
+| dana-eti | TÜİK yearly average consumer price; 2022 left out because it only covers January-April | TEPGE Kırmızı Et report, section 2.7 and Tablo 10; current: median price of fresh diced beef on marketfiyati.org.tr | medium |
 | airpods | basic AirPods launch price (AirPods 1-5) | Apple Turkey launch news; AirPods 5 from apple.com/tr | high |
 | dogum-yardimi | first-child birth grant | ministry announcements via news | high |
 | bedelli-askerlik | paid military service fee per period | MSB figures via news (2019+) | high |

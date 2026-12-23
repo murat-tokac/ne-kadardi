@@ -314,6 +314,9 @@ export const COUNT_UNITS = {
   'kimlik-karti': 'kimlik kartı ücreti',
   'noter-asgari-ucret': 'noter işlemi',
   simit: 'simit',
+  yumurta: 'yumurta',
+  tavuk: 'kilo tavuk',
+  'dana-eti': 'kilo dana eti',
   'mektup-pulu': 'mektup pulu',
   'sinema-ortalama-bilet': 'sinema bileti',
   'fiat-egea-easy': 'Fiat Egea',
@@ -599,6 +602,22 @@ export function buildContextLine(q, allQuestions) {
 }
 
 /**
+ * Two-column version of buildContextLine ("O gün 4.065 | Bugün 4.572") for items counted per minimum wage.
+ * Players skipped the sentence; two big numbers are read at a glance. Null when the sentence still fits
+ * better: shares, wage multiples, exams, fees, a single side, or a "now" that is not today.
+ */
+export function buildContextPair(q, allQuestions) {
+  const m = buildContextModel(q, allQuestions);
+  if (!m || m.kind !== 'count' || m.today || !m.now || m.nowWhen || ACTIONS[q.productId] || PAID.has(q.productId)) return null;
+  const short = (unit) => unit.replace(/\s*\(.*\)$/, ''); // the receipt title already says whose price it is
+  return {
+    then: { value: count(m.then), unit: short(m.unit) },
+    now: { value: count(m.now), unit: short(m.nowUnit) },
+    trend: m.now > m.then ? 'more' : m.now < m.then ? 'less' : 'same',
+  };
+}
+
+/**
  * The numbers behind buildContextLine, also used for the receipt bars.
  * `nowWhen` is absent for "today", else the date the 'now' half belongs to ("Ocak 2026'da").
  * kind 'share': the item as a share of the minimum wage (pensions, grants); `better` is 'higher' or 'lower'.
@@ -693,7 +712,7 @@ export function openerFor(questions, index) {
 
 /** Everyday products for the result hook ("Peki 2016'da ... kaç liraydı?"). */
 export const FOLLOW_UP_IDS = [
-  'ekmek', 'simit', 'cay', 'big-mac', 'benzin', 'dolar', 'gram-altin', 'ceyrek-altin', 'iphone',
+  'ekmek', 'simit', 'yumurta', 'tavuk', 'dana-eti', 'cay', 'big-mac', 'benzin', 'dolar', 'gram-altin', 'ceyrek-altin', 'iphone',
   'netflix', 'spotify', 'sigara-marlboro', 'taksi-acilis', 'istanbul-ulasim', 'kopru', 'asgari-ucret',
   'sinema-ortalama-bilet', 'playstation', 'gta', 'mektup-pulu', 'pasaport-harci', 'fiat-egea-easy',
 ];
