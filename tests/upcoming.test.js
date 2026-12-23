@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { dailyQuestions } from '../js/daily.js';
 import { FOLLOW_UP_IDS, buildContextLine, isOlderThan, cutoffKey } from '../js/game.js';
 import { categoryOf } from '../js/categories.js';
 import { applyUpcoming, nextUpcoming, upcomingText } from '../js/upcoming.js';
@@ -284,18 +283,6 @@ test('applyUpcoming: a current price that is not in prices stays in the history'
   const [p] = applyUpcoming(data, '2027-01-01').products;
   assert.deepEqual(p.prices.map((r) => r.date).sort(), ['2025-01', '2026-01', '2027-01']);
   assert.equal(p.current.price, 80);
-});
-
-// Two players on the same day must get the same receipt even if one page was loaded before the switch.
-test('real data: applying upcoming prices never changes a Günün Fişi', () => {
-  const raw = JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8'));
-  const before = buildQuestions(raw);
-  const after = buildQuestions(applyUpcoming(raw, '2027-01-01'));
-  for (let i = 0; i < 90; i += 1) {
-    const key = new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10);
-    const ids = (qs) => dailyQuestions(qs.filter((q) => FOLLOW_UP_IDS.includes(q.productId)), key, categoryOf).map((q) => q.id);
-    assert.deepEqual(ids(after), ids(before), key);
-  }
 });
 
 // The new wage divided by last year's price would invent purchasing power on 1 January.

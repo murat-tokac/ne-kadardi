@@ -279,3 +279,9 @@ test('keyboardFitDelta: never hides the input above the visible top', () => {
   assert.equal(keyboardFitDelta({ bottom: 700 }, { top: 100 }, 0, 300), 100);
   assert.equal(keyboardFitDelta({ bottom: 700 }, { top: 40 }, 60, 300), 0);
 });
+
+test('dayKey formats the local calendar date as YYYY-MM-DD', async () => {
+  const { dayKey } = await import('../js/format.js');
+  assert.equal(dayKey(new Date(2026, 9, 26, 23, 45)), '2026-10-26');
+  assert.equal(dayKey(new Date(2026, 0, 5, 0, 10)), '2026-01-05');
+});

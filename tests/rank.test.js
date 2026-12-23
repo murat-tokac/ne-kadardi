@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { RANKS, rankText, promotionText } from '../js/rank.js';
+import { RANKS, rankText, rankPercent, promotionText } from '../js/rank.js';
 
 const plain = (total) => rankText(total).replaceAll('\u00a0', ' ');
 
@@ -16,6 +16,15 @@ test('promotion shows only on the answer that crosses a threshold', () => {
   assert.equal(promotionText(200, 249), '');
   assert.equal(promotionText(200, 250), 'Terfi ettin! Yeni unvanın: Kasiyer');
   assert.equal(promotionText(250, 350), '');
+});
+
+test('rank bar fills between two titles', () => {
+  assert.equal(rankPercent(0), 0);
+  assert.equal(rankPercent(249), 99);
+  assert.equal(rankPercent(250), 0);
+  assert.equal(rankPercent(625), 50);
+  assert.equal(rankPercent(99999), 100);
+  assert.equal(rankPercent(NaN), 0);
 });
 
 test('thresholds rise', () => {

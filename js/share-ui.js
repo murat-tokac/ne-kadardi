@@ -1,12 +1,11 @@
-// Sharing UI: the send sheet, image preview and the share/ask/report-card actions.
+// Sharing UI: the send sheet, image preview and the share/ask actions.
 // main.js owns `state`; it is read through getters so there is never a second copy.
 import { formatPeriod } from './format.js';
-import { buildContextLine, streakAlive } from './game.js';
+import { buildContextLine } from './game.js';
 import { buildShareText, buildShareImageModel, shareImageKey, buildShareFileName, questionTitle } from './share-model.js';
 import { stampTitle } from './banter.js';
 import { buildPriceChart } from './price-chart.js';
 import { askUrl, askText } from './ask-link.js';
-import { dailyShareText, dayKey, dailyImageModel } from './daily.js';
 
 const $ = (id) => document.getElementById(id);
 let deps = null;
@@ -16,10 +15,6 @@ let shareOriginalLabel = '';
 let shareTimeoutId = null;
 
 let askTimeoutId = null;
-
-function shareBtnLabel() {
-  return deps.isDailyEndTurn() ? 'Fişini paylaş' : shareOriginalLabel;
-}
 
 function resetShareBtn() {
   if (shareTimeoutId !== null) {
@@ -33,10 +28,9 @@ function resetShareBtn() {
   const bar = $('share-btn');
   clearTimeout(bar.restoreTimer);
   if (shareOriginalLabel) {
-    bar.textContent = shareBtnLabel();
+    bar.textContent = shareOriginalLabel;
     bar.removeAttribute('aria-busy');
   }
-  // A stale label ("Fişini paylaş" from a daily end turn) would be restored by later feedback timers.
   delete bar.dataset.label;
 }
 
@@ -85,8 +79,7 @@ async function buildShareBlob() {
 
 // Draws the image in idle time after the receipt is handed over, so the share tap has nothing left to wait for.
 export function warmShareImage() {
-  // On the Günün Fişi end turn the share button shares the text report card, so the single-question image is unreachable.
-  if (!deps || deps.isDailyEndTurn?.()) return;
+  if (!deps) return;
   const key = currentShareKey();
   if (!key || warm?.key === key) return;
   warm = null;
@@ -237,9 +230,6 @@ async function askFriend({ btn }) {
 
 let previewUrl = null;
 let previewFile = null;
-// Set while the preview shows a daily receipt: its own caption text and the element to refocus on close.
-let previewText = null;
-let previewReturnFocus = null;
 
 function closePreview() {
   const dlg = $('share-preview');
@@ -253,12 +243,7 @@ function cleanupPreview() {
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   previewUrl = null;
   previewFile = null;
-  previewText = null;
   $('share-preview-img').alt = 'Paylaşılacak sonuç görseli';
-  const textBtn = $('share-preview-text');
-  clearTimeout(textBtn.restoreTimer);
-  if (textBtn.dataset.label) textBtn.textContent = textBtn.dataset.label;
-  textBtn.hidden = true;
   $('share-preview-img').removeAttribute('src');
 }
 
@@ -275,7 +260,7 @@ function saveFromPreview() {
 
 async function sharePreviewFile() {
   if (!previewFile) return;
-  const text = previewText ?? buildShareText(getState().question, getState().result, location.origin + location.pathname);
+  const text = buildShareText(getState().question, getState().result, location.origin + location.pathname);
   try {
     if (navigator.canShare({ files: [previewFile] })) await navigator.share({ files: [previewFile], text });
   } catch (err) {
@@ -341,11 +326,6 @@ function initSendSheet() {
   // On a phone, Back should close the sheet and stay on the result instead of leaving the screen.
   window.addEventListener('popstate', () => { if (dlg.open) dlg.close(); });
   opener.addEventListener('click', (e) => {
-    if (deps.isDailyEndTurn()) {
-      opener.dataset.label = shareBtnLabel(); // shareTextWithStatus restores this after its message
-      shareReportCard(e);
-      return;
-    }
     if (opener.hasAttribute('aria-busy')) return;
     if (typeof dlg.showModal !== 'function') { share(); return; }
     dlg.showModal();
@@ -359,7 +339,6 @@ function initSharePreview() {
   const dlg = $('share-preview');
   $('share-preview-save').addEventListener('click', saveFromPreview);
   $('share-preview-share').addEventListener('click', sharePreviewFile);
-  $('share-preview-text').addEventListener('click', () => { if (previewText) shareTextWithStatus(previewText, $('share-preview-text'), { copyOnly: true }); });
   $('share-preview-close').addEventListener('click', closePreview);
   // Backdrop clicks target the dialog itself, but so do clicks on its padding: check the box.
   dlg.addEventListener('click', (e) => {
@@ -368,88 +347,12 @@ function initSharePreview() {
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closePreview();
   });
   dlg.addEventListener('close', () => {
-    const back = previewReturnFocus;
     cleanupPreview();
-    previewReturnFocus = null;
-    if (back?.isConnected) back.focus();
-    else if (!$('result-screen').hidden) $('share-btn').focus();
+    if (!$('result-screen').hidden) $('share-btn').focus();
   });
 }
 
-async function shareTextWithStatus(text, btn, { copyOnly = false } = {}) {
-  if (!copyOnly && navigator.share) {
-    try { await navigator.share({ text }); } catch (err) { if (err.name !== 'AbortError') console.warn(err); }
-    return;
-  }
-  let msg = 'Fiş kopyalandı ✓';
-  try { await navigator.clipboard.writeText(text); } catch { msg = 'Kopyalanamadı'; }
-  if (!btn) return;
-  btn.dataset.label ??= btn.textContent;
-  btn.textContent = msg;
-  announce(msg);
-  clearTimeout(btn.restoreTimer); // a second tap must not let the first timer cut its message short
-  btn.restoreTimer = setTimeout(() => { btn.textContent = btn.dataset.label; }, 2000);
-}
-
-// Spoiler-free daily image in the shared preview dialog. Returns false when it could not be shown,
-// so the caller falls back to the text share.
-async function shareDailyImage({ key, ids, scores, streak, btn }) {
-  const dlg = $('share-preview');
-  if (typeof dlg.showModal !== 'function') return false;
-  // A second tap while the image renders is already handled; false would trigger the text fallback.
-  if (btn?.hasAttribute('aria-busy')) return true;
-  const label = btn?.textContent;
-  btn?.setAttribute('aria-busy', 'true');
-  if (btn) btn.textContent = 'Hazırlanıyor…';
-  announce('Hazırlanıyor…');
-  try {
-    const all = getState().all;
-    const names = ids.map((id) => {
-      const q = all.find((x) => x.id === id);
-      return q ? questionTitle(q) : 'Soru';
-    });
-    const { renderDailyShareImage } = await import('./share-image.js');
-    const blob = await renderDailyShareImage(dailyImageModel({ key, names, scores, streak }));
-    if (btn && btn.offsetParent === null) return true;
-    const url = location.origin + location.pathname;
-    cleanupPreview();
-    previewFile = new File([blob], `ne-kadardi-gunun-fisi-${key}.png`, { type: 'image/png' });
-    previewUrl = URL.createObjectURL(blob);
-    previewText = dailyShareText({ key, scores, url: `${url}#gunun-fisi`, streak });
-    previewReturnFocus = btn ?? null;
-    $('share-preview-img').src = previewUrl;
-    $('share-preview-img').alt = 'Paylaşılacak Günün Fişi görseli';
-    $('share-preview-share').hidden = !canShareImageFiles();
-    $('share-preview-text').hidden = false;
-    dlg.showModal();
-    $('share-preview-save').focus();
-    announce('Görsel hazır.');
-    return true;
-  } catch (err) {
-    console.warn('Günün Fişi görseli hazırlanamadı', err);
-    return false;
-  } finally {
-    if (btn) {
-      btn.removeAttribute('aria-busy');
-      // Only undo our own label; a reset after leaving the screen already set the right one.
-      if (btn.textContent === 'Hazırlanıyor…') btn.textContent = label;
-    }
-  }
-}
-
-async function shareReportCard(e) {
-  const btn = e.currentTarget;
-  const card = getState().reportCard;
-  if (!card) return;
-  const url = location.origin + location.pathname;
-  if (card.daily) {
-    const streak = streakAlive(getState().streak, dayKey()) ? (getState().streak?.count ?? 0) : 0;
-    if (card.ids && await shareDailyImage({ key: card.key, ids: card.ids, scores: card.scores, streak, btn })) return;
-    await shareTextWithStatus(dailyShareText({ key: card.key, scores: card.scores, url: `${url}#gunun-fisi`, streak }), btn);
-  }
-}
-
-// `deps`: { getState, isDailyEndTurn } so main.js keeps ownership of its state.
+// `deps`: { getState } so main.js keeps ownership of its state.
 export function initShareUi(d) {
   deps = d;
   shareOriginalLabel = $('share-btn').textContent;
@@ -457,4 +360,4 @@ export function initShareUi(d) {
   initSharePreview();
 }
 
-export { resetShareBtn, closePreview, shareReportCard, shareTextWithStatus, shareDailyImage };
+export { resetShareBtn, closePreview };

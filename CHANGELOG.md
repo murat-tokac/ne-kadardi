@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.166.0] - 2026-12-23
+### Removed
+- Günün Fişi ve ona bağlı "2026 Fişin" yıl özeti. Oyun artık tek oyun modu (Fiyat Tahmini) ve Fiyat Arşivi. Gün serisi normal sorularla devam ediyor.
+### Added
+- Menüde unvanın altında bir sonraki unvana ne kadar kaldığını gösteren çubuk.
+
 ## [0.165.0] - 2026-12-23
 ### Added
 - Unvanlar: puan topladıkça Çırak'tan Enflasyon Profesörü'ne terfi ediyorsun; unvanın menüde, terfi fişte.

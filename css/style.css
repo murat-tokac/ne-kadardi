@@ -554,7 +554,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: flex-sta
   border-radius: 4px;
 }
 .share-preview-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-/* On a 320x640 phone the daily review and the share preview outgrow the dialog and "Kapat" scrolled
+/* On a 320x640 phone the share preview outgrows the dialog and "Kapat" scrolled
    out of sight: the buttons stay pinned to the dialog's bottom edge, and short screens put them on one row. */
 .share-preview-actions { position: sticky; bottom: -16px; margin-bottom: -16px; padding: 10px 0 16px; background: var(--paper); z-index: 1; }
 .share-preview .btn { min-height: 44px; padding: 10px 16px; font-size: 1rem; color: var(--ink); border-color: var(--ink); flex: 1 1 100px; }
@@ -1950,139 +1950,6 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 /* Keeps a short phrase ("Hata görürsen bildir") from leaving its last word alone on a line. */
 .nowrap { white-space: nowrap; }
 
-/* Günün Fişi report card (end of the run and the "Fişini gör" dialog): a dashed box. */
-.report-card { margin: 16px 0 4px; padding: 12px 14px; border: 2px dashed var(--muted-on-paper); border-radius: 6px; font-family: var(--font-mono); }
-.report-card-title { margin: 0 0 8px; text-align: center; font-weight: 700; letter-spacing: 1px; }
-.report-card-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.875rem; }
-.report-card-avg { margin: 10px 0 4px; font-size: 0.875rem; font-weight: 700; }
-/* Two-line grid per row: dot+label on line 1, guess/real price on line 2, tier score badge + arrow spanning both lines. */
-.report-card-lines li { padding-bottom: 6px; border-bottom: 1px dashed var(--line); animation: report-row-in 0.25s ease-out backwards; animation-delay: calc(var(--row-i, 0) * 45ms); }
-.report-card-lines li:last-child { border-bottom: 0; padding-bottom: 0; }
-/* Linked and plain rows share the two-line grid; whole linked row is the tap target (>= 44px). */
-.report-card-lines .daily-row-link,
-.report-card-lines .daily-row-plain {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto auto;
-  align-items: center;
-  column-gap: 8px;
-  row-gap: 2px;
-  min-height: 44px;
-}
-.report-card-lines .daily-row-link {
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  padding: 4px;
-  margin: 0 -4px;
-  border-radius: 6px;
-  color: inherit;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.report-card-lines .daily-row-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-@media (hover: hover) {
-  .report-card-lines .daily-row-link:hover { background: color-mix(in srgb, currentColor 7%, transparent); }
-}
-.report-card-lines .daily-row-link:active { background: color-mix(in srgb, currentColor 10%, transparent); }
-.report-card-lines .daily-row-label {
-  grid-column: 1;
-  grid-row: 1;
-  min-width: 0;
-  font: 600 0.875rem/1.3 var(--font-ui);
-  color: var(--ink);
-  overflow-wrap: break-word;
-}
-.report-card-lines .daily-row-label:not(:has(+ .daily-row-guess)) { grid-row: 1 / -1; align-self: center; }
-.report-card-lines .daily-row-guess {
-  grid-column: 1;
-  grid-row: 2;
-  min-width: 0;
-  font: 500 0.8125rem/1.35 var(--font-ui);
-  font-variant-numeric: tabular-nums;
-  color: var(--muted-on-paper);
-}
-.report-card-lines .daily-row-guess .nw { white-space: nowrap; }
-.report-card-lines .daily-row-score {
-  grid-column: 2;
-  grid-row: 1 / -1;
-  align-self: center;
-  justify-self: end;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  padding: 4px 6px;
-  border-radius: 6px;
-  border: 1.5px solid color-mix(in srgb, var(--tier, var(--muted-on-paper)) 45%, transparent);
-  background: color-mix(in srgb, var(--fill, transparent) 14%, transparent);
-  color: var(--tier, var(--ink));
-  text-align: center;
-  line-height: 1;
-}
-.report-card-lines .daily-row-pts {
-  display: block;
-  font: 700 1rem/1.05 var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-.report-card-lines .daily-row-unit {
-  display: block;
-  margin-top: 2px;
-  font: 600 0.6875rem/1 var(--font-ui);
-}
-.report-card-lines .daily-row-go {
-  grid-column: 3;
-  grid-row: 1 / -1;
-  align-self: center;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: var(--muted-on-paper);
-}
-.report-card-lines .tally-dot { display: inline-block; vertical-align: 0; margin-right: 6px; }
-.report-card-lines .tally-dot:not([data-tier]) { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted-on-paper); }
-@media (max-width: 359px) {
-  .report-card { padding: 10px; }
-  .report-card-lines .daily-row-link { column-gap: 6px; }
-}
-@keyframes report-row-in {
-  from { opacity: 0; transform: translateY(3px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.daily-review .report-card-title { font-size: 1.125rem; }
-.report-card-milestone { margin: 8px 0 6px; padding: 8px 10px; border: 1.5px solid var(--tier-mid); border-radius: 4px; background: color-mix(in srgb, var(--fill-mid) 14%, transparent); color: var(--tier-mid); font: 700 0.875rem/1.4 var(--font-ui); text-wrap: balance; }
-.report-card-milestone:last-child { margin-bottom: 0; }
-.report-card-jump { margin: 8px 0 6px; padding: 8px 10px; border-left: 3px solid var(--accent-on-paper); border-radius: 4px; background: color-mix(in srgb, var(--accent-on-paper) 7%, transparent); color: var(--ink); font: 500 0.875rem/1.45 var(--font-ui); text-wrap: pretty; overflow-wrap: break-word; }
-.report-card-jump:last-child { margin-bottom: 0; }
-.report-card-next { margin: 0; font-size: 0.8125rem; color: var(--muted-on-paper); }
-.daily-review .report-card { margin-top: 0; }
-/* "Son 7 gün" strip: 7 equal columns; minmax(0, 1fr) lets them shrink to fit a 320 px screen. */
-.daily-week { margin: 12px 0 0; }
-.daily-week[hidden] { display: none; }
-.daily-week-title { margin: 0 0 6px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-on-paper); }
-.daily-week-days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-.daily-week-day {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 4px 0 5px;
-  border-top: 4px solid var(--fill, transparent);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--fill, transparent) 16%, transparent);
-  font-size: 0.75rem;
-  line-height: 1.2;
-}
-.daily-week-day:not([data-tier]) { border-top-style: dashed; border-top-color: var(--muted-on-paper); color: var(--muted-on-paper); }
-.daily-week-label { font-size: 0.6875rem; }
-.daily-week-total { font-weight: 700; font-variant-numeric: tabular-nums; }
-.daily-week-day[aria-current='date'] .daily-week-label { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-.daily-week-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.report-card .link-btn { font-family: var(--font-mono); }
-
-/* Günün Fişi sits under the main game: an outlined button so the menu has one red call to action. */
-.mode-card.mode-daily .mode-go { color: var(--accent-on-paper); background: transparent; box-shadow: inset 0 0 0 2px var(--accent-on-paper); }
-
 /* Second player review (55+ readers): secondary actions and source lines no smaller than 15-16 px. */
 .hint-btn, .skip-btn { font-size: 1rem; }
 .source { font-size: 0.9375rem; }
@@ -2382,33 +2249,6 @@ h1, h2, h3, .intro-final p, .home-intro p, .verdict, .product { text-wrap: balan
 .tax-details-table th { padding-right: 12px; }
 .tax-details-table td { white-space: nowrap; }
 
-/* Günün Fişi question-screen progress dots */
-#q-round.is-daily {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px 10px;
-  flex-wrap: wrap;
-}
-.daily-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  /* Keeps the row height equal to the label line so dot state changes never shift the card. */
-  min-height: 1.25em;
-}
-.daily-dots .tally-dot.daily-dot-current {
-  background: var(--paper);
-  box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink);
-}
-.daily-dots .tally-dot.daily-dot-upcoming {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--muted-on-paper);
-}
-.daily-dots .tally-dot.daily-dot-pop {
-  animation: tally-pop 0.34s cubic-bezier(.2, 1.5, .4, 1) 0.12s both;
-}
-
 /* One-tap clear button inside the question price box; mirrors .timeline-search-clear. */
 .guess-clear {
   flex: none;
@@ -2543,14 +2383,9 @@ main:has(#message-screen:not([hidden])) ~ .site-footer { visibility: hidden; }
 body:has(#home-screen[hidden]) #snow { display: none; }
 @keyframes snow-fall { to { transform: translate(var(--drift), calc(100vh + 24px)); } }
 
-.year-recap { margin-top: 16px; padding: 14px 16px 16px; background: var(--paper); color: var(--ink); border: 2px dashed var(--line); border-radius: 8px; text-align: center; }
-.year-recap[hidden] { display: none; }
-.recap-title { margin: 0 0 8px; font: 700 1.25rem var(--font-mono); }
-.recap-rows { margin: 0 0 12px; }
-.recap-rows .row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 0.9375rem; text-align: left; }
-.recap-rows dt { color: var(--muted-on-paper); }
-.recap-rows dd { margin: 0; font: 700 0.9375rem var(--font-mono); text-align: right; }
-.year-recap .btn { width: 100%; color: var(--ink); border-color: var(--ink); }
 #archive-try-new { min-height: 44px; white-space: nowrap; }
 
-.rank-line { margin: 12px 0 0; text-align: center; }
+.rank-line { margin: 12px 0 0; padding: 8px 10px; border: 1.5px solid var(--tier-mid); border-radius: 4px; background: color-mix(in srgb, var(--fill-mid) 14%, transparent); color: var(--tier-mid); font: 700 0.875rem/1.4 var(--font-ui); text-wrap: balance; text-align: center; }
+.rank-line[hidden] { display: none; }
+/* The title line carries a thin bar: how far the next title is. */
+.home-rank::after { content: ''; display: block; width: min(220px, 70%); height: 6px; margin: 6px auto 0; border-radius: 3px; background: linear-gradient(var(--fill-mid), var(--fill-mid)) 0 / var(--rank, 0%) 100% no-repeat, color-mix(in srgb, currentColor 22%, transparent); }

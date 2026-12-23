@@ -161,7 +161,7 @@ export function pickForYear(
   if (inYear.length === 0) return null;
   const avoidedProducts = toExcludedSet(null, excludeProducts);
   const notAvoided = avoidedProducts.size > 0 ? inYear.filter((q) => !avoidedProducts.has(q.productId)) : inYear;
-  // Strict: a year holding only today's daily products returns null, the caller falls back to free play.
+  // Strict: a year holding only excluded products returns null, the caller falls back to free play.
   if (avoidedProducts.size > 0 && notAvoided.length === 0) return null;
   const base = notAvoided;
   const otherProduct = excludeProductId ? base.filter((q) => q.productId !== excludeProductId) : base;
@@ -179,7 +179,7 @@ export function pickForYear(
 // Every question should feel like a new category: pick a product that was not shown recently
 // (all products take turns), then a random year of that product. Products with many entries
 // (e.g. 17 yearly values) therefore do not dominate. `recent` holds the latest product ids;
-// `excludeProducts` (optional Set/iterable) softly skips products reserved for e.g. today's Günün Fişi.
+// `excludeProducts` (optional Set/iterable) softly skips products.
 export function pickByCategory(
   questions,
   recent = [],
@@ -694,7 +694,7 @@ export const FOLLOW_UP_IDS = [
 
 /**
  * Follow-up question from the same year as `q` for a different product. Softly skips
- * `excludeProducts` (e.g. today's unplayed daily products), then prefers everyday products
+ * `excludeProducts`, then prefers everyday products
  * (FOLLOW_UP_IDS), unseen ones first, not among the last 8 of `recentProducts`, then a
  * different category; never the product offered last time (`lastFollowId`). When every candidate
  * is recent, the one answered longest ago wins.

@@ -57,15 +57,12 @@
   <link rel="modulepreload" href="js/chart-ui.js">
   <link rel="modulepreload" href="js/count-up.js">
   <link rel="modulepreload" href="js/ask-link.js">
-  <link rel="modulepreload" href="js/daily.js">
-  <link rel="modulepreload" href="js/daily-ui.js">
   <link rel="modulepreload" href="js/icon-preload.js">
   <link rel="modulepreload" href="js/share-ui.js">
   <link rel="modulepreload" href="js/tendency.js">
   <link rel="modulepreload" href="js/touch-tick.js">
   <link rel="modulepreload" href="js/season.js">
   <link rel="modulepreload" href="js/rank.js">
-  <link rel="modulepreload" href="js/year-recap.js">
 </head>
 <body>
   <header class="site-header">
@@ -94,7 +91,7 @@
         <p>Tahmin et, gerçek fiyatı gör, enflasyonu hisset.</p>
         <p id="home-stats" class="home-stats" hidden></p>
         <p id="home-best" class="home-best" hidden></p>
-        <p id="home-rank" class="home-stats" hidden></p>
+        <p id="home-rank" class="home-stats home-rank" hidden></p>
         <p id="home-streak" class="home-stats" hidden></p>
         <p id="home-wrap" class="home-stats" hidden></p>
       </div>
@@ -105,22 +102,11 @@
           <span class="mode-meta" id="m-tahmin"></span>
           <span class="mode-go" id="m-go" aria-hidden="true">Başla →</span>
         </a>
-        <a class="mode-card mode-main mode-daily" href="#gunun-fisi">
-          <span class="mode-name">Günün Fişi</span>
-          <span class="mode-desc">Bugünün 5 sorusu herkes için aynı. Arkadaşlarınla kıyasla.</span>
-          <span class="mode-meta" id="m-daily"></span>
-          <span class="mode-go" id="m-daily-go" aria-hidden="true">5 soruya başla →</span>
-        </a>
         <a class="mode-card mode-row" href="#arsiv">
           <span class="mode-name">Fiyat Arşivi <span id="m-spark" class="mode-spark" aria-hidden="true"></span></span>
           <span class="mode-desc">Her ürünün yıllar içindeki fiyatı, kaynaklarıyla.</span>
         </a>
       </nav>
-      <aside id="year-recap" class="year-recap" aria-labelledby="year-recap-title" hidden>
-        <h3 id="year-recap-title" class="recap-title"></h3>
-        <div id="year-recap-body"></div>
-        <button type="button" id="year-recap-share" class="btn">Arkadaşına gönder</button>
-      </aside>
       <aside id="fact-card" class="fact-card" aria-labelledby="fact-title" hidden>
         <div class="fact-head">
           <h3 id="fact-title">Biliyor muydun?</h3>
@@ -193,15 +179,8 @@
             <p id="r-stamp" class="receipt-stamp" hidden></p>
             <div class="meter" aria-hidden="true"><span id="r-meter"></span></div>
           </div>
-          <p id="r-rank" class="report-card-milestone rank-line" hidden></p>
+          <p id="r-rank" class="rank-line" hidden></p>
           <p id="r-friend" class="ytl-note" hidden></p>
-          <section id="r-card" class="report-card" aria-labelledby="r-card-title" hidden>
-            <p id="r-card-title" class="report-card-title"></p>
-            <ol id="r-card-lines" class="report-card-lines"></ol>
-            <p id="r-card-avg" class="report-card-avg"></p>
-            <p id="r-card-milestone" class="report-card-milestone" hidden></p>
-            <p id="r-card-jump" class="report-card-jump" hidden></p>
-          </section>
           <hr>
           <p id="r-cashier" class="cashier-line"></p>
           <p id="r-tendency" class="session-note" hidden></p>
@@ -294,32 +273,12 @@
     </div>
   </dialog>
 
-  <dialog id="daily-review" class="share-preview daily-review" aria-labelledby="daily-review-title">
-    <section class="report-card">
-      <h2 id="daily-review-title" class="report-card-title"></h2>
-      <ol id="daily-review-lines" class="report-card-lines"></ol>
-      <p id="daily-review-total" class="report-card-avg"></p>
-      <p id="daily-review-milestone" class="report-card-milestone" hidden></p>
-      <p id="daily-review-jump" class="report-card-jump" hidden></p>
-      <div id="daily-review-week" class="daily-week" hidden>
-        <p id="daily-review-week-title" class="daily-week-title">Son 7 gün</p>
-        <ol id="daily-review-week-days" class="daily-week-days" aria-labelledby="daily-review-week-title"></ol>
-      </div>
-      <p id="daily-review-next" class="report-card-next"></p>
-    </section>
-    <div class="share-preview-actions">
-      <button id="daily-review-share" type="button" class="btn primary">Fişini paylaş</button>
-      <button id="daily-review-close" type="button" class="btn">Kapat</button>
-    </div>
-  </dialog>
-
   <dialog id="share-preview" class="share-preview" aria-labelledby="share-preview-title">
     <h2 id="share-preview-title" class="share-preview-title">Paylaşılacak görsel</h2>
     <img id="share-preview-img" class="share-preview-img" alt="Paylaşılacak sonuç görseli">
     <div class="share-preview-actions">
       <button id="share-preview-save" type="button" class="btn primary">İndir</button>
       <button id="share-preview-share" type="button" class="btn" hidden>Paylaş</button>
-      <button id="share-preview-text" type="button" class="btn" hidden>Metni kopyala</button>
       <button id="share-preview-close" type="button" class="btn">Kapat</button>
     </div>
   </dialog>
