@@ -1,5 +1,5 @@
 // Game logic: question selection and scoring. Pure functions, no DOM access.
-import { formatRatio, formatNumber, formatPrice, formatPeriod, ofPeriod } from './format.js';
+import { formatRatio, formatNumber, formatPrice, formatPeriod, inPeriod, ofPeriod } from './format.js';
 import { categoryOf, familyOf } from './categories.js';
 
 const PERFECT_FACTOR = 1.1; // within 10% counts as a perfect guess
@@ -94,9 +94,14 @@ export function cutoffKey(from = new Date(), months = RECENT_MONTHS) {
   return `${Math.floor(total / 12)}-${pad((total % 12) + 1)}-${pad(d || 1)}`;
 }
 
+/** True when the question is older than `cutoff`. A year-only date counts as its last day: on 1 January "2026" is not a year old. */
+export function isOlderThan(q, cutoff) {
+  return (q.date?.length === 4 ? `${q.date}-12-31` : q.date) < cutoff;
+}
+
 /** Drop questions dated after `cutoff` ('YYYY-MM-DD') when older ones exist; otherwise keep all. */
 export function preferOlder(own, cutoff) {
-  const older = own.filter((q) => q.date < cutoff);
+  const older = own.filter((q) => isOlderThan(q, cutoff));
   return older.length > 0 ? older : own;
 }
 
@@ -357,6 +362,7 @@ function actionLine(a, m, today) {
   if (today) return `Bugün 1 asgari ücretle ${count(m.then)} ${a.unit} ${obj}${a.stem}ebiliyor.`;
   const past = `O tarihte 1 asgari ücretle ${count(m.then)} ${a.unit} ${obj}${a.stem}ebiliyordu`;
   if (m.now == null) return `${past}.`;
+  if (m.nowWhen) return m.now >= 1 ? `${past}, ${m.nowWhen} ${count(m.now)} ${a.unit}.` : `${past}; ${m.nowWhen} bir ${a.unit} bile ${a.stem}emiyordu.`;
   return m.now >= 1
     ? `${past}, bugün ${count(m.now)} ${a.unit} ${a.stem}ebiliyor.`
     : `${past}; bugün 1 asgari ücretle bir ${a.unit} bile ${a.stem}emiyor.`;
@@ -448,6 +454,17 @@ function basketAmount(wage, price) {
 }
 
 /**
+ * The wage in force on the date of a "current" price, when a newer raise came after that price; else null.
+ * Dividing the new wage by the older price would invent purchasing power (January 2027 wage, 2026 fee).
+ */
+function priceBeforeRaise(current, wages) {
+  const newest = wages.find((x) => x.current)?.current;
+  if (!newest || !current?.date) return null;
+  const own = wageInForce(current.date, wages);
+  return own && own.date < newest.date ? own : null;
+}
+
+/**
  * Receipt line for a minimum wage question: what one wage bought then and buys today,
  * e.g. "O tarihte 1 asgari ücretle 7,4 gram altın ya da 158 litre benzin alınabiliyordu; bugün ...".
  * Returns null when no basket item has a verified price on that date and a current price.
@@ -458,6 +475,7 @@ export function buildWageBasketLine(q, allQuestions) {
   // The newest wage is also "today": saying "then X, today X" would say nothing.
   const today = Boolean(nowWage && q.current.date === q.date && q.current.price === q.price);
 
+  const wages = allQuestions.filter((x) => x.productId === 'asgari-ucret');
   const items = [];
   for (const id of WAGE_BASKET_IDS) {
     if (!COUNT_UNITS[id]) continue;
@@ -466,8 +484,11 @@ export function buildWageBasketLine(q, allQuestions) {
     const now = rows.find((x) => x.current)?.current;
     if (!today && !then) continue;
     if (nowWage && !isVerified(now)) continue;
+    // Right after a raise the item's newest price is still from the old wage's days: no "today" half then.
+    const fresh = nowWage && !priceBeforeRaise(now, wages);
+    if (today && !fresh) continue;
     const thenAmount = then ? basketAmount(q.price, then.price) : null;
-    const nowAmount = nowWage ? basketAmount(nowWage, now.price) : null;
+    const nowAmount = fresh ? basketAmount(nowWage, now.price) : null;
     // "0 gram altın" reads like an error; skip the item instead.
     if (thenAmount === 0 || nowAmount === 0) continue;
     items.push({ unit: COUNT_UNITS[id], thenAmount, nowAmount });
@@ -480,7 +501,7 @@ export function buildWageBasketLine(q, allQuestions) {
     .join(' ya da ');
   if (today) return `Bugün 1 asgari ücretle ${list('nowAmount')} alınabiliyor.`;
   const past = `O tarihte 1 asgari ücretle ${list('thenAmount')} alınabiliyordu`;
-  return nowWage ? `${past}; bugün ${list('nowAmount')}.` : `${past}.`;
+  return items.every((it) => it.nowAmount !== null) ? `${past}; bugün ${list('nowAmount')}.` : `${past}.`;
 }
 
 /** Express monthly minimum wages as years and months, e.g. 38.4 -> "3 yıl 2 aylık", 24 -> "2 yıllık", 11.9 -> "12 aylık". */
@@ -529,13 +550,14 @@ export function buildContextLine(q, allQuestions) {
 
   if (m.kind === 'share') {
     const past = `${m.name} o tarihte asgari ücretin ${percentOf(m.then)} kadardı`;
-    return m.now == null ? `${past}.` : `${past}; bugün ${percentOf(m.now)}.`;
+    return m.now == null ? `${past}.` : `${past}; ${m.nowWhen ?? 'bugün'} ${percentOf(m.now)}.`;
   }
 
   if (m.kind === 'count') {
     const paid = PAID.has(q.productId);
     const past = `O tarihte 1 asgari ücretle ${count(m.then)} ${m.unit} ${paid ? 'ödenebiliyordu' : 'alınabiliyordu'}`;
     if (m.now == null) return `${past}.`;
+    if (m.nowWhen) return m.now >= 1 ? `${past}, ${m.nowWhen} ${count(m.now)} ${m.nowUnit}.` : `${past}; ${m.nowWhen} bir tane bile ${paid ? 'ödenemiyordu' : 'alınamıyordu'}.`;
     return m.now >= 1
       ? `${past}, bugün ${count(m.now)} ${m.nowUnit} ${paid ? 'ödenebiliyor' : 'alınabiliyor'}.`
       : `${past}; bugün 1 asgari ücretle bir tane bile ${paid ? 'ödenemiyor' : 'alınamıyor'}.`;
@@ -545,11 +567,13 @@ export function buildContextLine(q, allQuestions) {
   const past = `O tarihte bir ${m.name} ${wageAmountText(m.then, true, duration)} ediyordu`;
   if (m.now == null) return `${past}.`;
   const nowName = m.nowName ? `${m.nowName} ise ` : '';
-  return `${past}, bugün ${nowName}${wageAmountText(m.now, !duration, duration)}.`;
+  const when = m.nowWhen ? `${nowName}${m.nowWhen} ` : `bugün ${nowName}`;
+  return `${past}, ${when}${wageAmountText(m.now, !duration, duration)}.`;
 }
 
 /**
  * The numbers behind buildContextLine, also used for the receipt bars.
+ * `nowWhen` is absent for "today", else the date the 'now' half belongs to ("Ocak 2026'da").
  * kind 'share': the item as a share of the minimum wage (pensions, grants); `better` is 'higher' or 'lower'.
  * kind 'count': items per minimum wage, then/now (now 0 = one wage no longer buys one, null = no current price).
  * kind 'wages': cost in minimum wages, then/now (now null = no current price).
@@ -560,12 +584,15 @@ export function buildContextModel(q, allQuestions) {
   const pastWage = wageInForce(q.date, wages);
   if (!pastWage) return null;
 
-  const currentWage = wages.find((x) => x.current)?.current.price;
+  // A current price older than the newest raise is measured with its own day's wage and named by its date.
+  const olderWage = priceBeforeRaise(q.current, wages);
+  const currentWage = olderWage?.price ?? wages.find((x) => x.current)?.current.price;
+  const nowWhen = olderWage ? inPeriod(formatPeriod(q.current.date)) : null;
   // The newest value is both a question and "today": comparing it with itself says nothing.
   const isToday = q.current && q.current.date === q.date && q.current.price === q.price;
   const hasNow = Boolean(q.current && currentWage && !isToday);
   // A question about today's price is told in the present, against today's wage.
-  const today = Boolean(isToday && currentWage);
+  const today = Boolean(isToday && currentWage && !olderWage);
   const baseWage = today ? currentWage : pastWage.price;
 
   if (WAGE_SHARE[q.productId]) {
@@ -576,6 +603,7 @@ export function buildContextModel(q, allQuestions) {
       today,
       then: q.price / baseWage,
       now: hasNow ? q.current.price / currentWage : null,
+      ...(nowWhen ? { nowWhen } : {}),
     };
   }
 
@@ -596,6 +624,7 @@ export function buildContextModel(q, allQuestions) {
       today,
       then: q.price / baseWage,
       now: hasNow ? q.current.price / currentWage : null,
+      ...(nowWhen ? { nowWhen } : {}),
     };
   }
   if (q.price <= baseWage) {
@@ -607,6 +636,7 @@ export function buildContextModel(q, allQuestions) {
       nowUnit: nowModel ? `tane ${nowModel}` : unit,
       then: Math.floor(baseWage / q.price),
       now: hasNow ? Math.floor(currentWage / q.current.price) : null,
+      ...(nowWhen ? { nowWhen } : {}),
     };
   }
   return {
@@ -616,6 +646,7 @@ export function buildContextModel(q, allQuestions) {
     today,
     then: q.price / baseWage,
     now: hasNow ? q.current.price / currentWage : null,
+    ...(nowWhen ? { nowWhen } : {}),
   };
 }
 

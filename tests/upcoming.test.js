@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dailyQuestions } from '../js/daily.js';
-import { FOLLOW_UP_IDS } from '../js/game.js';
+import { FOLLOW_UP_IDS, buildContextLine, isOlderThan, cutoffKey } from '../js/game.js';
 import { categoryOf } from '../js/categories.js';
 import { applyUpcoming, nextUpcoming, upcomingText } from '../js/upcoming.js';
 import { formatPrice } from '../js/format.js';
@@ -296,4 +296,29 @@ test('real data: applying upcoming prices never changes a Günün Fişi', () => 
     const ids = (qs) => dailyQuestions(qs.filter((q) => FOLLOW_UP_IDS.includes(q.productId)), key, categoryOf).map((q) => q.id);
     assert.deepEqual(ids(after), ids(before), key);
   }
+});
+
+// The new wage divided by last year's price would invent purchasing power on 1 January.
+test('after a raise, older current prices are measured with their own wage and named by date', () => {
+  const v = (date, price) => ({ date, price, status: 'verified' });
+  const data = { products: [
+    { id: 'asgari-ucret', name: 'Asgari ücret', unit: '1 ay', prices: [v('2020-01', 1000), v('2026-01', 2000)], current: v('2026-01', 2000),
+      upcoming: [{ ...v('2027-01', 4000), effective_from: '2027-01-01' }] },
+    { id: 'benzin', name: 'Benzin', unit: '1 litre', prices: [v('2020-01', 10), v('2026-01', 40)], current: v('2026-12', 50) },
+  ] };
+  const line = (day, id, date) => {
+    const all = buildQuestions(applyUpcoming(data, day));
+    return buildContextLine(all.find((q) => q.productId === id && q.date === date), all);
+  };
+  assert.match(line('2026-12-31', 'benzin', '2020-01'), /100 litre benzin alınabiliyordu, bugün 40 litre benzin alınabiliyor\.$/);
+  assert.match(line('2027-01-01', 'benzin', '2020-01'), /100 litre benzin alınabiliyordu, Aralık 2026'da 40 litre benzin\.$/);
+  assert.doesNotMatch(line('2027-01-01', 'asgari-ucret', '2020-01'), /bugün/);
+  assert.equal(line('2027-01-01', 'asgari-ucret', '2027-01'), null);
+});
+
+test('a year-only price is not a year old on 1 January', () => {
+  const cutoff = cutoffKey('2027-01-01');
+  assert.equal(isOlderThan({ date: '2026' }, cutoff), false);
+  assert.equal(isOlderThan({ date: '2025' }, cutoff), true);
+  assert.equal(isOlderThan({ date: '2026-12-09' }, cutoff), false);
 });

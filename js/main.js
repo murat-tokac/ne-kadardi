@@ -1,6 +1,6 @@
 // UI wiring: loads data, renders screens, handles input. Logic lives in game.js and format.js.
 import { parseGuess, formatPrice, formatPeriod, formatIncrease, escapeHTML, inPeriod, shortTitle, unitLine, formatRatio, readoutText, formatInputThousands, keyboardFitDelta } from './format.js';
-import { actualLabel, buildQuestions, isAmount, openerFor, OPENER_IDS, buildContextLine, pickByCategory, pickForProduct, pickForYear, pickFollowUp, scoreGuess, scoreTier, streakAlive, updateStreak, isFirstAnswerOfDay, yearOf, shouldReplaceBestGuess, resolveBestGuess, matchGuessedPeriod, timeWarpText, TIME_WARP_MIN_FACTOR, homeStreakText } from './game.js';
+import { actualLabel, buildQuestions, isAmount, isOlderThan, cutoffKey, openerFor, OPENER_IDS, buildContextLine, pickByCategory, pickForProduct, pickForYear, pickFollowUp, scoreGuess, scoreTier, streakAlive, updateStreak, isFirstAnswerOfDay, yearOf, shouldReplaceBestGuess, resolveBestGuess, matchGuessedPeriod, timeWarpText, TIME_WARP_MIN_FACTOR, homeStreakText } from './game.js';
 import { createSoundPlayer, soundForResult, haptic } from './sound.js';
 import { buildTimelines } from './timeline.js';
 import { applyUpcoming } from './upcoming.js';
@@ -828,7 +828,9 @@ function renderResult(q, r) {
   // The slip already showed its everyday product; dollar and wage only if hint 2 (or the rates-only hint) was used.
   const ratesSeen = r.hintsUsed >= 2 || (r.hinted && !r.hintProductId);
   const hintSeen = new Set([r.hintProductId, ...(ratesSeen ? ['dolar', 'asgari-ucret'] : [])]);
-  const followPool = r.hinted ? state.all.filter((x) => !hintSeen.has(x.productId)) : state.all;
+  // Same rule as normal questions: a price from the last 12 months is no fun to guess.
+  const followCutoff = cutoffKey();
+  const followPool = state.all.filter((x) => isOlderThan(x, followCutoff) && !(r.hinted && hintSeen.has(x.productId)));
   const followUp = state.daily && state.daily.scores.length < state.daily.ids.length
     ? null
     : (state.lastFollow?.qid === q.id && state.lastFollow.pick) || pickFollowUp(q, followPool, state.recentProducts, Math.random, state.lastFollow?.pick?.productId ?? null);

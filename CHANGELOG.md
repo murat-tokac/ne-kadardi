@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 ## [0.164.0] - 2026-12-23
 ### Added
 - 2027 asgari ücreti (net 36.521,10 TL, ÇSGB): arşivde "Yeni tutar 1 Ocak 2027'de başlıyor" satırı çıkıyor; 1 Ocak'ta kendiliğinden güncel tutar oluyor ve sorulara ekleniyor. Önceden açıklanan diğer fiyatlar da aynı yolla eklenebilir (`upcoming`, docs/DATA.md).
+### Fixed
+- Maaş karşılaştırması artık fiyatı kendi tarihindeki asgari ücretle ölçüyor. Fiyat son zamdan eskiyse "bugün" yerine tarihi yazıyor ("Ocak 2026'da 475 köprü geçişi"); yoksa 1 Ocak'ta 2027 maaşı 2026 fiyatlarına bölünecekti.
+- Yılbaşında, yalnız yılı yazan 2026 fiyatları (ör. yeni çıkan yılbaşı bileti) eski fiyat sayılıp sorulmuyor; "Peki ..." devam sorusu da son 12 ayın fiyatlarını sormuyor.
 
 ## [0.163.16] - 2026-12-18
 ### Added

@@ -81,6 +81,14 @@ test('prices.json follows the data policy', () => {
       checkEntry(e, where);
     }
 
+    // A newer row than "current" would draw the chart backwards and show a fake price drop.
+    if (p.current.status === 'verified') {
+      for (const e of p.prices) {
+        const n = Math.min(e.date.length, p.current.date.length);
+        assert.ok(e.date.slice(0, n) <= p.current.date.slice(0, n), `${p.id}@${e.date}: newer than current, update current too`);
+      }
+    }
+
     for (const e of p.upcoming ?? []) {
       const where = `${p.id}.upcoming@${e.date}`;
       assert.ok(!dates.has(e.date), `${where}: already in prices, remove it from upcoming`);
