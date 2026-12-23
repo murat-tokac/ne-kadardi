@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.167.0] - 2026-12-23
+### Changed
+- Daha az yazı, daha büyük yazı: menü sadeleşti, soru ve sonuç ekranında alt bilgi yok, okunması gereken yazılar büyüdü.
+- Soru artık açık açık soruyor: "Ocak 2010'da kaç liraydı?".
+- Sonuçta gerçek fiyat ve puan daha büyük.
+### Added
+- Puan sayarken yükselen hafif tık sesleri; sayma bitince puan bir kez büyüyüp yerine oturuyor.
+### Fixed
+- Kaynak türü kendi bağlantısının hemen altında duruyor; arşivde "Kasım 2026" iki satıra bölünmüyor.
+
 ## [0.166.1] - 2026-12-23
 ### Fixed
 - Çok oynayınca hep aynı birkaç ürünün eski soruları dönüp duruyordu; artık bütün ürünler sırayla geliyor.

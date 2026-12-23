@@ -211,6 +211,8 @@ function syncFooter(screenId) {
   const home = screenId === 'home-screen' || screenId === 'message-screen';
   document.querySelector('.site-footer .footer-link').parentElement.hidden = home;
   $('header-home').hidden = home;
+  // Players who got lost read the footer as part of the game: while playing, only the game is on screen.
+  document.querySelector('.site-footer').hidden = screenId === 'question-screen' || screenId === 'result-screen';
 }
 
 function showGameScreen(screenId) {
@@ -299,6 +301,8 @@ function nextQuestion(productId = null, date = null, { excludeDate = null, exclu
   $('q-skipped').textContent = skippedLine;
   $('q-skipped').hidden = !skippedLine;
   $('q-period').textContent = formatPeriod(q.date);
+  // The whole question in one line, for players who skip the badge above the picture.
+  $('guess-label').textContent = `${inPeriod(formatPeriod(q.date))} kaç liraydı?`;
   state.questionCounter += 1;
   const gated = gatedYearAnchor(yearOf(q.date), state.anchorShown, state.questionCounter);
   state.anchorShown = gated.shown;
@@ -510,15 +514,24 @@ function startScoreRoll(target) {
     return;
   }
   numEl.textContent = '0';
+  let lastStep = 0;
   const startMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
   const nowFn = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
   const tick = () => {
     const elapsed = nowFn() - startMs;
     if (elapsed < SCORE_ROLL_MS) {
-      numEl.textContent = String(Math.round(target * easeOutCubic(elapsed / SCORE_ROLL_MS)));
+      const shown = Math.round(target * easeOutCubic(elapsed / SCORE_ROLL_MS));
+      numEl.textContent = String(shown);
+      // One soft tick per 20 points, each a little higher: a good score can be heard climbing.
+      const step = Math.floor(shown / 20);
+      if (step > lastStep) {
+        lastStep = step;
+        sound.play('beep', { volume: 0.4, rate: 0.9 + step * 0.12 });
+      }
       scoreRaf = requestAnimationFrame(tick);
     } else {
       stopScoreRoll();
+      motion(numEl, [{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], 320, 'cubic-bezier(.3,.7,.3,1)');
     }
   };
   scoreRaf = requestAnimationFrame(tick);
@@ -855,7 +868,7 @@ function renderResult(q, r) {
   // One line on a 360 px phone: the best score already sits on the home menu.
   const streakHint = r.streakBump >= 2 ? ` · 🔥 ${r.streakBump} gün` : '';
   // After one question an "ortalama" is just the score above it again.
-  const sessionText = state.played === 1 ? 'İlk soru tamam'
+  const sessionText = state.played === 1 ? ''
     : `${state.played} soru · ortalama ${Math.round(state.total / Math.max(1, state.played))}`;
   const ticks = state.recentScores.map((s, i, a) => `<span class="tally-dot${i === a.length - 1 ? ' tally-last' : ''}" data-tier="${scoreTier(s)}" title="${s} puan"></span>`).join('');
   $('r-session').innerHTML = `<span>${sessionText}${streakHint}${r.badge || ''}</span>`
@@ -1082,8 +1095,6 @@ function renderHome() {
   $('home-rank').hidden = state.played === 0;
   renderSnow(today);
   const prices = state.timelines.reduce((n, t) => n + t.rows.length, 0);
-  $('home-stats').textContent = `${state.timelines.length} ürün · ${prices} gerçek fiyat`;
-  $('home-stats').hidden = state.timelines.length === 0;
   const best = resolveBestGuess(state.bestGuess, state.all);
   // An older session best can beat a best guess that only started being tracked later; two different bests would contradict.
   const bestLine = best && !bestGuessBelowSessionBest(best.score, state.best, state.played) ? bestGuessText(best.question, best.score) : '';

@@ -320,7 +320,8 @@ function renderTimelineHeader(product) {
   const firstRow = product.rows[0];
   const nowRow = product.rows.find((r) => r.isCurrent);
   const summary = nowRow && nowRow !== firstRow
-    ? `${formatPeriod(firstRow.date)} → ${formatPeriod(nowRow.date)}: ${formatIncrease(nowRow.price / firstRow.price)}`
+    // Dates never split ("Kasım / 2026"); the line breaks before the result instead.
+    ? `${`${formatPeriod(firstRow.date)} → ${formatPeriod(nowRow.date)}:`.replaceAll(' ', '\u00a0')} ${formatIncrease(nowRow.price / firstRow.price)}`
     : '';
   $('t-summary').textContent = summary;
   $('t-summary').hidden = !summary;

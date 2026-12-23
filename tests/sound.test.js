@@ -685,3 +685,25 @@ test('prime() does nothing while muted or without Web Audio', () => {
   const noAudio = createSoundPlayer({ storage: createMemoryStorage(), AudioContextCtor: null, fetchFn });
   assert.equal(noAudio.prime(), false);
 });
+
+test('play() scales the gain and playback rate when asked', async () => {
+  const source = { playbackRate: { value: 1 }, connect() {}, start() {}, stop() {} };
+  const gain = { gain: { value: 1 }, connect() {} };
+  class Ctx {
+    state = 'running';
+    currentTime = 0;
+    destination = {};
+    createBufferSource() { return source; }
+    createGain() { return gain; }
+    decodeAudioData() { return Promise.resolve({}); }
+  }
+  const player = createSoundPlayer({
+    storage: null,
+    AudioContextCtor: Ctx,
+    fetchFn: async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(8) }),
+  });
+  player.play('beep', { volume: 0.5, rate: 1.2 });
+  await new Promise((r) => setTimeout(r, 20));
+  assert.equal(gain.gain.value, SOUND_FILES.beep.gain * 0.5);
+  assert.equal(source.playbackRate.value, 1.2);
+});

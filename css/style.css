@@ -2058,8 +2058,6 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 
 /* The stats line is filled only after prices.json arrives; keeping its box (invisible) meanwhile stops the
    menu cards from jumping down a few pixels. Beats the global [hidden] rule on purpose. */
-#home-stats { min-height: 1.5em; }
-#home-stats[hidden] { display: block !important; visibility: hidden; }
 
 /* Short viewports (mostly phones with the on-screen keypad open, ~330-420 px tall):
    shrink the question card by viewport height rather than :focus so "Tahmin et" never
@@ -2242,7 +2240,8 @@ h1, h2, h3, .intro-final p, .home-intro p, .verdict, .product { text-wrap: balan
 /* end result receipt polish */
 
 /* Source type ("haberlerden", "resmî kayıt") as a caption line under the result's source link. */
-#r-source-kind { display: block; margin-top: 2px; }
+/* The link is 44 px tall for the finger; pull the caption up so the two read as one block. */
+#r-source-kind { display: block; margin-top: -10px; }
 .tax-period-sources a { display: block; margin-top: 4px; }
 
 /* Tax table: a long label ("Kültür Bakanlığı payı (%1)") must not touch its amount on phones. */
@@ -2391,3 +2390,23 @@ body:has(#home-screen[hidden]) #snow { display: none; }
 .rank-line[hidden] { display: none; }
 /* The title line carries a thin bar: how far the next title is. */
 .home-rank::after { content: ''; display: block; width: min(220px, 70%); height: 6px; margin: 6px auto 0; border-radius: 3px; background: linear-gradient(var(--fill-mid), var(--fill-mid)) 0 / var(--rank, 0%) 100% no-repeat, color-mix(in srgb, currentColor 22%, transparent); }
+
+/* v0.167: friends who tried the game skipped the small print and got lost. Fewer lines, bigger ones:
+   nothing a player needs is under 16 px. Short screens keep their compact sizes from above. */
+.mode-card .mode-desc, .mode-row .mode-desc { font-size: 1rem; }
+.home-stats { font-size: 1rem !important; }
+#r-receipt .verdict { font-size: 1.375rem; }
+#r-receipt .timewarp-line, #r-receipt .cashier-line, #r-receipt .context-line,
+#r-receipt .session-note, #r-receipt .ytl-note, #r-receipt .rank-line { font-size: 1rem; line-height: 1.45; }
+#r-receipt #r-actual { font-size: 1.75rem; }
+#r-receipt .score-box .score { font-size: 1rem; }
+#r-receipt .score-box #r-score { font-size: 2.75rem; }
+#r-receipt .score-box .score-max { font-size: 1.125rem; }
+#r-receipt .score-box .meter { height: 8px; }
+@media (min-height: 681px) {
+  #q-round.round-label { font-size: 0.875rem; letter-spacing: 0.06em; }
+  .period-badge { font-size: 1.375rem; padding: 8px 22px; }
+  #q-unit.unit, .question-card .explain, .year-anchor { font-size: 1rem; }
+  #guess-label { font-size: 1.25rem; }
+  #guess-readout { font-size: 1rem; }
+}

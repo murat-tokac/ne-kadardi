@@ -242,7 +242,7 @@ export function createSoundPlayer(options = {}) {
     return true;
   }
 
-  function play(name, { delay = 0 } = {}) {
+  function play(name, { delay = 0, volume = 1, rate = 1 } = {}) {
     if (!enabled) return false;
     const spec = typeof name === 'string' && Object.hasOwn(SOUND_FILES, name)
       ? SOUND_FILES[name]
@@ -279,8 +279,9 @@ export function createSoundPlayer(options = {}) {
         const gainNode = audioCtx.createGain();
         source.buffer = buffer;
         if (gainNode && gainNode.gain) {
-          gainNode.gain.value = spec.gain;
+          gainNode.gain.value = spec.gain * volume;
         }
+        if (rate !== 1 && source.playbackRate) source.playbackRate.value = rate;
         source.connect(gainNode);
         gainNode.connect(audioCtx.destination);
         let set = activeSources.get(name);
