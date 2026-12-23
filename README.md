@@ -49,7 +49,7 @@ Also:
 - Free-play nudges: a tendency note once per session when most guesses lean one way, and a one-time tip after three zero scores in a row (the tip takes priority if both trigger, and either hides the cashier comment so a receipt shows at most one extra note)
 - Unanswered questions first: prefers product years you haven't seen yet before repeating; keeps product families (two breads, two fuels, two exams) apart for 8 questions
 - One-tap clear (×) in the price box; confetti and a bell for every 100-point guess
-- Archive progress ("81 üründen 19'unu tahmin ettin", correct Turkish suffixes), a ✓ on guessed products, and your remembered guess ("Tahminin: ₺4,50") on previously answered dates (last 500 guesses saved on the device)
+- Archive progress ("82 üründen 19'unu tahmin ettin", correct Turkish suffixes), a ✓ on guessed products, and your remembered guess ("Tahminin: ₺4,50") on previously answered dates (last 500 guesses saved on the device)
 - "1 maaşla kaç tane?" view in Fiyat Arşivi: toggle both the price table and the chart between TL prices and minimum-wage purchasing power over the years ("Yıllar içinde 1 asgari ücretle alınabilen": 304 litre → 394 litre)
 - Friend challenge score in "Arkadaşına sor" links to compare results with a friend without spoiling the price
 - Same-year follow-up hook on the receipt jumping straight to another everyday product from that year
