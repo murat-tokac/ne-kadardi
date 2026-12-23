@@ -1950,6 +1950,301 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 /* Keeps a short phrase ("Hata görürsen bildir") from leaving its last word alone on a line. */
 .nowrap { white-space: nowrap; }
 
+/* Second player review (55+ readers): secondary actions and source lines no smaller than 15-16 px. */
+.hint-btn, .skip-btn { font-size: 1rem; }
+.source { font-size: 0.9375rem; }
+
+/* Third player review: a thick red ring on the empty price box read like an error. Focus is
+   a calm dark ring; red stays for the invalid state only. */
+.guess-field:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hint-row small { font-weight: 400; color: var(--muted-on-paper); }
+
+/* Footer lines: the "·" separator belongs to the next item, so a wrap never leaves it dangling at a line end. */
+.footer-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 0; }
+.footer-line > * + *::before { content: "·"; display: inline-block; margin: 0 0.5em; }
+.derived-note { margin: 8px 0 0; font: 400 0.8125rem/1.45 var(--font-ui); color: var(--muted-on-paper); }
+/* On phones a wrapped row would put the "·" at a line start; stack the items without separators instead. */
+/* Each pair fits on one line from 340 px up; stack only on the narrowest phones. */
+@media (max-width: 339px) {
+  .footer-line { flex-direction: column; align-items: center; }
+  .footer-line > * + *::before { content: none; }
+}
+
+/* Keep "· haberlerden" in one piece so a narrow line never ends with a lone separator. */
+.source-kind { white-space: nowrap; }
+
+/* Short phones (320x640): the intro must show its buttons without scrolling. */
+@media (max-height: 680px) {
+  .intro-year { margin: 8px 0 6px; }
+  .intro-year-value { font-size: 3.5rem; }
+  .intro-receipt { padding: 12px 16px 14px; }
+  .intro-receipt .receipt-head { margin-bottom: 6px; }
+  .intro-row { padding: 6px 0; }
+  .intro-stamp { margin-top: 8px; }
+  .intro-final { margin-top: 8px; }
+  .intro-stage { padding-top: 8px; }
+}
+
+/* House button: same round look as the sound and theme toggles, but a link. */
+.home-btn { text-decoration: none; }
+/* 320 px phones: three round buttons and the logo must still share one header row. */
+@media (max-width: 359px) {
+  .header-tools { gap: 4px; }
+  .site-header .logo { font-size: 1.125rem; }
+}
+
+/* 320 px: two nowrap 1rem labels ran 6 px past the screen edge (grid 1fr = min-content); shrink and let them wrap. */
+@media (max-width: 359px) {
+  .session-actions .actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .session-actions .btn, .session-actions .btn.primary, .session-actions .btn.next-btn { white-space: normal; line-height: 1.2; padding: 8px 6px; font-size: 0.875rem; }
+}
+
+/* One-card reveal of the skipped question's price: calm, readable, never floating. */
+.skipped-line { margin: 0 0 10px; padding: 6px 10px; border-left: 3px solid var(--line); font-size: 0.875rem; line-height: 1.35; color: var(--muted-on-paper); text-align: left; }
+.skipped-line[hidden] { display: none; }
+
+/* "Peki ... kaç liraydı?" is an action, not a source line: framed like the menu's .fact-play. */
+.source .followup-btn { display: flex; justify-content: center; width: 100%; margin-top: 10px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 6px; font-size: 0.9375rem; color: var(--ink); text-decoration: none; text-align: center; }
+.source .followup-btn[hidden] { display: none; }
+
+/* Archive top: pack icon, name, takeaway and chart so the chart and first table rows fit one phone screen. */
+#timeline-screen .timeline-header { margin-bottom: 0; }
+#timeline-screen .timeline-search { margin-bottom: 4px; }
+#timeline-screen .timeline-picker { margin-bottom: 4px; }
+#timeline-screen .receipt-wrapper { margin: 8px 0 24px; }
+.timeline-receipt.result-receipt { padding: 20px 16px 24px; }
+.timeline-id { display: flex; align-items: center; gap: 12px; text-align: left; }
+.timeline-id-text { min-width: 0; }
+.timeline-receipt .timeline-id .result-image { width: 40px; height: 40px; margin: 0; flex: none; }
+.timeline-receipt .receipt-title { margin: 0; }
+.timeline-receipt .receipt-unit { margin: 2px 0 0; }
+.timeline-receipt hr { margin: 8px 0; }
+.timeline-summary { margin: 4px 0 0; font-size: 0.875rem; }
+.timeline-play { margin: 0 auto; }
+.timeline-receipt .price-chart { margin: 4px 0 4px; }
+.timeline-order { margin: 0; }
+.timeline-receipt .rows-toggle { margin-top: 4px; }
+/* 360-389 px phones: same one-row header as 320 px, otherwise the three buttons wrap under the logo. */
+@media (max-width: 389px) {
+  .header-tools { gap: 4px; }
+  .site-header .logo { font-size: 1.125rem; }
+  .offline-badge { padding: 2px 7px; font-size: 0.6875rem; }
+}
+#timeline-screen .timeline-header { margin-top: -4px; }
+@media (max-width: 389px) {
+  .site-header { padding-top: 8px; padding-bottom: 4px; }
+  .timeline-receipt.result-receipt { padding-top: 12px; }
+  .timeline-summary { font-size: 0.8125rem; letter-spacing: -0.02em; }
+}
+.timeline-receipt hr { margin: 6px 0 4px; }
+.timeline-play { justify-content: center; }
+
+/* Result receipt rows: keep >=12px between label and value; let long values wrap onto their own line aligned right on narrow screens (320 px). */
+.result-receipt .row,
+#r-receipt .row {
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 2px;
+}
+.result-receipt .row dd,
+#r-receipt .row dd {
+  margin-left: auto;
+  text-align: right;
+}
+/* A small flex basis lets a long label ("En yeni iPhone 17 (Eylül 2025)") wrap its own words beside the
+   price; only when even its longest word cannot sit next to the value does the value drop a line. */
+.result-receipt .row dt,
+#r-receipt .row dt { flex: 1 1 8ch; }
+
+/* The stats line is filled only after prices.json arrives; keeping its box (invisible) meanwhile stops the
+   menu cards from jumping down a few pixels. Beats the global [hidden] rule on purpose. */
+#home-stats { min-height: 1.5em; }
+#home-stats[hidden] { display: block !important; visibility: hidden; }
+
+/* Short viewports (mostly phones with the on-screen keypad open, ~330-420 px tall):
+   shrink the question card by viewport height rather than :focus so "Tahmin et" never
+   shifts under the player's finger on blur at the moment of the tap. */
+@media (max-height: 560px) {
+  .site-header {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  main {
+    padding-top: 4px;
+    padding-bottom: 8px;
+  }
+  .question-card {
+    margin-top: 2px;
+    margin-bottom: 8px;
+    padding: 12px 16px 14px;
+  }
+  .skipped-line {
+    margin-bottom: 6px;
+    padding: 4px 8px;
+    font-size: 0.8125rem;
+  }
+  #q-round.round-label {
+    margin-bottom: 4px;
+    line-height: 1.25;
+  }
+  .period-badge {
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    padding: 4px 14px;
+    margin-bottom: 8px;
+  }
+  .question-card .product-image {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 8px;
+  }
+  .question-card .product {
+    font-size: clamp(1.375rem, 5vw, 1.625rem);
+    margin-bottom: 2px;
+  }
+  #q-unit.unit {
+    font-size: 0.875rem;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .question-card .explain {
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+  .year-anchor {
+    margin: 2px 0 6px;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+  }
+  #guess-form {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  .guess-label {
+    margin-bottom: 4px;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+  .question-card .guess-field {
+    margin-bottom: 2px;
+  }
+  .question-card .guess-field input {
+    min-height: 44px;
+    padding: 8px 16px 8px 42px;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  .question-card .guess-field input::placeholder {
+    font-size: 1.25rem;
+  }
+  .question-card .guess-field input.long {
+    font-size: 1.125rem;
+  }
+  .question-card .guess-field input.longer {
+    font-size: 0.9375rem;
+  }
+  #guess-readout {
+    margin: 2px 0 4px;
+    font-size: 0.8125rem;
+  }
+  #guess-error:not(:empty) {
+    margin-bottom: 6px;
+  }
+  .question-card .btn.primary {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+  }
+  #hint-btn {
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+  #hint-text {
+    margin-bottom: 8px;
+    padding: 6px 10px;
+  }
+  .skip-btn {
+    margin-top: 2px;
+  }
+}
+
+/* Extra-short viewports (<= 480 px with keypad open): hide the decorative year anecdote
+   so two-line product names and jargon glosses still leave "Tahmin et" above the keypad. */
+@media (max-height: 480px) {
+  .year-anchor:not(.friend-line) {
+    display: none;
+  }
+}
+
+/* Headings and short centred lines wrap evenly instead of leaving one word alone on the last line
+   (e.g. "Geçmişin fiyatlarını tahmin / et." at 320 px). Progressive: older browsers wrap as before. */
+h1, h2, h3, .intro-final p, .home-intro p, .verdict, .product { text-wrap: balance; }
+.cashier-line, .context-line, .explain { text-wrap: pretty; }
+/* Product names are <p>, not headings, so they missed the rule above: "iPhone / 14" left a lone word. */
+.receipt-title, .followup-btn, .fact-play { text-wrap: balance; }
+.timeline-source, .tax-period-sources a { text-wrap: pretty; }
+
+/* Every secondary button answers a press the same way the main buttons do, so no tap feels dead. */
+.fact-play, .install-btn, .fact-next, .link-btn, .picker-chip, .send-opt, .hint-btn, .skip-btn {
+  transition: transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.fact-play:active, .install-btn:active, .link-btn:active, .picker-chip:active, .send-opt:active, .hint-btn:active, .skip-btn:active { transform: scale(0.97); }
+.fact-next:active { transform: scale(0.94); }
+
+/* Coming back to a finished result (from the archive or the menu) must not replay the stamp slam, ring,
+   shine, tally pop and hand-over: zero duration jumps every one-shot animation straight to its end state. */
+#result-screen.revisit *, #result-screen.revisit::before, #result-screen.revisit *::before, #result-screen.revisit *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+}
+
+/* Readability for older players */
+.site-footer { font-size: 0.875rem; }
+.score-box .score { font-size: 0.8125rem; } /* the score hint is already 0.875rem above */
+.hint-slip-title { font-size: 0.8125rem; }
+.pc-label,
+.pc-tick { font-size: 12px; }
+.fact-head h3 { font-size: 0.8125rem; }
+
+
+/* Archive polish: the red ratio gets a fixed column so every "Kaynak ve not" starts at the same x,
+   the 44px summary no longer leaves a gap under the date, and short centred lines stop orphaning one word. */
+.timeline-ratio { display: inline-block; min-width: 8.6rem; }
+.timeline-table .timeline-meta { margin-top: -6px; }
+.timeline-table tr.is-current .timeline-meta { margin-top: -4px; }
+.timeline-table tr { padding-top: 10px; }
+#t-summary { text-wrap: balance; line-height: 1.35; }
+.timeline-legend { text-wrap: balance; }
+.timeline-order { align-items: center; margin-bottom: 4px; }
+/* At 320 px the sort button squeezed the legend into a 68 px column of four one-word lines;
+   below ~10rem of room the button drops to its own line instead. */
+.timeline-order { flex-wrap: wrap; row-gap: 6px; }
+.timeline-legend { flex: 1 1 10rem; }
+.timeline-count { min-width: 7ch; text-align: right; font-variant-numeric: tabular-nums; flex: none; } /* wide enough for "81 ürün", so the search box edge stays put while typing */
+.timeline-empty { margin: 4px 4px 12px; font-size: 0.9375rem; color: var(--muted); }
+
+/* Result receipt polish: one 12px rhythm between the blocks under the rows (was a mix of 10/12/16),
+   one 4px corner radius for verdict, context, chart and follow-up button, one quiet tint for the
+   context box in both themes (the paper stays light in dark mode, so the old 10% dark tint looked dirty),
+   and a lighter follow-up button border so it no longer outweighs "Sonraki soru". */
+#r-receipt .verdict-box { margin: 12px 0; border-radius: 4px; }
+#r-receipt .score-box { margin: 12px 0; }
+#r-receipt .cashier-line { margin-bottom: 12px; }
+#r-receipt #r-context,
+:root[data-theme="dark"] #r-receipt #r-context { margin-bottom: 12px; border-radius: 4px; background: rgba(0, 0, 0, 0.04); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #r-receipt #r-context { background: rgba(0, 0, 0, 0.04); }
+}
+#r-receipt #r-chart.price-chart { margin: 12px 0; }
+#r-receipt .source .followup-btn { margin: 12px 0 4px; border-width: 1.5px; border-radius: 4px; }
+/* end result receipt polish */
+
+/* Source type ("haberlerden", "resmî kayıt") as a caption line under the result's source link. */
+#r-source-kind { display: block; margin-top: 2px; }
+.tax-period-sources a { display: block; margin-top: 4px; }
+
 /* Tax table: a long label ("Kültür Bakanlığı payı (%1)") must not touch its amount on phones. */
 .tax-details-table th { padding-right: 12px; }
 .tax-details-table td { white-space: nowrap; }

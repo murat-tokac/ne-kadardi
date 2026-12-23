@@ -1005,7 +1005,7 @@ function initIntro() {
 let archiveUiPromise = null;
 function loadArchiveUi() {
   archiveUiPromise ??= import('./archive-ui.js').then((mod) => {
-    mod.initArchiveUi({ getState: () => state, nextQuestion, show, syncSkipBtn });
+    mod.initArchiveUi({ getState: () => state, nextQuestion, show });
     return mod;
   }).catch((err) => {
     archiveUiPromise = null;
