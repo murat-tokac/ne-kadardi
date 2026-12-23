@@ -39,12 +39,12 @@ test('parseScoreParam and parseQuestionParam accept integer scores 0-100 and ign
 
 test('askUrl builds and encodes ?soru with or without a valid challenge score', () => {
   const q = { productId: 'big-mac', date: '2020-07' };
-  const base = 'https://murtibad.github.io/ne-kadardi/';
-  assert.equal(askUrl(q, base), 'https://murtibad.github.io/ne-kadardi/?soru=big-mac.2020-07');
-  assert.equal(askUrl(q, base, 86), 'https://murtibad.github.io/ne-kadardi/?soru=big-mac.2020-07&p=86');
-  assert.equal(askUrl(q, base, 0), 'https://murtibad.github.io/ne-kadardi/?soru=big-mac.2020-07&p=0');
-  assert.equal(askUrl(q, base, 100), 'https://murtibad.github.io/ne-kadardi/?soru=big-mac.2020-07&p=100');
-  assert.equal(askUrl(q, base, 101), 'https://murtibad.github.io/ne-kadardi/?soru=big-mac.2020-07');
+  const base = 'https://murat-tokac.github.io/ne-kadardi/';
+  assert.equal(askUrl(q, base), 'https://murat-tokac.github.io/ne-kadardi/?soru=big-mac.2020-07');
+  assert.equal(askUrl(q, base, 86), 'https://murat-tokac.github.io/ne-kadardi/?soru=big-mac.2020-07&p=86');
+  assert.equal(askUrl(q, base, 0), 'https://murat-tokac.github.io/ne-kadardi/?soru=big-mac.2020-07&p=0');
+  assert.equal(askUrl(q, base, 100), 'https://murat-tokac.github.io/ne-kadardi/?soru=big-mac.2020-07&p=100');
+  assert.equal(askUrl(q, base, 101), 'https://murat-tokac.github.io/ne-kadardi/?soru=big-mac.2020-07');
 });
 
 test('askText includes period, title, and optional score without leaking price digits', () => {

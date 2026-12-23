@@ -9,9 +9,9 @@ Read it fully before changing anything. If a request conflicts with a HARD RULE,
 ("Ocak 2012 · Benzin · 1 litre · İstanbul"), types a price guess, then sees a receipt-style
 result: guess, real price, how many times off ("2,7 kat az"), today's price and the source.
 
-- Owner: Murti (Murat Tokaç, GitHub `murtibad`). Backend student, learning frontend.
+- Owner: Murti (Murat Tokaç, GitHub `murat-tokac`). Backend student, learning frontend.
   When you make a non-obvious decision, explain *what* and *why* in 1–2 sentences.
-- Hosting: GitHub Pages from `main`, repo root. Live URL: https://murtibad.github.io/ne-kadardi/
+- Hosting: GitHub Pages from `main`, repo root. Live URL: https://murat-tokac.github.io/ne-kadardi/
 
 ## HARD RULES
 
