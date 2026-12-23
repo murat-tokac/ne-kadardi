@@ -2552,3 +2552,5 @@ body:has(#home-screen[hidden]) #snow { display: none; }
 .recap-rows dd { margin: 0; font: 700 0.9375rem var(--font-mono); text-align: right; }
 .year-recap .btn { width: 100%; color: var(--ink); border-color: var(--ink); }
 #archive-try-new { min-height: 44px; white-space: nowrap; }
+
+.rank-line { margin: 12px 0 0; text-align: center; }

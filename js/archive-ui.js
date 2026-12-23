@@ -2,11 +2,12 @@
 // main.js owns `state`; it is read through getters so there is never a second copy.
 import { formatPeriod, formatIncrease, unitLine } from './format.js';
 import { CATEGORIES, filterTimelines, categoryOf } from './categories.js';
-import { pickFromCategory, isAmount } from './game.js';
+import { pickFromCategory, isAmount, cutoffKey } from './game.js';
 import { renderPriceChart } from './chart-ui.js';
 import { guessedProductIds, progressText } from './progress.js';
 import { guessFor } from './guess-memory.js';
-import { dayKey, dailyProductIds } from './daily.js';
+import { dayKey } from './daily.js';
+import { unplayedDailyIds } from './daily-ui.js';
 import { upcomingText } from './upcoming.js';
 
 const $ = (id) => document.getElementById(id);
@@ -148,7 +149,7 @@ function renderProgress() {
   $('archive-progress-text').textContent = text;
   el.hidden = text === '';
   // Opening an unticked product shows its prices; this asks about one before they are seen.
-  const today = dailyProductIds(getState().all, dayKey(), categoryOf);
+  const today = unplayedDailyIds();
   const fresh = getState().timelines.map((t) => t.id).filter((id) => !guessed.has(id) && getState().all.some((q) => q.productId === id));
   const unspoiled = fresh.filter((id) => !today.has(id));
   const pool = unspoiled.length > 0 ? unspoiled : fresh;
@@ -329,7 +330,7 @@ function renderTimelineHeader(product) {
   const playBtn = $('t-play');
   if (playBtn) {
     // Ask another product from the same category: this product's prices are right on screen.
-    const q = pickFromCategory(getState().all, categoryOf(product.id), product.id, categoryOf);
+    const q = pickFromCategory(getState().all, categoryOf(product.id), product.id, categoryOf, Math.random, { seen: getState().seen, excludeProducts: unplayedDailyIds(), cutoff: cutoffKey() });
     playBtn.hidden = !q;
     playBtn.onclick = q ? () => {
       // A detour out of Günün Fişi: this question must not land on the daily receipt.

@@ -4,6 +4,7 @@ import { actualLabel, buildQuestions, isAmount, isOlderThan, cutoffKey, openerFo
 import { createSoundPlayer, soundForResult, haptic } from './sound.js';
 import { buildTimelines } from './timeline.js';
 import { applyUpcoming } from './upcoming.js';
+import { rankText, promotionText } from './rank.js';
 import { initTouchTick } from './touch-tick.js';
 import { renderSnow } from './season.js';
 import { recapYear, buildYearRecap, recapTitle, recapHtml, recapShareText } from './year-recap.js';
@@ -23,9 +24,9 @@ import { initChartUi, renderPriceChart } from './chart-ui.js';
 import { countUpFrames, easeOutCubic } from './count-up.js';
 import { parseQuestionParam, resolveFriendLink, LINK_NOT_FOUND_TEXT, friendIntroText, compareFriendScore } from './ask-link.js';
 import { shareTextWithStatus, initShareUi, resetShareBtn, closePreview, warmShareImage } from './share-ui.js';
-import { dayKey, dailyProductIds, reviewNextLine } from './daily.js';
+import { dayKey, reviewNextLine } from './daily.js';
 import { sanitizeGuesses, rememberGuess } from './guess-memory.js';
-import { loadDailyLog, initDailyUi, isDailyEndTurn, setDailyEndTurn, syncSkipBtn, recordDailyAnswer, dailyNextId, skipDaily, startOrShareDaily, renderDailyCard, renderDailyMenu, endDailyDetour, closeDailyReview, renderDailyRound } from './daily-ui.js';
+import { unplayedDailyIds, loadDailyLog, initDailyUi, isDailyEndTurn, setDailyEndTurn, syncSkipBtn, recordDailyAnswer, dailyNextId, skipDaily, startOrShareDaily, renderDailyCard, renderDailyMenu, endDailyDetour, closeDailyReview, renderDailyRound } from './daily-ui.js';
 import { questionIconUrl, preloadIcon } from './icon-preload.js';
 import { sessionTendencyLine, advanceColdStreak } from './tendency.js';
 
@@ -266,7 +267,7 @@ function nextQuestion(productId = null, date = null, { excludeDate = null, exclu
     ? pickForProduct(state.all, productId, { excludeDates: excludedDateList, previousId: state.question?.id, seen: state.seen, today })
     : null;
   // Free play skips products reserved for today's "Günün Fişi" so the two modes do not repeat each other.
-  const dailyExclude = !exact && !forProduct ? dailyProductIds(state.all, dayKey(today), categoryOf) : null;
+  const dailyExclude = !exact && !forProduct ? unplayedDailyIds() : null;
   const spoiledIds = new Set([
     ...(excludeId ? [excludeId] : []),
     ...(excludeIds ?? []),
@@ -387,9 +388,10 @@ function nextQuestion(productId = null, date = null, { excludeDate = null, exclu
   window.scrollTo(0, 0); // "Sonraki soru" sits at the bottom of a long receipt
   // Not on the visit's first question: a phone keyboard would pop up over the product before
   // the player has even read it. Afterwards the player is typing anyway.
-  if (state.questionsShown++ > 0) $('guess-input').focus();
+  // On touch screens never: the keyboard would cover the question, the hint and the year note.
+  if (state.questionsShown++ > 0 && !matchMedia('(pointer: coarse)').matches) $('guess-input').focus();
   // The button that started it is now hidden; move focus to the question without opening the keyboard.
-  else rescueFocus();
+  else rescueFocus({ includeBody: state.questionsShown > 1 });
 }
 
 let lastScoredQuestion = null;
@@ -440,6 +442,7 @@ function onGuess(event) {
   if (!state.daily) {
     const prevBest = state.best;
     state.played += 1;
+    state.result.promotion = promotionText(state.total, state.total + state.result.score);
     state.total += state.result.score;
     state.best = Math.max(state.best, state.result.score);
     state.wrap.count += 1;
@@ -678,8 +681,8 @@ function printReceipt(extraSound) {
       else if (tier === 'bad') $('r-image').classList.add('shake');
     }
     $('r-stamp').classList.add('stamped');
-    // Same moment as the counter bell: a 100-point guess (within 10%), not only an exact kuruş match.
-    if (state.result?.direction === 'exact') burstConfetti();
+    // Same moment as the counter bell: a 100-point guess (within 10%), not only an exact kuruş match. A new title too.
+    if (state.result?.direction === 'exact' || state.result?.promotion) burstConfetti();
     // Let the tear finish (0.3 s) before the till leaves.
     handTimer = setTimeout(handOver, 320);
     // The till takes 0.38 s to leave; then the report card would still sit behind the sticky bar.
@@ -824,6 +827,8 @@ function renderResult(q, r) {
     $('r-tendency').textContent = r.tendencyLine || '';
     $('r-tendency').hidden = !r.tendencyLine;
   }
+  $('r-rank').textContent = r.promotion || '';
+  $('r-rank').hidden = !r.promotion;
   if ($('r-tip')) {
     $('r-tip').textContent = r.coldTip || '';
     $('r-tip').hidden = !r.coldTip;
@@ -836,7 +841,7 @@ function renderResult(q, r) {
   const followPool = state.all.filter((x) => isOlderThan(x, followCutoff) && !(r.hinted && hintSeen.has(x.productId)));
   const followUp = state.daily && state.daily.scores.length < state.daily.ids.length
     ? null
-    : (state.lastFollow?.qid === q.id && state.lastFollow.pick) || pickFollowUp(q, followPool, state.recentProducts, Math.random, state.lastFollow?.pick?.productId ?? null);
+    : (state.lastFollow?.qid === q.id && state.lastFollow.pick) || pickFollowUp(q, followPool, state.recentProducts, Math.random, state.lastFollow?.pick?.productId ?? null, { seen: state.seen, excludeProducts: unplayedDailyIds() });
   if (followUp && state.lastFollow?.qid !== q.id) state.lastFollow = { qid: q.id, pick: followUp };
   const followBtn = $('followup-btn');
   if (followBtn) {
@@ -1152,6 +1157,8 @@ function renderHome() {
     // One question: average and best are the same number, so say it once.
     ? (state.played === 1 ? `1 soru · puanın ${state.total}` : `${state.played} soru · ortalama ${Math.round(state.total / state.played)}` + (state.best > 0 ? ` · en yüksek ${state.best}` : '')) + streakMeta
     : alive ? `🔥 ${state.streak.count} gün üst üste` : '';
+  $('home-rank').textContent = state.played > 0 ? rankText(state.total) : '';
+  $('home-rank').hidden = state.played === 0;
   renderDailyMenu();
   renderSnow(today);
   renderYearRecap(today);
@@ -1314,7 +1321,7 @@ function renderFact() {
       const q = pickForYear(state.all, chosenYear, {
         excludeProductId: f.productId,
         excludeDates,
-        excludeProducts: dailyProductIds(state.all, dayKey(), categoryOf),
+        excludeProducts: unplayedDailyIds(),
         previousId: state.question?.id,
         seen: state.seen,
       });

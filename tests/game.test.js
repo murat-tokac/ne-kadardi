@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildQuestions, pickRandom, pickByCategory, scoreGuess, buildContextLine, buildContextModel, getShortUnit, getCountUnit, scoreTier, COUNT_UNITS, WAGE_SHARE, percentOf, actualLabel, buildWageBasketLine, WAGE_BASKET_IDS, formatWageDuration } from '../js/game.js';
+import { buildQuestions, pickFollowUp as followUp, pickRandom, pickByCategory, scoreGuess, buildContextLine, buildContextModel, getShortUnit, getCountUnit, scoreTier, COUNT_UNITS, WAGE_SHARE, percentOf, actualLabel, buildWageBasketLine, WAGE_BASKET_IDS, formatWageDuration } from '../js/game.js';
 import { readFileSync } from 'node:fs';
 
 // Fixture prices are fake and exist only for tests. Never copy them into data/prices.json.
@@ -280,12 +280,15 @@ test('pickByCategory prefers unseen questions and falls back when all of the pro
   // Without `seen`, rng()=0 would pick 'a@1'; marking 'a@1' and 'a@2' seen picks 'a@3'.
   assert.equal(pickByCategory(qs, [], null, zero).id, 'a@1');
   assert.equal(pickByCategory(qs, [], null, zero, new Set(['a@1', 'a@2'])).id, 'a@3');
-  // When every question of the chosen product is seen, fall back and still avoid previousId.
+  // When every question of 'a' is seen while 'b' still has an unseen one, 'b' is picked instead.
   const allA = new Set(['a@1', 'a@2', 'a@3']);
-  assert.equal(pickByCategory(qs, [], null, zero, allA).id, 'a@1');
-  assert.equal(pickByCategory(qs, [], 'a@1', zero, allA).id, 'a@2');
+  assert.equal(pickByCategory(qs, [], null, zero, allA).id, 'b@1');
+  // When every question in the pool is seen, fall back and still avoid previousId.
+  const allSeen = new Set(['a@1', 'a@2', 'a@3', 'b@1']);
+  assert.equal(pickByCategory(qs, [], null, zero, allSeen).id, 'a@1');
+  assert.equal(pickByCategory(qs, [], 'a@1', zero, allSeen).id, 'a@2');
   // Unseen filtering also avoids previousId: if the only unseen is previousId, fall back to the others.
-  assert.equal(pickByCategory(qs, [], 'a@3', zero, new Set(['a@1', 'a@2'])).id, 'a@1');
+  assert.equal(pickByCategory(qs, [], 'a@3', zero, new Set(['a@1', 'a@2', 'b@1'])).id, 'a@1');
 });
 
 test('buildContextModel mirrors buildContextLine numbers and nulls', () => {
@@ -981,4 +984,165 @@ test('fact card play helpers never spoil the shown fact on real data', async () 
       && !(x.productId === f.productId && (x.date === f.date || x.date === f.currentDate)));
     if (hasNonDaily) assert.ok(!dailyExclude.has(q.productId), `year ${y} picked daily product ${q.productId}`);
   }
+});
+
+test('pickByCategory prefers products with unseen older questions, then any unseen, then falls back', () => {
+  const today = new Date(2026, 9, 26); // cutoff: 2025-10-26
+  const zero = () => 0;
+  const qs = [
+    { id: 'dolar@2015-01', productId: 'dolar', date: '2015-01' },
+    { id: 'euro@2026-07', productId: 'euro', date: '2026-07' },
+    { id: 'benzin@2016-01', productId: 'benzin', date: '2016-01' },
+  ];
+
+  // dolar is seen and euro only has a recent question; benzin (unseen + older) wins over both.
+  assert.equal(
+    pickByCategory(qs, [], null, zero, new Set(['dolar@2015-01']), today).id,
+    'benzin@2016-01',
+  );
+
+  // If benzin's only unseen older question is previousId, euro (only unseen recent) wins over seen dolar.
+  assert.equal(
+    pickByCategory(qs, [], 'benzin@2016-01', zero, new Set(['dolar@2015-01']), today).id,
+    'euro@2026-07',
+  );
+
+  // Fallback 1: no product has an unseen older question -> prefers product with any unseen question (euro).
+  assert.equal(
+    pickByCategory(qs, [], null, zero, new Set(['dolar@2015-01', 'benzin@2016-01']), today).id,
+    'euro@2026-07',
+  );
+
+  // Fallback 2: all questions are seen -> keeps the pool (zero picks first product, dolar).
+  const allSeen = new Set(['dolar@2015-01', 'euro@2026-07', 'benzin@2016-01']);
+  assert.equal(pickByCategory(qs, [], null, zero, allSeen, today).id, 'dolar@2015-01');
+  // Still avoids previousId when falling back within a multi-entry product.
+  const multi = [
+    { id: 'dolar@2015-01', productId: 'dolar', date: '2015-01' },
+    { id: 'dolar@2018-01', productId: 'dolar', date: '2018-01' },
+    { id: 'euro@2016-01', productId: 'euro', date: '2016-01' },
+  ];
+  assert.equal(
+    pickByCategory(multi, [], 'dolar@2015-01', zero, new Set(['dolar@2015-01', 'dolar@2018-01', 'euro@2016-01']), today).id,
+    'dolar@2018-01',
+  );
+});
+
+test('pickFollowUp softly drops excludeProducts and prefers unseen questions with fallbacks', async () => {
+  const { pickFollowUp } = await import('../js/game.js');
+  const zero = () => 0;
+  const q = { id: 'benzin@2020-01', productId: 'benzin', date: '2020-01' };
+  const qs = [
+    q,
+    { id: 'ekmek@2020-03', productId: 'ekmek', date: '2020-03' },
+    { id: 'dolar@2020-06', productId: 'dolar', date: '2020-06' },
+    { id: 'motorin@2020-01', productId: 'motorin', date: '2020-01' },
+  ];
+
+  // Drops excluded daily products before FOLLOW_UP_IDS (even falling back to obscure motorin).
+  assert.equal(
+    pickFollowUp(q, qs, [], zero, null, { excludeProducts: new Set(['ekmek']) }).id,
+    'dolar@2020-06',
+  );
+  assert.equal(
+    pickFollowUp(q, qs, [], zero, null, { excludeProducts: ['ekmek', 'dolar'] }).id,
+    'motorin@2020-01',
+  );
+  // Fallback when every same-year candidate is in excludeProducts: keeps the pool.
+  assert.equal(
+    pickFollowUp(q, qs, [], zero, null, { excludeProducts: new Set(['ekmek', 'dolar', 'motorin']) }).id,
+    'ekmek@2020-03',
+  );
+
+  // Softly prefers unseen questions.
+  assert.equal(
+    pickFollowUp(q, qs, [], zero, null, { seen: new Set(['ekmek@2020-03']) }).id,
+    'dolar@2020-06',
+  );
+  // excludeProducts runs before seen: never spoils a daily product just because others are seen.
+  assert.equal(
+    pickFollowUp(q, qs, [], zero, null, {
+      excludeProducts: new Set(['dolar']),
+      seen: new Set(['ekmek@2020-03', 'motorin@2020-01']),
+    }).id,
+    'ekmek@2020-03',
+  );
+  // Fallback when all candidates are seen: still applies existing rules (recentProducts, otherCat).
+  assert.equal(
+    pickFollowUp(q, qs, ['ekmek'], zero, null, {
+      seen: new Set(['ekmek@2020-03', 'dolar@2020-06', 'motorin@2020-01']),
+    }).id,
+    'dolar@2020-06',
+  );
+});
+
+test('pickFromCategory softly applies excludeProducts, cutoff, seen and picks product first', async () => {
+  const { pickFromCategory } = await import('../js/game.js');
+  const { categoryOf } = await import('../js/categories.js');
+  const zero = () => 0;
+  const qs = [
+    { id: 'benzin@2015-01', productId: 'benzin', date: '2015-01' },
+    { id: 'motorin@2016-01', productId: 'motorin', date: '2016-01' },
+    { id: 'motorin@2026-07', productId: 'motorin', date: '2026-07' },
+    { id: 'otogaz@2017-01', productId: 'otogaz', date: '2017-01' },
+  ];
+
+  // Softly drops excludeProducts, falls back when all candidates are excluded.
+  assert.equal(
+    pickFromCategory(qs, 'ulasim', 'benzin', categoryOf, zero, { excludeProducts: new Set(['motorin']) }).id,
+    'otogaz@2017-01',
+  );
+  assert.equal(
+    pickFromCategory(qs, 'ulasim', 'benzin', categoryOf, zero, { excludeProducts: ['motorin', 'otogaz'] }).id,
+    'motorin@2016-01',
+  );
+
+  // Softly prefers dates older than cutoff, falls back when none are older.
+  const recentOnly = [
+    { id: 'motorin@2026-07', productId: 'motorin', date: '2026-07' },
+    { id: 'otogaz@2017-01', productId: 'otogaz', date: '2017-01' },
+  ];
+  assert.equal(
+    pickFromCategory(recentOnly, 'ulasim', 'benzin', categoryOf, zero, { cutoff: '2025-10-26' }).id,
+    'otogaz@2017-01',
+  );
+  assert.equal(
+    pickFromCategory([recentOnly[0]], 'ulasim', 'benzin', categoryOf, zero, { cutoff: '2025-10-26' }).id,
+    'motorin@2026-07',
+  );
+
+  // Softly prefers unseen questions, falls back when all are seen.
+  assert.equal(
+    pickFromCategory(qs, 'ulasim', 'benzin', categoryOf, zero, {
+      cutoff: '2025-10-26',
+      seen: new Set(['motorin@2016-01']),
+    }).id,
+    'otogaz@2017-01',
+  );
+  assert.equal(
+    pickFromCategory(qs, 'ulasim', 'benzin', categoryOf, zero, {
+      cutoff: '2025-10-26',
+      seen: new Set(['motorin@2016-01', 'otogaz@2017-01']),
+    }).id,
+    'motorin@2016-01',
+  );
+
+  // Chooses the product first so a product with many rows does not dominate a 1-row product.
+  const skewed = [
+    ...Array.from({ length: 10 }, (_, i) => ({ id: `motorin@${2010 + i}-01`, productId: 'motorin', date: `${2010 + i}-01` })),
+    { id: 'otogaz@2015-01', productId: 'otogaz', date: '2015-01' },
+  ];
+  let otogazCount = 0;
+  for (let i = 0; i < 20; i += 1) {
+    const r = i / 20;
+    if (pickFromCategory(skewed, 'ulasim', 'benzin', categoryOf, () => r).productId === 'otogaz') otogazCount += 1;
+  }
+  assert.equal(otogazCount, 10);
+});
+
+test('pickFollowUp keeps an everyday product even when only obscure ones are unseen', () => {
+  const mk = (productId) => ({ id: `${productId}@2015`, productId, date: '2015', price: 1 });
+  const all = [mk('dolar'), mk('benzin'), mk('noter-asgari-ucret')];
+  const pick = followUp(all[0], all, [], () => 0, null, { seen: new Set(['benzin@2015']) });
+  assert.equal(pick.productId, 'benzin');
 });

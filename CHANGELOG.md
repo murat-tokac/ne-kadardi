@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.165.0] - 2026-12-23
+### Added
+- Unvanlar: puan topladıkça Çırak'tan Enflasyon Profesörü'ne terfi ediyorsun; unvanın menüde, terfi fişte.
+### Changed
+- Telefonda yeni soruda klavye kendiliğinden açılıp soruyu kapatmıyor; fiyat kutusuna dokununca açılıyor.
+- Önce hiç görmediğin fiyatlar soruluyor. "Peki ..." ve arşivdeki sorular bugünün çözülmemiş Günün Fişi'ni ele vermiyor; fiş bitince o ürünler serbest oyuna dönüyor.
+
 ## [0.164.0] - 2026-12-23
 ### Added
 - 2027 asgari ücreti (net 36.521,10 TL, ÇSGB): arşivde "Yeni tutar 1 Ocak 2027'de başlıyor" satırı çıkıyor; 1 Ocak'ta kendiliğinden güncel tutar oluyor ve sorulara ekleniyor. Önceden açıklanan diğer fiyatlar da aynı yolla eklenebilir (`upcoming`, docs/DATA.md).
