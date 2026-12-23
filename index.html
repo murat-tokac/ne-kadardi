@@ -88,8 +88,6 @@
     <section id="home-screen" hidden>
       <div class="home-intro">
         <h2>Geçmişte fiyatlar ne kadardı?</h2>
-        <p>Tahmin et, gerçek fiyatı gör, enflasyonu hisset.</p>
-        <p id="home-stats" class="home-stats" hidden></p>
         <p id="home-best" class="home-best" hidden></p>
         <p id="home-rank" class="home-stats home-rank" hidden></p>
         <p id="home-streak" class="home-stats" hidden></p>
@@ -98,13 +96,13 @@
       <nav class="mode-list" aria-label="Menü">
         <a class="mode-card mode-main" href="#tahmin">
           <span class="mode-name">Fiyat Tahmini</span>
-          <span class="mode-desc">İstediğin kadar soru çöz: geçmişteki fiyatı tahmin et, gerçeğiyle karşılaştır.</span>
+          <span class="mode-desc">Eski fiyatı tahmin et, gerçeğini gör.</span>
           <span class="mode-meta" id="m-tahmin"></span>
           <span class="mode-go" id="m-go" aria-hidden="true">Başla →</span>
         </a>
         <a class="mode-card mode-row" href="#arsiv">
           <span class="mode-name">Fiyat Arşivi <span id="m-spark" class="mode-spark" aria-hidden="true"></span></span>
-          <span class="mode-desc">Her ürünün yıllar içindeki fiyatı, kaynaklarıyla.</span>
+          <span class="mode-desc">Her ürünün yıllar içindeki fiyatı.</span>
         </a>
       </nav>
       <aside id="fact-card" class="fact-card" aria-labelledby="fact-title" hidden>
@@ -135,7 +133,7 @@
         <p id="q-anchor" class="year-anchor" hidden></p>
         
         <form id="guess-form" novalidate>
-          <label for="guess-input" class="guess-label">Sence kaç liraydı?</label>
+          <label id="guess-label" for="guess-input" class="guess-label">Sence kaç liraydı?</label>
           <div class="guess-field">
             <input id="guess-input" type="text" inputmode="decimal" enterkeyhint="go" autocomplete="off"
                    placeholder="Fiyatı yaz" aria-describedby="q-period q-name q-unit hint-text guess-error">
