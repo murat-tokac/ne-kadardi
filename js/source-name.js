@@ -98,7 +98,11 @@ const NAMES = {
   'turkgun.com': 'Türkgün',
   'sifiraracal.com': 'Sıfır Araç Al',
   'yenimodelarabalar.com': 'Yeni Model',
-  'sol.org.tr': 'soL'
+  'sol.org.tr': 'soL',
+  'petrolofisi.com.tr': 'Petrol Ofisi',
+  'playstation.com': 'PlayStation',
+  'muhasebetr.com': 'MuhasebeTR',
+  'togg.com.tr': 'Togg'
 };
 
 function hostOf(url) {
