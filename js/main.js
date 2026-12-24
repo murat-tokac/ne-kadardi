@@ -28,6 +28,7 @@ import { questionIconUrl, preloadIcon } from './icon-preload.js';
 import { sessionTendencyLine, advanceColdStreak } from './tendency.js';
 import { startReveal, stopReveal } from './reveal.js';
 import { renderBelt } from './belt.js';
+import { initBadge, openBadge, closeBadge } from './badge-ui.js';
 
 const DATA_URL = 'data/prices.json';
 const $ = (id) => document.getElementById(id);
@@ -473,6 +474,7 @@ let cancelPrint = null;
 let countUpRaf = null;
 let scoreRaf = null;
 let recordRing = null;
+let badgeTimer = null;
 
 // Stops the price count-up, leaves the real price on the receipt, and reveals the current/change rows.
 function stopCountUp() {
@@ -542,6 +544,7 @@ function startScoreRoll(target) {
 // Cancel any in-flight print timer, click listener, and printer audio when leaving the result screen early.
 function stopPrinting() {
   for (const name of ['print', 'coins', 'stamp']) sound.stop(name);
+  clearTimeout(badgeTimer);
   stopReveal();
   stopCountUp();
   stopScoreRoll();
@@ -660,8 +663,17 @@ function printReceipt(extraSound) {
       else if (tier === 'bad') $('r-image').classList.add('shake');
     }
     $('r-stamp').classList.add('stamped');
-    // Same moment as the counter bell: a 100-point guess (within 10%), not only an exact kuruş match. A new title too.
-    if (state.result?.direction === 'exact' || state.result?.promotion) burstConfetti();
+    // Same moment as the counter bell: a 100-point guess (within 10%), not only an exact kuruş match.
+    if (state.result?.direction === 'exact') burstConfetti();
+    // The new title waits until the score has been read, then the name badge drops in over the receipt.
+    if (state.result?.promotion) {
+      badgeTimer = setTimeout(() => {
+        if ($('result-screen').hidden || !openBadge(state.total, { celebrate: true })) return;
+        sound.play('coins');
+        sound.play('stamp', { delay: 0.3 });
+        burstConfetti(90, $('badge'));
+      }, skipped ? 700 : SCORE_ROLL_MS + 900);
+    }
     // Let the tear finish (0.3 s) before the till leaves.
     handTimer = setTimeout(handOver, 320);
   };
@@ -1124,7 +1136,7 @@ function renderHome() {
     // One question: average and best are the same number, so say it once.
     ? (state.played === 1 ? `1 soru · puanın ${state.total}` : `${state.played} soru · ortalama ${Math.round(state.total / state.played)}` + (state.best > 0 ? ` · en\u00a0yüksek\u00a0${state.best}` : '')) + streakMeta
     : alive ? `🔥 ${state.streak.count} gün üst üste` : '';
-  $('home-rank').textContent = state.played > 0 ? rankText(state.total) : '';
+  $('home-rank').textContent = state.played > 0 ? `${rankText(state.total)}\u00a0→` : '';
   $('home-rank').style.setProperty('--rank', `${rankPercent(state.total)}%`);
   $('home-rank').hidden = state.played === 0;
   renderSnow(today);
@@ -1302,6 +1314,7 @@ function onHashChange() {
   // A focused control that hides itself on the new screen (the header house button on the menu)
   // drops focus to <body> before rescueFocus runs; only a real starting point may stay on <body>.
   const hadFocus = document.activeElement && document.activeElement !== document.body;
+  closeBadge();
   closePreview(); // Back while the preview is open must not leave the modal over another screen
   const hash = location.hash;
   if (state.all.length === 0) return;
@@ -1479,6 +1492,8 @@ async function init() {
   renderThemeToggle();
   $('theme-toggle').addEventListener('click', toggleTheme);
   $('fact-next').addEventListener('click', () => swapFact());
+  initBadge();
+  $('home-rank').addEventListener('click', () => { if (openBadge(state.total)) sound.play('flip'); });
   setupInstallButton();
   $('message-retry')?.addEventListener('click', () => location.reload());
   // Chip rows fade at the right edge; once scrolled, the left edge fades too.

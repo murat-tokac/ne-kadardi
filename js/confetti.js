@@ -1,7 +1,7 @@
 // Small CSS confetti burst for an exact guess. No library.
 const COLORS = ['#d32f2f', '#e0a020', '#23935a', '#1e4fa3', '#df6a2b', '#74a62c'];
 
-export function burstConfetti(count = 70) {
+export function burstConfetti(count = 70, host = document.body) {
   if (typeof window === 'undefined') return;
   const layer = document.createElement('div');
   layer.className = 'confetti-layer';
@@ -17,6 +17,6 @@ export function burstConfetti(count = 70) {
     piece.style.animationDuration = `${1.6 + Math.random() * 1.2}s`;
     layer.appendChild(piece);
   }
-  document.body.appendChild(layer);
+  host.appendChild(layer); // an open dialog covers <body>, so its confetti must live inside it
   setTimeout(() => layer.remove(), 3400);
 }

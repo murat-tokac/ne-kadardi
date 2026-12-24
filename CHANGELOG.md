@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.174.0] - 2026-12-24
+### Added
+- Terfi töreni: yeni unvan kazanınca boyun askılı yaka kartın sallanarak iniyor, konfeti ve bozuk para sesiyle.
+- Menüde unvanına dokununca yaka kartın ve bütün unvanlar açılıyor: hangisini kazandın, sıradaki kaç puanda.
+
 ## [0.173.1] - 2026-12-24
 ### Fixed
 - İpucu kutusu "Tahmin et" düğmesine yapışmıyor.
