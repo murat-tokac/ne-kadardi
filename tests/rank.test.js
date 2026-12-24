@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { RANKS, rankText, rankPercent, promotionText } from '../js/rank.js';
+import { RANKS, rankText, rankPercent, promotionText, nextRankText } from '../js/rank.js';
 
 const plain = (total) => rankText(total).replaceAll('\u00a0', ' ');
 
@@ -35,4 +35,10 @@ test('no unbreakable piece is wider than a 320 px phone (about 35 mono letters)'
 
 test('thresholds rise', () => {
   for (let i = 1; i < RANKS.length; i += 1) assert.ok(RANKS[i].from > RANKS[i - 1].from);
+});
+
+test('every title has its own icon; the top title has nothing left to earn', () => {
+  assert.equal(new Set(RANKS.map((r) => r.icon)).size, RANKS.length);
+  assert.equal(nextRankText(40000), '');
+  assert.equal(nextRankText(0).replaceAll('\u00a0', ' '), 'Kasiyer için 250 puan daha');
 });

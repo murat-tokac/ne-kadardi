@@ -2,26 +2,31 @@
 import { formatNumber } from './format.js';
 
 export const RANKS = [
-  { from: 0, name: 'Çırak' },
-  { from: 250, name: 'Kasiyer' },
-  { from: 1000, name: 'Bakkal' },
-  { from: 2500, name: 'Pazarcı' },
-  { from: 5000, name: 'Toptancı' },
-  { from: 10000, name: 'Kuyumcu' },
-  { from: 20000, name: 'Muhasebeci' },
-  { from: 40000, name: 'Enflasyon Profesörü' },
+  { from: 0, name: 'Çırak', icon: '🧹' },
+  { from: 250, name: 'Kasiyer', icon: '🧾' },
+  { from: 1000, name: 'Bakkal', icon: '🥖' },
+  { from: 2500, name: 'Pazarcı', icon: '🍅' },
+  { from: 5000, name: 'Toptancı', icon: '📦' },
+  { from: 10000, name: 'Kuyumcu', icon: '💍' },
+  { from: 20000, name: 'Muhasebeci', icon: '🧮' },
+  { from: 40000, name: 'Enflasyon Profesörü', icon: '🎓' },
 ];
 
-function rankIndex(total) {
+export function rankIndex(total) {
   const t = Number.isFinite(total) ? total : 0;
   return RANKS.findLastIndex((r) => r.from <= Math.max(0, t));
 }
 
-/** Menu line in two lines (a " · " between them ended up alone at the start of the second line on phones), e.g. "Unvanın: Kasiyer" / "Bakkal için 320 puan daha". */
+/** "Bakkal için 320 puan daha", unbreakable except inside the title; '' at the top. */
+export function nextRankText(total) {
+  const next = RANKS[rankIndex(total) + 1];
+  return next ? `${next.name}\u00a0için\u00a0${formatNumber(next.from - Math.max(0, total || 0))}\u00a0puan\u00a0daha` : '';
+}
+
+/** Menu line in two lines (a " · " between them ended up alone at the start of the second line on phones). */
 export function rankText(total) {
-  const i = rankIndex(total);
-  const next = RANKS[i + 1];
-  return `Unvanın: ${RANKS[i].name}${next ? `\n${next.name}\u00a0için\u00a0${formatNumber(next.from - Math.max(0, total || 0))}\u00a0puan\u00a0daha` : ''}`;
+  const next = nextRankText(total);
+  return `Unvanın: ${RANKS[rankIndex(total)].name}${next ? `\n${next}` : ''}`;
 }
 
 /** Receipt line on the answer that crosses a threshold, else ''. */

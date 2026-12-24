@@ -2512,3 +2512,48 @@ body:has(#home-screen[hidden]) #snow { display: none; }
   to { opacity: 1; transform: none; }
 }
 #guess-form #hint-text { margin-top: 12px; } /* the slip hung right off the submit button */
+
+/* Name badge (js/badge-ui.js): hangs from a strap at the top edge and swings to rest. Paper stays light in both themes. */
+button.home-rank { display: block; width: 100%; min-height: 44px; margin-inline: auto; padding: 4px 8px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+button.home-rank[hidden] { display: none; }
+button.home-rank:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+/* Full width, so the swinging corners are not clipped at the dialog's edge. */
+.badge { width: 100%; max-width: none; max-height: 100dvh; margin: 0 auto auto; padding: 0 16px 24px; border: 0; background: none; overflow: hidden auto; }
+.badge::backdrop { background: rgba(0, 0, 0, 0.62); }
+.badge-hang { max-width: 328px; margin: 0 auto; transform-origin: 50% 0; animation: badge-swing 1.15s cubic-bezier(.3, .7, .3, 1) both; }
+.badge-strap { width: 34px; height: clamp(24px, 9vh, 90px); margin: 0 auto -10px; background: repeating-linear-gradient(135deg, #d32f2f 0 8px, #b3261e 8px 16px); }
+.badge-card { position: relative; padding: 34px 20px 18px; border-radius: 16px; background: #fffcf5; color: #181818; text-align: center; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); }
+.badge-card::before { content: ''; position: absolute; top: 12px; left: 50%; width: 52px; height: 10px; margin-left: -26px; border-radius: 6px; background: #3d3a35; }
+.badge-kicker { margin: 0; font: 700 1rem var(--font-mono); letter-spacing: 0.06em; color: #b3261e; }
+.badge-icon { margin: 6px 0 0; font-size: 3.5rem; line-height: 1.15; }
+.badge-name { margin: 2px 0 10px; font: 700 1.75rem/1.15 var(--font-ui); }
+.badge-bar { height: 8px; border-radius: 4px; background: linear-gradient(#e0a020, #e0a020) 0 / var(--rank, 0%) 100% no-repeat, #e2ddd0; }
+.badge-next { margin: 8px 0 14px; font: 400 1rem/1.35 var(--font-ui); color: #5f5c55; }
+.badge-ladder { list-style: none; margin: 0 0 14px; padding: 6px 0; border-block: 1.5px dashed #d6d3cb; text-align: left; }
+.badge-ladder[hidden] { display: none; }
+.badge-ladder li { display: flex; align-items: center; gap: 10px; padding: 4px 8px; border-radius: 6px; font: 400 1rem/1.3 var(--font-ui); }
+.badge-ladder li > :nth-child(2) { flex: 1; }
+.badge-ladder small { font: 400 0.875rem var(--font-mono); color: #5f5c55; }
+.badge-ladder .now { background: #fbe9c4; font-weight: 700; }
+.badge-ladder .later > :first-child { filter: grayscale(1); opacity: 0.55; }
+.badge-ladder .later { color: #5f5c55; }
+.badge-card .btn.primary { width: 100%; min-height: 48px; background: #181818; border-color: #181818; color: #fffcf5; }
+.badge.celebrate .badge-icon { animation: badge-pop 0.5s cubic-bezier(.2, 1.6, .4, 1) 0.35s both; }
+@media (max-height: 660px) {
+  .badge:not(.celebrate) .badge-strap { height: 20px; }
+  .badge:not(.celebrate) .badge-card { padding: 28px 16px 12px; }
+  .badge:not(.celebrate) .badge-icon { margin: 0; font-size: 2.25rem; }
+  .badge:not(.celebrate) .badge-name { margin-bottom: 6px; font-size: 1.375rem; }
+  .badge:not(.celebrate) .badge-next { margin: 6px 0 8px; }
+  .badge:not(.celebrate) .badge-ladder { margin-bottom: 10px; padding: 4px 0; }
+  .badge:not(.celebrate) .badge-ladder li { padding-block: 2px; }
+  .badge:not(.celebrate) { padding-bottom: 8px; }
+}
+@keyframes badge-swing {
+  0% { transform: translateY(-105%) rotate(-7deg); }
+  45% { transform: translateY(0) rotate(5deg); }
+  65% { transform: rotate(-3deg); }
+  83% { transform: rotate(1.5deg); }
+  100% { transform: none; }
+}
+@keyframes badge-pop { from { transform: scale(0.3); } to { transform: none; } }

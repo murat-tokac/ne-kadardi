@@ -65,6 +65,7 @@
   <link rel="modulepreload" href="js/season.js">
   <link rel="modulepreload" href="js/rank.js">
   <link rel="modulepreload" href="js/belt.js">
+  <link rel="modulepreload" href="js/badge-ui.js">
 </head>
 <body>
   <header class="site-header">
@@ -91,7 +92,7 @@
       <div class="home-intro">
         <h2>Geçmişte fiyatlar ne kadardı?</h2>
         <p id="home-best" class="home-best" hidden></p>
-        <p id="home-rank" class="home-stats home-rank" hidden></p>
+        <button type="button" id="home-rank" class="home-stats home-rank" aria-haspopup="dialog" hidden></button>
         <p id="home-streak" class="home-stats" hidden></p>
         <p id="home-wrap" class="home-stats" hidden></p>
       </div>
@@ -288,6 +289,21 @@
       <button id="share-preview-save" type="button" class="btn primary">İndir</button>
       <button id="share-preview-share" type="button" class="btn" hidden>Paylaş</button>
       <button id="share-preview-close" type="button" class="btn">Kapat</button>
+    </div>
+  </dialog>
+
+  <dialog id="badge" class="badge" aria-labelledby="badge-kicker badge-name">
+    <div class="badge-hang">
+      <div class="badge-strap" aria-hidden="true"></div>
+      <div class="badge-card">
+        <p id="badge-kicker" class="badge-kicker"></p>
+        <p id="badge-icon" class="badge-icon" aria-hidden="true"></p>
+        <h2 id="badge-name" class="badge-name"></h2>
+        <div id="badge-bar" class="badge-bar" aria-hidden="true"></div>
+        <p id="badge-next" class="badge-next"></p>
+        <ol id="badge-ladder" class="badge-ladder"></ol>
+        <button type="button" id="badge-close" class="btn primary"></button>
+      </div>
     </div>
   </dialog>
 
