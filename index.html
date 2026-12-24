@@ -64,6 +64,7 @@
   <link rel="modulepreload" href="js/touch-tick.js">
   <link rel="modulepreload" href="js/season.js">
   <link rel="modulepreload" href="js/rank.js">
+  <link rel="modulepreload" href="js/belt.js">
 </head>
 <body>
   <header class="site-header">
@@ -99,7 +100,11 @@
           <span class="mode-name">Fiyat Tahmini</span>
           <span class="mode-desc">Eski fiyatı tahmin et, gerçeğini gör.</span>
           <span class="mode-meta" id="m-tahmin"></span>
-          <span class="mode-go" id="m-go" aria-hidden="true">Başla →</span>
+          <span class="mode-foot" aria-hidden="true">
+            <!-- Button first: on a narrow phone the second item is the one that gives way. -->
+            <span class="mode-go" id="m-go">Başla →</span>
+            <span id="m-belt" class="belt"></span>
+          </span>
         </a>
         <a class="mode-card mode-row" href="#arsiv">
           <span class="mode-name">Fiyat Arşivi <span id="m-spark" class="mode-spark" aria-hidden="true"></span></span>
