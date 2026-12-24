@@ -773,7 +773,8 @@ function renderResult(q, r) {
   stopCountUp();
   stopScoreRoll();
   $('r-stamp').classList.remove('stamped');
-  $('r-title').textContent = `${formatPeriod(q.date)} · ${questionTitle(q)}`;
+  // The dot stays with the date and a lone letter with its word: "B sınıfı" broke after the B.
+  $('r-title').textContent = `${formatPeriod(q.date)}\u00a0· ${questionTitle(q).replace(/(^| )(\p{L}) /gu, '$1$2\u00a0')}`;
   renderResultImage(q);
   $('r-unit').textContent = unitLine(q.unit, q.region);
   $('r-guess').textContent = formatPrice(r.guess);
