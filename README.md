@@ -37,7 +37,7 @@ Also:
 - Shareable result image (Canvas 2D) with a score stamp, to download or post directly
 - Installable app (PWA) that works offline after the first visit; new prices arrive on the
   next visit (stale-while-revalidate, cache versioned with the release)
-- Recorded sound effects with a mute button: an old receipt printer, the receipt being torn off, a checkout beep and a counter bell for an exact guess (CC0 recordings by Joseph Sardin, [BigSoundBank](https://bigsoundbank.com/), trimmed to ~30 KB in total in `sounds/`); light vibration on phones
+- Recorded sound effects with a mute button: an old receipt printer, the receipt being torn off, a checkout beep and a counter bell for an exact guess (CC0 recordings by Joseph Sardin, [BigSoundBank](https://bigsoundbank.com/), trimmed), plus till keys, a rubber stamp, coins and a dealt card (CC0: Kenney's [RPG](https://opengameart.org/content/50-rpg-sound-effects), [Casino](https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips) and [UI](https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks) packs and [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx)), all in `sounds/`; light vibration on phones
 - The result icon bounces or shakes with your score
 - Light/dark theme toggle with a circular reveal animation (View Transitions), keyboard friendly
 - Every price is sourced and labelled by source type (official, dataset, news, derived);

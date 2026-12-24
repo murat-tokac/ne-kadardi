@@ -1,6 +1,6 @@
 // UI wiring: loads data, renders screens, handles input. Logic lives in game.js and format.js.
 import { parseGuess, formatPrice, formatPeriod, formatIncrease, escapeHTML, inPeriod, shortTitle, unitLine, formatRatio, readoutText, formatInputThousands, keyboardFitDelta, dayKey } from './format.js';
-import { actualLabel, buildQuestions, isAmount, isOlderThan, cutoffKey, openerFor, OPENER_IDS, buildContextLine, buildContextPair, pickByCategory, pickForProduct, pickForYear, pickFollowUp, scoreGuess, scoreTier, streakAlive, updateStreak, isFirstAnswerOfDay, yearOf, shouldReplaceBestGuess, resolveBestGuess, matchGuessedPeriod, timeWarpText, TIME_WARP_MIN_FACTOR, homeStreakText } from './game.js';
+import { actualLabel, buildQuestions, isAmount, isOlderThan, cutoffKey, openerFor, drawOpeners, buildContextLine, buildContextPair, pickByCategory, pickForProduct, pickForYear, pickFollowUp, scoreGuess, scoreTier, streakAlive, updateStreak, isFirstAnswerOfDay, yearOf, shouldReplaceBestGuess, resolveBestGuess, matchGuessedPeriod, timeWarpText, TIME_WARP_MIN_FACTOR, homeStreakText } from './game.js';
 import { createSoundPlayer, soundForResult, haptic } from './sound.js';
 import { buildTimelines } from './timeline.js';
 import { applyUpcoming } from './upcoming.js';
@@ -269,12 +269,12 @@ function nextQuestion(productId = null, date = null, { excludeDate = null, exclu
     ...(excludeIds ?? []),
     ...(productId ? excludedDateList.map((d) => `${productId}@${d}`) : []),
   ].filter(Boolean));
-  // Someone who has never played starts with the openers (game.js OPENER_IDS), skips included.
+  // Someone who has never played starts with the openers (game.js OPENER_SLOTS), skips included.
   let opener = null;
   const factPath = Boolean(excludeId || excludeIds?.length || excludedDateList.length);
   // 2. An opener the player just answered (e.g. arrived via a ?soru= link) is skipped, not repeated.
-  while (!productId && !factPath && state.firstVisit && !opener && state.openerIndex < OPENER_IDS.length) {
-    const o = openerFor(state.all, state.openerIndex++);
+  while (!productId && !factPath && state.firstVisit && !opener && state.openerIndex < state.openers.length) {
+    const o = openerFor(state.all, state.openers[state.openerIndex++]);
     if (o && !state.seen.has(o.id) && o.id !== state.question?.id && !(state.factSpoiled ?? []).includes(o.id)) opener = o;
   }
   // Soft: the home fact card's printed prices stay out of the random pick while others exist.
@@ -285,8 +285,8 @@ function nextQuestion(productId = null, date = null, { excludeDate = null, exclu
     showMessage('Gösterilecek soru yok.');
     return;
   }
-  // The first question appears without a tap, so only later ones beep like a barcode scanner.
-  if (state.question) sound.play('beep');
+  // The first question appears without a tap, so only later ones sound like a card being dealt.
+  if (state.question) sound.play('flip');
   state.question = q;
   state.recentProducts.push(q.productId);
   if (state.recentProducts.length > 20) state.recentProducts.shift();
@@ -527,7 +527,7 @@ function startScoreRoll(target) {
       const step = Math.floor(shown / 20);
       if (step > lastStep) {
         lastStep = step;
-        sound.play('beep', { volume: 0.4, rate: 0.9 + step * 0.12 });
+        sound.play('key', { volume: 1.2, rate: 0.9 + step * 0.12 });
       }
       scoreRaf = requestAnimationFrame(tick);
     } else {
@@ -540,7 +540,7 @@ function startScoreRoll(target) {
 
 // Cancel any in-flight print timer, click listener, and printer audio when leaving the result screen early.
 function stopPrinting() {
-  sound.stop('print');
+  for (const name of ['print', 'coins', 'stamp']) sound.stop(name);
   stopReveal();
   stopCountUp();
   stopScoreRoll();
@@ -638,7 +638,9 @@ function printReceipt(extraSound) {
     wrap.classList.remove('printing');
     wrap.classList.add('torn');
     sound.play('tear');
-    if (extraSound) sound.play(extraSound);
+    // Coins drop when the score has finished climbing; the bell rings at once.
+    if (extraSound) sound.play(extraSound, { delay: extraSound === 'coins' && !skipped ? SCORE_ROLL_MS / 1000 : 0 });
+    if (!$('r-stamp').hidden) sound.play('stamp', { delay: 0.2 }); // the rubber stamp lands 0.2 s into its animation
     // New players tend to miss that there are more questions, so the button waves once.
     if (state.played <= 3) $('next-btn').classList.add('nudge');
     // The product icon bounces after a close guess and shakes after a way-off one once the receipt is out.
@@ -1227,12 +1229,12 @@ function swapFact({ spin = true } = {}) {
   }
   const body = $('fact-body');
   if (!body || !body.hasChildNodes() || !body.animate) {
-    sound.play('beep');
+    sound.play('flip');
     renderFact();
     return;
   }
   factSwapping = true;
-  sound.play('beep');
+  sound.play('flip');
   const anim = body.animate(
     [
       { opacity: 1, transform: 'translateX(0)' },
@@ -1253,8 +1255,8 @@ function swapFact({ spin = true } = {}) {
 
 function renderFact() {
   const yearFact = state.factYear !== null ? pickFact(state.timelines, { skipId: lastFactId, year: state.factYear }) : null;
-  // A new player's first questions are fixed (OPENER_IDS): do not print their answers on the menu.
-  const avoidIds = state.firstVisit ? new Set(OPENER_IDS.map((_, i) => openerFor(state.all, i)?.id)) : undefined;
+  // A new player's first questions are drawn at load (OPENER_SLOTS): do not print their answers on the menu.
+  const avoidIds = state.firstVisit ? new Set(state.openers.map((id) => openerFor(state.all, id)?.id)) : undefined;
   const f = yearFact ?? pickFact(state.timelines, { skipId: lastFactId, avoidIds });
   $('fact-card').hidden = !f;
   if (!f) return;
@@ -1470,6 +1472,7 @@ async function init() {
   // Decided once at load: a returning player never gets the opener list again.
   state.firstVisit = state.played === 0;
   state.openerIndex = 0;
+  state.openers = drawOpeners();
   renderThemeToggle();
   $('theme-toggle').addEventListener('click', toggleTheme);
   $('fact-next').addEventListener('click', () => swapFact());
@@ -1572,6 +1575,8 @@ async function init() {
       }
       guessPrev = el.value;
     }
+    // Till keys: a soft click per typed or deleted character (not when a new question empties the box).
+    if (e.inputType) sound.play('key', { rate: 0.95 + Math.random() * 0.1 });
     const clearBtn = $('guess-clear');
     if (clearBtn) clearBtn.hidden = e.target.value === '';
     fitGuessFont(e.target);
@@ -1609,7 +1614,7 @@ async function init() {
       if (!$('q-skipped').hidden) motion($('q-skipped'), [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], 250, 'ease-out', 80);
     };
     state.skips += 1;
-    nextQuestion(); // its barcode beep doubles as the skip sound
+    nextQuestion(); // its card sound doubles as the skip sound
     enterCard();
   });
   $('next-btn').addEventListener('click', () => {

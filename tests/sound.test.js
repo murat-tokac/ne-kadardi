@@ -127,16 +127,18 @@ async function flushAsync(ticks = 5) {
   }
 }
 
-test('soundForResult returns bell only for exact match (factor === 1)', () => {
+const ALL = Object.keys(SOUND_FILES).length;
+
+test('soundForResult: bell for an exact match, coins from 70 points, silence below', () => {
   assert.equal(soundForResult(100, 1), 'bell');
   assert.equal(soundForResult(70, 1), 'bell');
   assert.equal(soundForResult(0, 1), 'bell');
   assert.equal(soundForResult(undefined, 1), 'bell');
 
-  // Non-exact results always return null regardless of score.
-  assert.equal(soundForResult(100, 1.05), null);
-  assert.equal(soundForResult(85, 1.2), null);
-  assert.equal(soundForResult(70, 1.1), null);
+  assert.equal(soundForResult(100, 1.05), 'coins');
+  assert.equal(soundForResult(85, 1.2), 'coins');
+  assert.equal(soundForResult(70, 1.1), 'coins');
+  assert.equal(soundForResult(69, 1.3), null);
   assert.equal(soundForResult(50, 1.5), null);
   assert.equal(soundForResult(10, 3), null);
   assert.equal(soundForResult(0, 5), null);
@@ -149,7 +151,7 @@ test('soundForResult returns bell only for exact match (factor === 1)', () => {
 });
 
 test('SOUND_FILES contains expected keys, urls, and gains', () => {
-  const expectedNames = ['print', 'tear', 'beep', 'bell'];
+  const expectedNames = ['print', 'tear', 'beep', 'bell', 'key', 'stamp', 'coins', 'flip'];
   assert.deepEqual(Object.keys(SOUND_FILES).sort(), expectedNames.sort());
 
   for (const name of expectedNames) {
@@ -354,7 +356,7 @@ test('context in "interrupted" state gets resume() called on play', async () => 
   assert.equal(ctx.state, 'running');
 });
 
-test('each file is fetched only once across repeated plays; unlock() preloads all four files without playing', async () => {
+test('each file is fetched only once across repeated plays; unlock() preloads all files without playing', async () => {
   const { FakeAudioContext, getConstructorCallCount, getInstances } = createFakeAudioContextClass();
   const { fetchFn, getCount, getTotalCalls } = createFakeFetch();
 
@@ -369,7 +371,7 @@ test('each file is fetched only once across repeated plays; unlock() preloads al
   assert.equal(getConstructorCallCount(), 1);
   await flushAsync();
 
-  assert.equal(getTotalCalls(), 4);
+  assert.equal(getTotalCalls(), ALL);
   for (const spec of Object.values(SOUND_FILES)) {
     assert.equal(getCount(spec.url), 1);
   }
@@ -384,7 +386,7 @@ test('each file is fetched only once across repeated plays; unlock() preloads al
   assert.equal(player.play('tear', { delay: 0.5 }), true);
   await flushAsync();
 
-  assert.equal(getTotalCalls(), 4);
+  assert.equal(getTotalCalls(), ALL);
   assert.equal(ctx.bufferSources.length, 3);
 });
 
@@ -560,12 +562,12 @@ test('prefetch() downloads all sounds without an AudioContext; the first play on
 
   assert.equal(player.prefetch(), true);
   await flushAsync();
-  assert.equal(getTotalCalls(), 4);
+  assert.equal(getTotalCalls(), ALL);
   assert.equal(getConstructorCallCount(), 0, 'no context before a user gesture');
 
   player.play('print');
   await flushAsync();
-  assert.equal(getTotalCalls(), 4, 'play reuses the prefetched bytes');
+  assert.equal(getTotalCalls(), ALL, 'play reuses the prefetched bytes');
   assert.equal(getInstances()[0].bufferSources.length, 1);
 });
 
@@ -645,20 +647,20 @@ test('prime() builds the context and decodes in idle time without resuming; the 
   assert.equal(getConstructorCallCount(), 1);
   const [ctx] = getInstances();
   assert.equal(ctx.resumed, false, 'no resume before a user gesture');
-  assert.equal(ctx.decodedBuffers.length, 4, 'all samples decoded ahead of time');
+  assert.equal(ctx.decodedBuffers.length, ALL, 'all samples decoded ahead of time');
   assert.equal(player.prime(), true);
   await flushAsync();
   assert.equal(getConstructorCallCount(), 1, 'second call does not construct a second context');
-  assert.equal(getTotalCalls(), 4, 'second call does not fetch again');
+  assert.equal(getTotalCalls(), ALL, 'second call does not fetch again');
 
   player.unlock();
   await flushAsync();
   assert.equal(getConstructorCallCount(), 1, 'the gesture reuses the primed context');
   assert.equal(ctx.resumed, true);
-  assert.equal(getTotalCalls(), 4, 'nothing fetched twice');
+  assert.equal(getTotalCalls(), ALL, 'nothing fetched twice');
 });
 
-test('prime() after play("print") reuses the existing context and decodes all four samples', async () => {
+test('prime() after play("print") reuses the existing context and decodes all samples', async () => {
   const { FakeAudioContext, getConstructorCallCount, getInstances } = createFakeAudioContextClass();
   const { fetchFn, getTotalCalls } = createFakeFetch();
   const player = createSoundPlayer({ storage: createMemoryStorage(), AudioContextCtor: FakeAudioContext, fetchFn, now: () => 0 });
@@ -672,8 +674,8 @@ test('prime() after play("print") reuses the existing context and decodes all fo
   assert.equal(player.prime(), true);
   await flushAsync();
   assert.equal(getConstructorCallCount(), 1, 'still one context');
-  assert.equal(ctx.decodedBuffers.length, 4, 'all 4 samples decoded');
-  assert.equal(getTotalCalls(), 4);
+  assert.equal(ctx.decodedBuffers.length, ALL, 'all samples decoded');
+  assert.equal(getTotalCalls(), ALL);
 });
 
 test('prime() does nothing while muted or without Web Audio', () => {

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { introRows, yearSteps } from '../js/intro.js';
+import { introRows, rewindYear, rewindPrice, REWIND_START_MS, REWIND_MS } from '../js/intro.js';
 import { buildTimelines } from '../js/timeline.js';
 
 // Fake timeline rows in the same shape as buildTimelines() output; never copy into data/prices.json.
@@ -90,17 +90,6 @@ test('introRows works with real prices.json timelines', () => {
   }
 });
 
-test('yearSteps returns inclusive ascending year list and [] for invalid ranges', () => {
-  assert.deepEqual(yearSteps(2024, 2026), [2024, 2025, 2026]);
-  assert.deepEqual(yearSteps(2026, 2026), [2026]);
-  assert.equal(yearSteps(2010, 2026).length, 17);
-  assert.equal(yearSteps(2010, 2026)[0], 2010);
-  assert.equal(yearSteps(2010, 2026)[16], 2026);
-  assert.deepEqual(yearSteps(2026, 2010), []);
-  assert.deepEqual(yearSteps(NaN, 2026), []);
-  assert.deepEqual(yearSteps(2010, Infinity), []);
-});
-
 test('priceInYear shows the newest sourced price on or before the year, never a blend', async () => {
   const { priceInYear } = await import('../js/intro.js');
   const row = { from: 5.65, history: [{ year: 2010, price: 5.65 }, { year: 2015, price: 9.25 }, { year: 2026, price: 325 }] };
@@ -108,4 +97,19 @@ test('priceInYear shows the newest sourced price on or before the year, never a 
   assert.equal(priceInYear(row, 2012), 5.65);
   assert.equal(priceInYear(row, 2015), 9.25);
   assert.equal(priceInYear(row, 2026), 325);
+});
+
+test('the rewind starts today, only goes back and lands on the oldest year', () => {
+  assert.equal(rewindYear(0, 2010, 2026), 2026);
+  assert.equal(rewindYear(REWIND_START_MS, 2010, 2026), 2026);
+  assert.equal(rewindYear(REWIND_START_MS + REWIND_MS, 2010, 2026), 2010);
+  let last = 2026;
+  for (let ms = 0; ms < 4000; ms += 16) { const y = rewindYear(ms, 2010, 2026); assert.ok(y <= last && y >= 2010); last = y; }
+});
+
+test('the intro never prints a price from the oldest years: they are the first questions', () => {
+  for (const row of introRows(buildTimelines(JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8'))))) {
+    for (let y = row.fromYear; y < row.fromYear + 3; y++) assert.equal(rewindPrice(row, y), '₺?');
+    assert.notEqual(rewindPrice(row, row.toYear), '₺?');
+  }
 });
