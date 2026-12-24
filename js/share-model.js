@@ -105,7 +105,7 @@ export function buildShareImageModel(q, r, { contextLine = null, taxLine = null 
 // Skipping used to hide the price for good, which kills curiosity: the next card shows it once.
 export function skipRevealText(q) {
   if (!q || !Number.isFinite(q.price)) return '';
-  return `Geçtiğin soru: ${formatPeriod(q.date)} · ${questionTitle(q).replace(/\s*\(.*\)$/, '')} — ${formatPrice(q.price)}`;
+  return `Geçtiğin soru: ${formatPeriod(q.date)} · ${questionTitle(q).replace(/\s*\(.*\)$/, '')}, cevabı\u00a0${formatPrice(q.price)}`;
 }
 
 const CLOSE_SCORE = 75;

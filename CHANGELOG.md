@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.173.1] - 2026-12-24
+### Fixed
+- İpucu kutusu "Tahmin et" düğmesine yapışmıyor.
+- Geçilen sorunun cevabı satır sonunda çizgiyle kopmuyor; fişte "B sınıfı" ikiye bölünmüyor.
+
 ## [0.173.0] - 2026-12-24
 ### Added
 - Menüde kasa bandı: "Başla" düğmesinin yanında ürünler market kasasındaki gibi akıp geçiyor.

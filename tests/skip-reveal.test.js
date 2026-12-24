@@ -5,7 +5,7 @@ import { formatPrice } from '../js/format.js';
 
 test('skipRevealText names period, short product and price', () => {
   const t = skipRevealText({ date: '2014-01', name: 'Pasaport harcı', price: 75 });
-  assert.equal(t, `Geçtiğin soru: Ocak 2014 · Pasaport harcı — ${formatPrice(75)}`);
+  assert.equal(t, `Geçtiğin soru: Ocak 2014 · Pasaport harcı, cevabı\u00a0${formatPrice(75)}`);
   assert.match(t, /₺75/);
 });
 

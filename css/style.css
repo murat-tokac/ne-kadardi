@@ -2511,3 +2511,4 @@ body:has(#home-screen[hidden]) #snow { display: none; }
   from { opacity: 0; transform: translateX(70px) rotate(4deg); }
   to { opacity: 1; transform: none; }
 }
+#guess-form #hint-text { margin-top: 12px; } /* the slip hung right off the submit button */
