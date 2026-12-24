@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.174.1] - 2026-12-24
+### Changed
+- Fiyat Arşivi'nde kategoriler artık altı çizili düz yazı: üstte grup, altta ürün olduğu bir bakışta belli.
+### Fixed
+- Fiyat Arşivi'nde seçili ürünün sol kenarı soluk görünmüyor.
+- Fiyat Arşivi'nde kategori seçince sıra başa sarmıyor, seçtiğin kategori ekranda kalıyor.
+
 ## [0.174.0] - 2026-12-24
 ### Added
 - Terfi töreni: yeni unvan kazanınca boyun askılı yaka kartın sallanarak iniyor, konfeti ve bozuk para sesiyle.

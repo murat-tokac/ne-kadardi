@@ -163,6 +163,7 @@ function renderCategoryChips() {
   const catPicker = $('category-picker');
   // Typing in the search box renders on every key; the categories only change when one is tapped.
   if (catPicker.querySelector('[aria-pressed="true"]')?.dataset.cat === getState().timelineCategory) return;
+  const prevLeft = catPicker.scrollLeft;
   catPicker.textContent = '';
   for (const c of [{ id: 'all', label: 'Tümü' }, ...CATEGORIES]) {
     if (c.id !== 'all' && filterTimelines(getState().timelines, c.id).length === 0) continue;
@@ -180,6 +181,13 @@ function renderCategoryChips() {
     };
     catPicker.appendChild(btn);
   }
+  // The rebuild rewinds the row; glide from where it was, so the chosen category stays in sight.
+  const chosen = catPicker.querySelector('[aria-pressed="true"]');
+  if (!chosen) return;
+  catPicker.scrollLeft = prevLeft;
+  const row = catPicker.getBoundingClientRect();
+  const tab = chosen.getBoundingClientRect();
+  catPicker.scrollBy({ left: tab.left - row.left - (row.width - tab.width) / 2, behavior: 'smooth' });
 }
 
 function renderSearchState(hits, filterByQuery) {
