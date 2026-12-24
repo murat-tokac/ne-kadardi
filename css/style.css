@@ -2557,3 +2557,10 @@ button.home-rank:focus-visible { outline: 3px solid var(--accent); outline-offse
   100% { transform: none; }
 }
 @keyframes badge-pop { from { transform: scale(0.3); } to { transform: none; } }
+
+/* Archive: categories are plain tabs, products are filled chips. As two rows of equal chips, each with a red one, they looked alike. */
+#category-picker { gap: 4px; margin-bottom: 4px; }
+#category-picker .picker-chip { padding: 0 10px; border-color: transparent; border-radius: 0; background: none; box-shadow: none; color: var(--muted); }
+#category-picker .picker-chip[aria-pressed="true"] { background: linear-gradient(currentColor, currentColor) 50% calc(100% - 5px) / calc(100% - 20px) 3px no-repeat; color: var(--accent-on-bg); font-weight: 700; }
+/* Snapping put the chosen chip right under the 28 px edge fade. */
+.timeline-scroll { scroll-padding-inline: 32px; }
