@@ -5,9 +5,9 @@ import { RANKS, rankText, rankPercent, promotionText } from '../js/rank.js';
 const plain = (total) => rankText(total).replaceAll('\u00a0', ' ');
 
 test('rank line names the title and the points left', () => {
-  assert.equal(plain(0), 'Unvanın: Çırak · Kasiyer için 250 puan daha');
-  assert.equal(plain(250), 'Unvanın: Kasiyer · Bakkal için 750 puan daha');
-  assert.equal(plain(3000), 'Unvanın: Pazarcı · Toptancı için 2.000 puan daha');
+  assert.equal(plain(0), 'Unvanın: Çırak\nKasiyer için 250 puan daha');
+  assert.equal(plain(250), 'Unvanın: Kasiyer\nBakkal için 750 puan daha');
+  assert.equal(plain(3000), 'Unvanın: Pazarcı\nToptancı için 2.000 puan daha');
   assert.equal(plain(99999), 'Unvanın: Enflasyon Profesörü');
   assert.equal(plain(NaN), plain(0));
 });
@@ -29,7 +29,7 @@ test('rank bar fills between two titles', () => {
 
 test('no unbreakable piece is wider than a 320 px phone (about 35 mono letters)', () => {
   for (const total of [0, 1, 250, 1000, 2500, 5000, 10000, 20000, 20001, 40000]) {
-    for (const piece of rankText(total).split(' ')) assert.ok(piece.length <= 35, piece);
+    for (const piece of rankText(total).split(/[ \n]/)) assert.ok(piece.length <= 35, piece);
   }
 });
 

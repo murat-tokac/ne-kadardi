@@ -2477,3 +2477,37 @@ body:has(#home-screen[hidden]) #snow { display: none; }
   #r-receipt .row { padding: 1px 0; }
   .session-actions { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); gap: 6px; }
 }
+
+.home-rank { white-space: pre-line; } /* title and the way to the next one on their own lines */
+
+/* Checkout belt beside "Başla" (js/belt.js): it uses room that was empty, so the card is no taller. */
+/* Reversed and wrapping: when a long button leaves under 70 px, the belt drops to a second line that is clipped. */
+.mode-main { grid-template-columns: minmax(0, 1fr); }
+.mode-foot { display: flex; flex-flow: row-reverse wrap; align-items: center; gap: 14px; height: 50px; clip-path: inset(0 -8px); }
+.mode-foot .mode-go { flex: none; }
+.belt {
+  position: relative;
+  flex: 1 1 70px;
+  min-width: 0;
+  height: 50px;
+  overflow: hidden;
+  /* The rubber band: dashes under the products roll at the same speed as the products. */
+  background: repeating-linear-gradient(90deg, var(--ink) 0 10px, transparent 10px 16px) 0 100% / 200% 3px no-repeat;
+  animation: belt-band 0.64s linear infinite;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.belt:empty { visibility: hidden; }
+/* 25 px per second: 9 products of 56 px make a 504 px half. */
+/* Out of flow, or its ~1000 px would widen the whole card. */
+.belt-track { position: absolute; left: 0; top: 0; display: flex; width: max-content; animation: belt-roll 20.16s linear infinite; }
+.belt-track img { flex: none; width: 40px; height: 40px; margin: 4px 8px; object-fit: contain; }
+@keyframes belt-roll { to { transform: translateX(-50%); } }
+@keyframes belt-band { to { background-position-x: -16px; } }
+
+/* A new question is dealt like a card, matching its sound (js: 'flip'). */
+#question-screen.screen-enter { animation: card-deal 0.36s cubic-bezier(.2, .9, .3, 1.1) both; }
+@keyframes card-deal {
+  from { opacity: 0; transform: translateX(70px) rotate(4deg); }
+  to { opacity: 1; transform: none; }
+}

@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.173.0] - 2026-12-24
+### Added
+- Menüde kasa bandı: "Başla" düğmesinin yanında ürünler market kasasındaki gibi akıp geçiyor.
+### Changed
+- Yeni soru, kart sesine uygun olarak yandan masaya dağıtılan bir kart gibi geliyor.
+### Fixed
+- Menüde unvan ve en iyi tahmin satırlarında "·" işareti satır başında yalnız kalmıyor.
+
 ## [0.172.0] - 2026-12-24
 ### Changed
 - Yeni açılış: bugünün fiyatlarıyla başlıyor, yıllar 2010'a geri sarıyor, fiyatlar düşüp "?" oluyor. Eski tanıtım, hemen ardından sorulan ilk soruların cevabını gösteriyordu.

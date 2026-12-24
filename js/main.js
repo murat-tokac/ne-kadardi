@@ -27,6 +27,7 @@ import { sanitizeGuesses, rememberGuess } from './guess-memory.js';
 import { questionIconUrl, preloadIcon } from './icon-preload.js';
 import { sessionTendencyLine, advanceColdStreak } from './tendency.js';
 import { startReveal, stopReveal } from './reveal.js';
+import { renderBelt } from './belt.js';
 
 const DATA_URL = 'data/prices.json';
 const $ = (id) => document.getElementById(id);
@@ -1141,7 +1142,7 @@ function renderHome() {
       a.className = 'home-best-link';
       a.dataset.product = best.question.productId;
       a.dataset.date = best.question.date;
-      a.append(bestLine + '\u00a0'); // the arrow never starts a line on its own
+      a.append(bestLine.replace(' · ', '\u00a0· ') + '\u00a0'); // the arrow never starts a line on its own
       const arrow = document.createElement('span');
       arrow.setAttribute('aria-hidden', 'true');
       arrow.textContent = '→';
@@ -1159,6 +1160,7 @@ function renderHome() {
   if (wrapText) state.wrap = { count: 0, sum: 0 };
   if (!$('fact-body').hasChildNodes()) renderFact();
   renderHomeSpark();
+  renderBelt($('m-belt'), state.timelines);
   // Coming back to the menu does not reset the game, so say so instead of "Başla".
   $('m-go').textContent = !state.question ? 'Başla →'
     : state.lastGameScreen === 'result-screen' ? `Sonuca dön · Soru ${state.round} →` : `Devam et · Soru ${state.round} →`;
@@ -1610,7 +1612,7 @@ async function init() {
     state.pendingSkip = state.question;
     // The screen is already visible, so give the fresh card its own entrance, then the skipped-answer strip.
     const enterCard = () => {
-      motion(document.querySelector('#question-screen .question-card'), [{ opacity: 0, transform: 'translateX(12px)' }, { opacity: 1, transform: 'none' }], 220, 'cubic-bezier(.2,.8,.2,1)');
+      motion(document.querySelector('#question-screen .question-card'), [{ opacity: 0, transform: 'translateX(70px) rotate(4deg)' }, { opacity: 1, transform: 'none' }], 340, 'cubic-bezier(.2,.9,.3,1.1)');
       if (!$('q-skipped').hidden) motion($('q-skipped'), [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], 250, 'ease-out', 80);
     };
     state.skips += 1;
