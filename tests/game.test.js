@@ -376,17 +376,20 @@ test('isAmount marks money people get, not things they buy', async () => {
   assert.equal(isAmount('big-mac'), false);
 });
 
-test('openerFor serves the oldest question of each opener product, then stops', async () => {
-  const { openerFor, OPENER_IDS } = await import('../js/game.js');
+test('openers: one product per slot, each with a real question, oldest first', async () => {
+  const { openerFor, drawOpeners, OPENER_SLOTS } = await import('../js/game.js');
   const qs = [
     { id: 'e2', productId: 'ekmek', date: '2020-01' }, { id: 'e1', productId: 'ekmek', date: '2019-06' },
-    { id: 'b1', productId: 'benzin', date: '2016-01' },
   ];
-  assert.equal(OPENER_IDS[0], 'benzin'); // a nationwide price, not the Istanbul-subsidised 0,75 TL bread
-  assert.equal(openerFor(qs, 0).id, 'b1');
-  assert.equal(openerFor(qs, 1), null); // big-mac missing here
-  assert.equal(openerFor(qs, OPENER_IDS.indexOf('ekmek')).id, 'e1');
-  assert.equal(openerFor(qs, OPENER_IDS.length), null);
+  assert.equal(openerFor(qs, 'ekmek').id, 'e1');
+  assert.equal(openerFor(qs, 'big-mac'), null);
+  assert.deepEqual(drawOpeners(() => 0), OPENER_SLOTS.map((s) => s[0]));
+  assert.deepEqual(drawOpeners(() => 0.999), OPENER_SLOTS.map((s) => s.at(-1)));
+  assert.ok(!OPENER_SLOTS[0].includes('ekmek')); // not the Istanbul-subsidised 0,75 TL bread
+  const ids = OPENER_SLOTS.flat();
+  assert.equal(new Set(ids).size, ids.length);
+  const real = buildQuestions(JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8')));
+  for (const id of ids) assert.ok(openerFor(real, id), id);
 });
 
 test('exam fees and car parks read as what they let you do', () => {

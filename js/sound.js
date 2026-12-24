@@ -2,10 +2,15 @@
 // Pure module, testable without a real browser AudioContext.
 
 export const SOUND_FILES = Object.freeze({
-  print: Object.freeze({ url: 'sounds/print.mp3', gain: 0.55 }),
-  tear: Object.freeze({ url: 'sounds/tear.mp3', gain: 0.45 }),
-  beep: Object.freeze({ url: 'sounds/beep.mp3', gain: 0.35 }),
-  bell: Object.freeze({ url: 'sounds/bell.mp3', gain: 0.45 }),
+  // `skip`: seconds of silence at the start of the recording; played through, they made every tap feel late.
+  print: Object.freeze({ url: 'sounds/print.mp3', gain: 0.55, skip: 0.11 }),
+  tear: Object.freeze({ url: 'sounds/tear.mp3', gain: 0.45, skip: 0.09 }),
+  beep: Object.freeze({ url: 'sounds/beep.mp3', gain: 0.35, skip: 0.06 }),
+  bell: Object.freeze({ url: 'sounds/bell.mp3', gain: 0.45, skip: 0.15 }),
+  key: Object.freeze({ url: 'sounds/key.mp3', gain: 0.22 }),
+  stamp: Object.freeze({ url: 'sounds/stamp.mp3', gain: 0.6 }),
+  coins: Object.freeze({ url: 'sounds/coins.mp3', gain: 0.35 }),
+  flip: Object.freeze({ url: 'sounds/flip.mp3', gain: 0.4 }),
 });
 
 // A click sound that arrives later than this feels detached from the tap, so it is skipped.
@@ -13,11 +18,12 @@ const MAX_LOAD_WAIT_MS = 400;
 const STORAGE_KEY = 'ne-kadardi-sound';
 
 /**
- * Return sound effect name for an exact guess, or null otherwise.
- * The receipt printer sound plays on every result; score jingles are omitted.
+ * Counter bell for an exact guess, coins for a good one (70 and up), nothing otherwise: a miss is not mocked.
+ * Real recordings only; the synthesized score jingles were removed on purpose (v0.67).
  */
 export function soundForResult(score, factor) {
   if (factor === 1) return 'bell';
+  if (Number.isFinite(factor) && score >= 70) return 'coins';
   return null;
 }
 
@@ -293,7 +299,7 @@ export function createSoundPlayer(options = {}) {
         source.onended = () => {
           set.delete(source);
         };
-        source.start(baseTime + safeDelay);
+        source.start(baseTime + safeDelay, spec.skip ?? 0);
       } catch {
         // Audio errors must never crash caller logic.
       }

@@ -696,16 +696,26 @@ export function buildContextModel(q, allQuestions) {
   };
 }
 
-// A first-time player meets the most talked-about prices first, oldest year each, so the first
-// few receipts land the "it was HOW much?" moment: bread, fuel, Big Mac, iPhone, dollar, Netflix.
-// Benzin opens: a nationwide price most people land within 2x. Halk Ekmek (0,75 TL, an Istanbul
-// subsidy) made the very first answer a likely 0 and moved to the middle.
-export const OPENER_IDS = ['benzin', 'big-mac', 'dolar', 'ekmek', 'iphone', 'netflix'];
+// A first-time player meets prices with a story first, oldest year each, so the first few receipts land the
+// "it was HOW much?" moment. Each slot has several candidates and one is drawn per visit: the same six
+// questions in the same order made every new start feel identical. The slots alternate cheap and expensive.
+// Slot 1 stays nationwide and guessable (Halk Ekmek, 0,75 TL, made the very first answer a likely 0).
+export const OPENER_SLOTS = [
+  ['big-mac', 'sinema-ortalama-bilet', 'benzin'],
+  ['iphone', 'playstation', 'gta'],
+  ['simit', 'ekmek', 'yumurta'],
+  ['fiat-egea-easy', 'asgari-ucret', 'togg-t10x'],
+  ['spotify', 'netflix', 'milli-piyango-ceyrek'],
+  ['dolar', 'gram-altin', 'bitcoin'],
+];
 
-/** The opener for position `index` (oldest question of that product), or null when past the list or missing. */
-export function openerFor(questions, index) {
-  const id = OPENER_IDS[index];
-  if (!id) return null;
+/** One product id per slot, drawn with `rng`. */
+export function drawOpeners(rng = Math.random) {
+  return OPENER_SLOTS.map((ids) => ids[Math.min(ids.length - 1, Math.floor(rng() * ids.length))]);
+}
+
+/** The oldest question of product `id`, or null when missing. */
+export function openerFor(questions, id) {
   const own = questions.filter((q) => q.productId === id).sort((a, b) => a.date.localeCompare(b.date));
   return own[0] ?? null;
 }

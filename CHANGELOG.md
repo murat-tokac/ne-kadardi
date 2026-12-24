@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.172.0] - 2026-12-24
+### Changed
+- Yeni açılış: bugünün fiyatlarıyla başlıyor, yıllar 2010'a geri sarıyor, fiyatlar düşüp "?" oluyor. Eski tanıtım, hemen ardından sorulan ilk soruların cevabını gösteriyordu.
+- İlk altı soru her yeni başlayana aynı sırayla gelmiyor: Big Mac, sinema, PlayStation, GTA, simit, sıfır araba, Bitcoin gibi ürünlerden her seferinde başka bir karışım çıkıyor.
+- Yeni gerçek ses kayıtları: fiyat yazarken ve puan sayarken kasa tuşu, puan damgasında damga, iyi tahminde bozuk para, yeni soruda çekilen kart.
+### Fixed
+- Sesler dokunur dokunmaz geliyor; kayıtların başındaki 0,06-0,15 saniyelik sessizlik atlanıyor.
+- Tanıtımda damga vurulduktan sonra fiş ikinci kez kaymıyor.
+
 ## [0.171.0] - 2026-12-24
 ### Changed
 - Sonuçta fiyat grafiği sen aşağı kaydırıp ona gelince çiziliyor; "O gün" ve "Bugün" sayıları da o anda sıfırdan sayıyor. Eskiden bu hareketler fiş basılırken ekranın altında olup bitiyordu.

@@ -1872,7 +1872,8 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 .intro-stage:not(.is-printed) .intro-receipt {
   transform: translateY(-105%);
 }
-.intro-stage.is-printed .intro-receipt {
+/* Not once stamped: when the shake ended this rule applied again and slid the receipt out a second time. */
+.intro-stage.is-printed:not(.is-stamped) .intro-receipt {
   animation: intro-receipt-out 0.45s cubic-bezier(0.22, 0.8, 0.25, 1) both;
 }
 .intro-stage.is-running .intro-row {
@@ -1911,6 +1912,20 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 .intro-stage.is-done .btn.next-btn {
   animation: intro-btn-pulse 1.8s ease-in-out 0.35s 2;
 }
+
+/* Rewind: the dial and the prices smear while the years fly back, then the room warms up like an old photo. */
+.intro { transition: background-color 0.9s ease; }
+.intro:has(.is-past) { background: #2a1d10; }
+.intro-stage.is-rewinding .intro-year-value { filter: blur(1.5px); color: #ffd9a0; }
+.intro-stage.is-rewinding .intro-row-price { filter: blur(0.6px); }
+.intro-stage.is-past .intro-year-value { color: #ffcf8a; animation: intro-year-land 0.42s cubic-bezier(.2,1.5,.4,1); }
+.intro-receipt { transition: background-color 0.9s ease; }
+.intro-stage.is-past .intro-receipt { --paper: #fbefd6; }
+@keyframes intro-year-land { 0% { transform: scale(1.22); } 100% { transform: scale(1); } }
+.intro-row-price.landed { font-size: 1.5rem; }
+/* The big "?" must not make its row taller as it lands. */
+.intro-row { min-height: 60px; align-items: center; }
+.intro-row-years { font-size: 0.875rem; }
 
 @keyframes intro-stage-in {
   from { opacity: 0; }
