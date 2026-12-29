@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.175.0] - 2026-12-29
+### Added
+- Önceki soruya geri bakma: yeni sorunun altındaki "← Önceki sorunun cevabı" düğmesi bir önceki fişi yeniden açıyor, "Soruya dön" ile yazdığın tahmin silinmeden soruya dönüyorsun. Geçilen sorudan sonra çıkmıyor, çünkü cevabı zaten kartın üstünde.
+- Tur sonu özeti: her 10 cevapta fişte "Tur bitti: 10 sorudan 7'sini yakın tahmin ettin." gibi bir satır çıkıyor. 70 puan ve üstü yakın sayılıyor, geçilen sorular sayılmıyor. Yeni bir mod değil, oyun aynı akışla sürüyor.
+
 ## [0.174.1] - 2026-12-24
 ### Changed
 - Fiyat Arşivi'nde kategoriler artık altı çizili düz yazı: üstte grup, altta ürün olduğu bir bakışta belli.

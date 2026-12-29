@@ -2417,6 +2417,11 @@ body:has(#home-screen[hidden]) #snow { display: none; }
 
 .rank-line { margin: 12px 0 0; padding: 8px 10px; border: 1.5px solid var(--tier-mid); border-radius: 4px; background: color-mix(in srgb, var(--fill-mid) 14%, transparent); color: var(--tier-mid); font: 700 0.875rem/1.4 var(--font-ui); text-wrap: balance; text-align: center; }
 .rank-line[hidden] { display: none; }
+/* End of a 10-answer round: the same box as a new title, in the green of a close guess. */
+.round-line { border-color: var(--tier-good); background: color-mix(in srgb, var(--fill-good) 14%, transparent); color: var(--tier-good); }
+.prev-btn { margin-top: 0; }
+/* Looking back at the previous answer hides sharing; "Soruya dön" then takes the whole row. */
+#share-btn[hidden] + #next-btn { grid-column: 1 / -1; }
 /* The title line carries a thin bar: how far the next title is. */
 .home-rank::after { content: ''; display: block; width: min(220px, 70%); height: 6px; margin: 6px auto 0; border-radius: 3px; background: linear-gradient(var(--fill-mid), var(--fill-mid)) 0 / var(--rank, 0%) 100% no-repeat, color-mix(in srgb, currentColor 22%, transparent); }
 
