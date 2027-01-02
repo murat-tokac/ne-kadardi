@@ -82,11 +82,8 @@ The `image` field in a product is optional. When present, it shows an icon on th
 | gram-altin | 1 g, 24k | World Bank gold price x TCMB rate (derived, see below) | high (market value) |
 | dolar | 1 USD | TCMB EVDS exchange rates | very high |
 | euro | 1 EUR | TCMB exchange-rate XML files (same dates as dolar) | very high |
-| sterlin | 1 GBP | TCMB exchange-rate XML files (same dates as euro; the script re-read every stored EUR value first) | very high |
-| ales | ALES exam fee, first session of the year (ALES/1), excluding the separate application service fee | news reports of the ÖSYM guide, two domains each (2019, 2021-2022, 2024-2026; 2020 and 2023 left out) | high |
 | osmangazi-koprusu | Osmangazi Bridge, one car crossing, tariff from its start month | news reports of the KGM tariff, two domains each (2016-07, 2017, 2021, 2022, 2025, 2026-01, 2026-07) | high |
 | avrasya-tuneli | Avrasya Tunnel, one car crossing, daytime tariff, VAT included, from its start month | ATAŞ tariff notices on avrasyatuneli.com (official); 2016-12 from an archived copy of its fee page. Left out: 19,20 (2018-02, press only), 32,10 (2019, never applied), 228 (2026-01, press error) | high |
-| mektup-pulu | PTT domestic letter up to 20 g, basic fee incl. KDV | BTK board decisions (2022, 2024) and PTT tariff PDFs (2025-2026, effective date in the file name), 2019 from two news sites | high |
 | ceyrek-altin | 1 coin, 1.75 g, 22 carat | derived from gram-altin x 1.604 g pure gold | high (market value) |
 | gram-gumus | 1 g, pure silver | World Bank silver price x TCMB rate (same method as gram-altin) | high (market value) |
 | bitcoin | 1 BTC, exchange price | Bitstamp public API daily BTC/USD close (`/api/v2/ohlc/btcusd/?step=86400&limit=1&start=<unix day>`, UTC day) x TCMB USD selling rate of the same day; the dollar entries' days (first business day of January and July, 2013+) and today's dollar date; whole lira from 100 TL. Exchange commission not included. Script-built and reproducible. | high (market value) |
@@ -128,15 +125,9 @@ The `image` field in a product is optional. When present, it shows an icon on th
 | okul-servisi | İstanbul school bus, monthly ceiling fee set by UKOME, shortest band (0-1 km), VAT included, value in force at school start (September), 2015-2026 | İBB tariff PDFs (2018, 2024, 2026, official) and news, two domains each; 2023 left out (1.200 vs 1.300), 2014 single source | medium |
 | mtv | Yearly motor vehicle tax, car 1301-1600 cm³, 7-11 years old, registered by 31.12.2017 (table without value brackets), January amount, 2010-2026 | MTV genel tebliğ text (Resmî Gazete) via alomaliye / Lexpera / TÜRMOB / KPMG, two copies each | high |
 | ehliyet-esinav | Driving licence written e-exam fee per sitting, VAT included, from MEB's yearly MTSK e-sınav guide (2016-2026; 2022 and January 2025 not stated) | MEB guide PDFs (official) | high |
-| kidem-tavani | Severance pay ceiling per year of service (gross), every half-year from 2010 (plus 2015-09) | ÇSGB table kidem-tazminati-yillar-1980-2026.pdf (official) | high |
-| tmo-bugday | Wheat (bread wheat, reference class) purchase price announced by TMO at harvest, per kg (ton price / 1000); 2017, 2018, 2021, 2023-2026 | news, two domains each (2021 one shared text); 2022 left out (6.050 announced, 6.450 applied) | medium |
-| cig-sut | Raw cow's milk recommended sale price set by the National Dairy Council (USK), per litre, 3.6% fat / 3.2% protein, support premium excluded ("üreticinin eline net" since late 2022); 2021-2026, month the price took effect | news, two domains each; 2017-2020 left out (class/period prices, other definition), 2022-05, 2024-09, 2025-08 single source | medium |
-| findik-alim | State purchase price for Levant in-shell hazelnuts, per kg, announced at harvest; 2018, 2020, 2022, 2024-2026 | news, two domains each | medium |
 | anadolu-otoyolu | Anadolu Otoyolu (İstanbul-Ankara) Çamlıca-Akıncı one-way car toll, 2010-2026 (2010-2018 dated by the archived copy: the tariff in force that month) | KGM tariff PDFs (official, archived copies) and two news domains for 2024-08 | high |
 | imei-kayit-harci | IMEI registration fee for a phone brought from abroad | Harçlar Kanunu via news (2012+, incl. mid-year rises) | high |
 | aclik-siniri | Türk-İş hunger line, monthly food spending of a family of four, January | union survey via news (2019+); not official data, title says Türk-İş | medium-high |
-| ankara-ulasim | Ankara EGO bus/metro/Ankaray full fare, one ride (Ankarakart single ride from 2019), month of the UKOME rise, 2014-2026 | news, two domains each; 2010-2013 and 2016 left out (no two independent sources found) | high |
-| izmir-ulasim | Izmir full boarding fare with Izmirim Kart (ESHOT bus, metro, tram; not IZBAN), month of the rise, 2022-2026 | news, two domains each; small monthly PPI steps in 2022-2023 skipped, 2014-2021 and 2024-10 left out (no two independent sources found) | high |
 | yemek-karti | Daily meal-allowance tax exemption (what an employer may give for meals without tax), per day, VAT excluded (GVK 23/8, set yearly by a Gelir Vergisi Genel Tebliği); 2010, 2011, 2012, 2014, 2016, 2018, 2020-2021, 2022-01 and 2022-07 (mid-year rise), 2023-2026. The game uses the VAT-excluded 240 (2025) and 300 (2026), not the 264/330 TL with VAT seen on meal cards | Genel Tebliğ texts via lexpera / alomaliye (official) and, for the other years, muhasebenews table plus multinet / news, two domains each | high |
 
 Dropped on purpose: simit and "computer" (vary too much by place/model to source reliably).
@@ -159,10 +150,10 @@ Source: EPDK "Petrol Piyasası Bayi Satış Fiyatı Bülteni"
   "(Diğer)" rows (differentiated fuels); do not use them.
 - The URL does not encode the date, so the entry title and `note` carry the bulletin date.
 
-## TCMB exchange rates (dolar, euro, sterlin)
+## TCMB exchange rates (dolar, euro)
 
 - File per day: `https://www.tcmb.gov.tr/kurlar/YYYYMM/DDMMYYYY.xml`. The files are ISO-8859-9 encoded.
-- Take `ForexSelling` ("döviz satış") of USD, EUR or GBP (`Unit` is 1 for all three). Weekends and holidays have no file, so the entry uses the
+- Take `ForexSelling` ("döviz satış") of USD or EUR (`Unit` is 1 for both). Weekends and holidays have no file, so the entry uses the
   first business day of January and its real date.
 
 ## ÇSGB minimum wage

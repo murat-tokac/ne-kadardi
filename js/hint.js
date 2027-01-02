@@ -10,7 +10,7 @@ export const HINT_FACTOR = 0.8; // 20% off the score per hint (x0.8, x0.6)
 // dollar), the euro-priced Schengen fee, and amounts tied to the minimum wage or set by law
 // from it (wage, scholarship, pension, hunger line, birth benefit).
 const NO_HINT = new Set([
-  'dolar', 'euro', 'sterlin', 'gram-altin', 'ceyrek-altin', 'schengen-vize',
+  'dolar', 'euro', 'gram-altin', 'ceyrek-altin', 'schengen-vize',
   'asgari-ucret', 'kyk-burs', 'emekli-en-dusuk-aylik', 'aclik-siniri', 'dogum-yardimi',
 ]);
 const HINT_PRODUCTS = [
@@ -55,7 +55,6 @@ const EVERYDAY_LABELS = {
   'big-mac': 'Big Mac',
   'benzin': '1 litre benzin',
   'sigara-marlboro': "Sigara (20'li)",
-  'mektup-pulu': 'Mektup pulu',
   'taksi-acilis': 'Taksi açılış ücreti',
   'istanbul-ulasim': 'Toplu taşıma bileti',
   'sinema-ortalama-bilet': 'Sinema bileti',

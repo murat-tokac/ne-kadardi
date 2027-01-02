@@ -71,8 +71,6 @@ const WAGE_UNIT_TOKENS = [
   ['usd', 'dolar'],
   ['euro', 'euro'],
   ['eur', 'euro'],
-  ['sterlin', 'sterlin'],
-  ['gbp', 'sterlin'],
 ];
 
 // Derives the chart's short unit from COUNT_UNITS (same source the table prints) before falling back to the raw unit.

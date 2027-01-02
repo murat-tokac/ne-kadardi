@@ -2,7 +2,7 @@
   "meta": {
     "currency": "TRY",
     "schema_version": 1,
-    "updated": "2026-10",
+    "updated": "2027-01",
     "policy": "Every verified price must have a source. Unverified values stay null with status 'todo'. See docs/DATA.md."
   },
   "products": [
@@ -2138,32 +2138,17 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-01",
-        "price": 28075.5,
+        "date": "2027-01",
+        "price": 36521.1,
         "status": "verified",
-        "note": "Net asgari ücret, 01.01.2026-31.12.2026",
+        "note": "Net asgari ücret. 22.12.2026'da açıklandı, 01.01.2027'den itibaren geçerli.",
         "source": {
-          "title": "ÇSGB Asgari Ücretin Net Hesabı ve İşverene Maliyeti 2026",
-          "url": "https://www.csgb.gov.tr/Media/gm2fekds/asgari-%C3%BCcret-2026.pdf",
-          "accessed": "2026-10-03",
+          "title": "ÇSGB, 2027 Yılında Geçerli Olacak Yeni Asgari Ücret 36 Bin 521 Lira Olarak Belirlendi",
+          "url": "https://www.csgb.gov.tr/haberler/2027-yilinda-gecerli-olacak-yeni-asgari-ucret-36-bin-521-lira-olarak-belirlendi/",
+          "accessed": "2026-12-23",
           "kind": "official"
         }
       },
-      "upcoming": [
-        {
-          "date": "2027-01",
-          "effective_from": "2027-01-01",
-          "price": 36521.1,
-          "status": "verified",
-          "note": "Net asgari ücret. 22.12.2026'da açıklandı, 01.01.2027'den itibaren geçerli.",
-          "source": {
-            "title": "ÇSGB, 2027 Yılında Geçerli Olacak Yeni Asgari Ücret 36 Bin 521 Lira Olarak Belirlendi",
-            "url": "https://www.csgb.gov.tr/haberler/2027-yilinda-gecerli-olacak-yeni-asgari-ucret-36-bin-521-lira-olarak-belirlendi/",
-            "accessed": "2026-12-23",
-            "kind": "official"
-          }
-        }
-      ],
       "prices": [
         {
           "date": "2010-01",
@@ -2462,6 +2447,18 @@
             "title": "ÇSGB Asgari Ücretin Net Hesabı ve İşverene Maliyeti 2026",
             "url": "https://www.csgb.gov.tr/Media/gm2fekds/asgari-%C3%BCcret-2026.pdf",
             "accessed": "2026-10-03",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2027-01",
+          "price": 36521.1,
+          "status": "verified",
+          "note": "Net asgari ücret. 22.12.2026'da açıklandı, 01.01.2027'den itibaren geçerli.",
+          "source": {
+            "title": "ÇSGB, 2027 Yılında Geçerli Olacak Yeni Asgari Ücret 36 Bin 521 Lira Olarak Belirlendi",
+            "url": "https://www.csgb.gov.tr/haberler/2027-yilinda-gecerli-olacak-yeni-asgari-ucret-36-bin-521-lira-olarak-belirlendi/",
+            "accessed": "2026-12-23",
             "kind": "official"
           }
         }
@@ -2802,14 +2799,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-01",
-        "price": 1,
+        "date": "2027-01",
+        "price": 1.3,
         "status": "verified",
-        "note": "2026 için taban ücret adet başına vergiler dahil 1 TL (Bakanlık kararı, 1 Ocak 2026'dan itibaren). Dört haber sitesi aynı bilgiyi veriyor; ikinci kaynak: https://www.milliyet.com.tr/galeri/plastik-poset-fiyati-2026-yeni-yilda-zamli-plastik-poset-fiyatlari-ne-kadar-oldu-7512001 . Bakanlığın duyuru PDF'i: https://webdosya.csb.gov.tr/v2/cygm/2025/12/posetusulesas20251223-20251228005347.pdf (taranmış görüntü, metni makineyle okunamadı).",
+        "note": "1 Ocak 2027'den itibaren 1 lira 30 kuruş (Bakanlıktaki Plastik Poşet Komisyonu kararı, 17.12.2026). Doğrulama: Bursada Bugün https://www.bursadabugun.com/haber/plastik-poset-ne-kadar-oldu-2027-ucreti-ve-ucretsiz-verilen-posetler-1972074.html",
         "source": {
-          "title": "Bengü Türk: Plastik poşet fiyatı 2026'dan itibaren 1 liraya yükseliyor",
-          "url": "https://www.benguturk.com/ekonomi/plastik-poset-fiyati-2026dan-itibaren-1-liraya-yukseliyor-253414h",
-          "accessed": "2026-10-04",
+          "title": "Mynet Finans: Plastik poşetlerin fiyatı belli oldu, 1 Ocak 2027'den itibaren",
+          "url": "https://finans.mynet.com/haber/detay/ekonomi/plastik-posetlerin-fiyati-belli-oldu-1-ocak-2027-den-itibaren-gecerli-olacak/586855/",
+          "accessed": "2027-01-02",
           "kind": "news"
         }
       },
@@ -2824,6 +2821,18 @@
             "url": "https://webdosya.csb.gov.tr/db/antalya/icerikler/s-f-rat-kegtsunum-20190207141044.pdf",
             "accessed": "2026-10-04",
             "kind": "official"
+          }
+        },
+        {
+          "date": "2026-01",
+          "price": 1,
+          "status": "verified",
+          "note": "2026 için taban ücret adet başına vergiler dahil 1 TL (Bakanlık kararı, 1 Ocak 2026'dan itibaren). Dört haber sitesi aynı bilgiyi veriyor; ikinci kaynak: https://www.milliyet.com.tr/galeri/plastik-poset-fiyati-2026-yeni-yilda-zamli-plastik-poset-fiyatlari-ne-kadar-oldu-7512001 . Bakanlığın duyuru PDF'i: https://webdosya.csb.gov.tr/v2/cygm/2025/12/posetusulesas20251223-20251228005347.pdf (taranmış görüntü, metni makineyle okunamadı).",
+          "source": {
+            "title": "Bengü Türk: Plastik poşet fiyatı 2026'dan itibaren 1 liraya yükseliyor",
+            "url": "https://www.benguturk.com/ekonomi/plastik-poset-fiyati-2026dan-itibaren-1-liraya-yukseliyor-253414h",
+            "accessed": "2026-10-04",
+            "kind": "news"
           }
         }
       ]
@@ -3523,17 +3532,29 @@
             "accessed": "2026-10-04",
             "kind": "news"
           }
+        },
+        {
+          "date": "2026-01",
+          "price": 59,
+          "status": "verified",
+          "note": "01.01.2026'da 47 TL'den 59 TL'ye çıktı (iki yönde alınır, %25,49). 01.07.2026 tarifesinde 15 Temmuz ve FSM köprüleri değişmedi. Doğrulama: CNBC-e (31.12.2025) https://www.cnbce.com/haberler/kopru-ve-otoyollara-zam-1-ocak-2026dan-itibaren-gecerli-iste-yeni-tarifeler-g22199 · Yeni Şafak https://www.yenisafak.com/fatih-sultan-mehmet-fsm-koprusu-gecis-ucreti-ne-kadar-h-4781407 · Hisse.net (01.07.2026) https://www.hisse.net/haber/kopru-gecis-ucretlerine-zam-hangi-kopru-ne-kadar-artti-83011.",
+          "source": {
+            "title": "NTV, Köprü ve otoyol geçiş ücretleri belli oldu, 1 Ocak 2026'dan itibaren geçerli",
+            "url": "https://www.ntv.com.tr/turkiye/galeri-kopru-ve-otoyol-gecis-ucretleri-belli-oldu-1-ocak-2026dan-itibaren-gecerli-1705447",
+            "accessed": "2026-10-04",
+            "kind": "news"
+          }
         }
       ],
       "current": {
-        "date": "2026-01",
-        "price": 59,
+        "date": "2027-01",
+        "price": 75,
         "status": "verified",
-        "note": "01.01.2026'da 47 TL'den 59 TL'ye çıktı (iki yönde alınır, %25,49). 01.07.2026 tarifesinde 15 Temmuz ve FSM köprüleri değişmedi. Doğrulama: CNBC-e (31.12.2025) https://www.cnbce.com/haberler/kopru-ve-otoyollara-zam-1-ocak-2026dan-itibaren-gecerli-iste-yeni-tarifeler-g22199 · Yeni Şafak https://www.yenisafak.com/fatih-sultan-mehmet-fsm-koprusu-gecis-ucreti-ne-kadar-h-4781407 · Hisse.net (01.07.2026) https://www.hisse.net/haber/kopru-gecis-ucretlerine-zam-hangi-kopru-ne-kadar-artti-83011.",
+        "note": "15 Temmuz Şehitler ve FSM köprüleri, 1. sınıf otomobil; 1 Ocak 2027'de 59 TL'den 75 TL'ye çıktı (iki yönde alınır). Doğrulama: Cumhuriyet https://www.cumhuriyet.com.tr/siyaset/otoyol-ve-kopru-gecis-ucretlerine-yeni-yil-zammi-yeni-tarife-belli-oldu-2569716",
         "source": {
-          "title": "NTV, Köprü ve otoyol geçiş ücretleri belli oldu, 1 Ocak 2026'dan itibaren geçerli",
-          "url": "https://www.ntv.com.tr/turkiye/galeri-kopru-ve-otoyol-gecis-ucretleri-belli-oldu-1-ocak-2026dan-itibaren-gecerli-1705447",
-          "accessed": "2026-10-04",
+          "title": "KARAR: Köprü ve otoyollara yeni yıl zammı, 2027 yılı geçiş ücretleri",
+          "url": "https://www.karar.com/ekonomi-haberleri/kopru-ve-otoyollara-yeni-yil-zammi-iste-2027-yili-gecis-ucretleri-2093955",
+          "accessed": "2027-01-02",
           "kind": "news"
         }
       }
@@ -3973,452 +3994,6 @@
         {
           "date": "2026-12-09",
           "price": 55.4861,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 09.12.2026",
-            "url": "https://www.tcmb.gov.tr/kurlar/202612/09122026.xml",
-            "accessed": "2026-12-10",
-            "kind": "official"
-          }
-        }
-      ]
-    },
-    {
-      "id": "sterlin",
-      "name": "İngiliz sterlini",
-      "unit": "1 sterlin (Merkez Bankası satış kuru)",
-      "region": null,
-      "source_hint": "TCMB Gösterge Niteliğindeki Döviz Kurları; dolar ve euro ile aynı tarihler.",
-      "image": {
-        "src": "img/sterlin.svg",
-        "alt": "Sterlin banknotu",
-        "credit": "Original illustration, CC0"
-      },
-      "current": {
-        "date": "2026-12-17",
-        "price": 65.6642,
-        "status": "verified",
-        "note": "TCMB döviz satış, o günkü gösterge kuru",
-        "source": {
-          "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 17.12.2026",
-          "url": "https://www.tcmb.gov.tr/kurlar/202612/17122026.xml",
-          "accessed": "2026-12-18",
-          "kind": "official"
-        }
-      },
-      "prices": [
-        {
-          "date": "2010-01-04",
-          "price": 2.4063,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 04.01.2010",
-            "url": "https://www.tcmb.gov.tr/kurlar/201001/04012010.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2010-07-01",
-          "price": 2.3669,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 01.07.2010",
-            "url": "https://www.tcmb.gov.tr/kurlar/201007/01072010.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2011-01-03",
-          "price": 2.4081,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 03.01.2011",
-            "url": "https://www.tcmb.gov.tr/kurlar/201101/03012011.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2011-07-01",
-          "price": 2.5884,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 01.07.2011",
-            "url": "https://www.tcmb.gov.tr/kurlar/201107/01072011.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2012-01-02",
-          "price": 2.9243,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 02.01.2012",
-            "url": "https://www.tcmb.gov.tr/kurlar/201201/02012012.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2012-07-02",
-          "price": 2.8335,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 02.07.2012",
-            "url": "https://www.tcmb.gov.tr/kurlar/201207/02072012.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2013-01-02",
-          "price": 2.9017,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 02.01.2013",
-            "url": "https://www.tcmb.gov.tr/kurlar/201301/02012013.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2013-07-01",
-          "price": 2.9381,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 01.07.2013",
-            "url": "https://www.tcmb.gov.tr/kurlar/201307/01072013.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2014-01-02",
-          "price": 3.6028,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 02.01.2014",
-            "url": "https://www.tcmb.gov.tr/kurlar/201401/02012014.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2014-07-01",
-          "price": 3.6435,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 01.07.2014",
-            "url": "https://www.tcmb.gov.tr/kurlar/201407/01072014.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2015-01-02",
-          "price": 3.642,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 02.01.2015",
-            "url": "https://www.tcmb.gov.tr/kurlar/201501/02012015.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2015-07-01",
-          "price": 4.2084,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 01.07.2015",
-            "url": "https://www.tcmb.gov.tr/kurlar/201507/01072015.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2016-01-04",
-          "price": 4.361,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 04.01.2016",
-            "url": "https://www.tcmb.gov.tr/kurlar/201601/04012016.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2016-07-01",
-          "price": 3.8489,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 01.07.2016",
-            "url": "https://www.tcmb.gov.tr/kurlar/201607/01072016.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2017-01-02",
-          "price": 4.3715,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 02.01.2017",
-            "url": "https://www.tcmb.gov.tr/kurlar/201701/02012017.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2017-07-03",
-          "price": 4.5974,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 03.07.2017",
-            "url": "https://www.tcmb.gov.tr/kurlar/201707/03072017.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2018-01-02",
-          "price": 5.1175,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 02.01.2018",
-            "url": "https://www.tcmb.gov.tr/kurlar/201801/02012018.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2018-07-02",
-          "price": 6.1042,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 02.07.2018",
-            "url": "https://www.tcmb.gov.tr/kurlar/201807/02072018.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2019-01-02",
-          "price": 6.7996,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 02.01.2019",
-            "url": "https://www.tcmb.gov.tr/kurlar/201901/02012019.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2019-07-01",
-          "price": 7.2095,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 01.07.2019",
-            "url": "https://www.tcmb.gov.tr/kurlar/201907/01072019.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2020-01-02",
-          "price": 7.8873,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 02.01.2020",
-            "url": "https://www.tcmb.gov.tr/kurlar/202001/02012020.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2020-07-01",
-          "price": 8.5085,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 01.07.2020",
-            "url": "https://www.tcmb.gov.tr/kurlar/202007/01072020.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2021-01-04",
-          "price": 10.1069,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 04.01.2021",
-            "url": "https://www.tcmb.gov.tr/kurlar/202101/04012021.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2021-07-01",
-          "price": 12.0155,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 01.07.2021",
-            "url": "https://www.tcmb.gov.tr/kurlar/202107/01072021.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2022-01-03",
-          "price": 18.1999,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 03.01.2022",
-            "url": "https://www.tcmb.gov.tr/kurlar/202201/03012022.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2022-07-01",
-          "price": 20.2682,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 01.07.2022",
-            "url": "https://www.tcmb.gov.tr/kurlar/202207/01072022.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2023-01-02",
-          "price": 22.6283,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 02.01.2023",
-            "url": "https://www.tcmb.gov.tr/kurlar/202301/02012023.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2023-07-03",
-          "price": 33.1074,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 03.07.2023",
-            "url": "https://www.tcmb.gov.tr/kurlar/202307/03072023.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2024-01-02",
-          "price": 37.8539,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 02.01.2024",
-            "url": "https://www.tcmb.gov.tr/kurlar/202401/02012024.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2024-07-01",
-          "price": 41.4886,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 01.07.2024",
-            "url": "https://www.tcmb.gov.tr/kurlar/202407/01072024.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2025-01-02",
-          "price": 44.1805,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 02.01.2025",
-            "url": "https://www.tcmb.gov.tr/kurlar/202501/02012025.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2025-07-01",
-          "price": 54.9371,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 01.07.2025",
-            "url": "https://www.tcmb.gov.tr/kurlar/202507/01072025.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2026-01-02",
-          "price": 57.8988,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 02.01.2026",
-            "url": "https://www.tcmb.gov.tr/kurlar/202601/02012026.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2026-07-01",
-          "price": 61.9245,
-          "status": "verified",
-          "note": "TCMB döviz satış, o günkü gösterge kuru",
-          "source": {
-            "title": "TCMB Gösterge Niteliğindeki Döviz Kurları, 01.07.2026",
-            "url": "https://www.tcmb.gov.tr/kurlar/202607/01072026.xml",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2026-12-09",
-          "price": 66.6203,
           "status": "verified",
           "note": "TCMB döviz satış, o günkü gösterge kuru",
           "source": {
@@ -7814,15 +7389,15 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-01",
-        "price": 13410.4,
+        "date": "2027-01",
+        "price": 17142.5,
         "status": "verified",
-        "note": "3 yıldan uzun süreli (10 yıllık) pasaport harcı, defter bedeli hariç. Doğrulama: enuygun.com https://www.enuygun.com/bilgi/pasaport-ucretleri/ · flypgs.com https://www.flypgs.com/seyahat-sozlugu/pasaport-ucretleri · gazetebirlik.com https://www.gazetebirlik.com/gundem/pasaport-yenileme-ucretleri-artti-mi-ne-kadar-oldu-2026/939387.",
+        "note": "Harçlar Kanunu (6) sayılı tarife, umuma mahsus pasaport, \"3 yıldan fazla süreli olanlar 17.142,50\". Defter bedeli hariç. 1 Ocak 2027'den itibaren geçerli.",
         "source": {
-          "title": "kadimhukuk.com.tr",
-          "url": "https://kadimhukuk.com.tr/?p=35030",
-          "accessed": "2026-10-08",
-          "kind": "news"
+          "title": "Resmî Gazete 31 Aralık 2026 (5. Mükerrer), Harçlar Kanunu Genel Tebliği (Seri No: 100)",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf",
+          "accessed": "2027-01-02",
+          "kind": "official"
         }
       },
       "prices": [
@@ -7957,6 +7532,18 @@
             "accessed": "2026-10-08",
             "kind": "news"
           }
+        },
+        {
+          "date": "2027-01",
+          "price": 17142.5,
+          "status": "verified",
+          "note": "Harçlar Kanunu (6) sayılı tarife, umuma mahsus pasaport, \"3 yıldan fazla süreli olanlar 17.142,50\". Defter bedeli hariç. 1 Ocak 2027'den itibaren geçerli.",
+          "source": {
+            "title": "Resmî Gazete 31 Aralık 2026 (5. Mükerrer), Harçlar Kanunu Genel Tebliği (Seri No: 100)",
+            "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf",
+            "accessed": "2027-01-02",
+            "kind": "official"
+          }
         }
       ]
     },
@@ -7972,15 +7559,15 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-01",
-        "price": 6754,
+        "date": "2027-01",
+        "price": 8634.4,
         "status": "verified",
-        "note": "B sınıfı sürücü belgesi harcı, o yıl Ocak ayından itibaren geçerli. Doğrulama: finansopia.com https://www.finansopia.com/genel/gundem/2026-yili-zamli-ehliyet-ve-pasaport-ucretleri/ · eleman.net https://www.eleman.net/is-rehberi/maaslar-ve-ucretler/ehliyet-fiyatlari-h18228. Haberler tutarı tam liraya yuvarlıyor; kuruş hanesi gösterilmedi.",
+        "note": "Harçlar Kanunu (9) sayılı tarife, \"B sınıfı sürücü belgesinden 8.634,40\". Kart bedeli hariç. 1 Ocak 2027'den itibaren geçerli.",
         "source": {
-          "title": "hukukihaber.net",
-          "url": "https://www.hukukihaber.net/2026-yili-ehliyet-pasaport-ve-yurt-disi-cikis-harci-bedelleri",
-          "accessed": "2026-10-08",
-          "kind": "news"
+          "title": "Resmî Gazete 31 Aralık 2026 (5. Mükerrer), Harçlar Kanunu Genel Tebliği (Seri No: 100)",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf",
+          "accessed": "2027-01-02",
+          "kind": "official"
         }
       },
       "prices": [
@@ -8078,6 +7665,18 @@
             "url": "https://www.hukukihaber.net/2026-yili-ehliyet-pasaport-ve-yurt-disi-cikis-harci-bedelleri",
             "accessed": "2026-10-08",
             "kind": "news"
+          }
+        },
+        {
+          "date": "2027-01",
+          "price": 8634.4,
+          "status": "verified",
+          "note": "Harçlar Kanunu (9) sayılı tarife, \"B sınıfı sürücü belgesinden 8.634,40\". Kart bedeli hariç. 1 Ocak 2027'den itibaren geçerli.",
+          "source": {
+            "title": "Resmî Gazete 31 Aralık 2026 (5. Mükerrer), Harçlar Kanunu Genel Tebliği (Seri No: 100)",
+            "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf",
+            "accessed": "2027-01-02",
+            "kind": "official"
           }
         }
       ]
@@ -8618,15 +8217,15 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-01",
-        "price": 54258,
+        "date": "2027-01",
+        "price": 69358,
         "status": "verified",
-        "note": "Yolcu beraberinde getirilen cep telefonu için IMEI kayıt harcı. 45614.2*1.1895=54258; kesin oran %18,95. 57.241 (%25,49) on tahmin, yenisafak/benguturk eski haber Doğrulama: gazeteoksijen.com https://gazeteoksijen.com/ekonomi/cep-telefonu-imei-kayit-harcina-dev-zam-kapida-290992.",
+        "note": "Harçlar Kanunu (8) sayılı tarife VIII. bölüm, yolcu beraberinde getirilen telefon kullanım izin harcı: 69.358,00. 1 Ocak 2027'den itibaren geçerli.",
         "source": {
-          "title": "eleman.net",
-          "url": "https://www.eleman.net/is-rehberi/maaslar-ve-ucretler/imei-kayit-ucreti-2026-ne-kadar-oldu-h18090",
-          "accessed": "2026-10-08",
-          "kind": "news"
+          "title": "Resmî Gazete 31 Aralık 2026 (5. Mükerrer), Harçlar Kanunu Genel Tebliği (Seri No: 100)",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf",
+          "accessed": "2027-01-02",
+          "kind": "official"
         }
       },
       "prices": [
@@ -8832,6 +8431,18 @@
             "url": "https://www.eleman.net/is-rehberi/maaslar-ve-ucretler/imei-kayit-ucreti-2026-ne-kadar-oldu-h18090",
             "accessed": "2026-10-08",
             "kind": "news"
+          }
+        },
+        {
+          "date": "2027-01",
+          "price": 69358,
+          "status": "verified",
+          "note": "Harçlar Kanunu (8) sayılı tarife VIII. bölüm, yolcu beraberinde getirilen telefon kullanım izin harcı: 69.358,00. 1 Ocak 2027'den itibaren geçerli.",
+          "source": {
+            "title": "Resmî Gazete 31 Aralık 2026 (5. Mükerrer), Harçlar Kanunu Genel Tebliği (Seri No: 100)",
+            "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf",
+            "accessed": "2027-01-02",
+            "kind": "official"
           }
         }
       ]
@@ -9470,14 +9081,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-01",
-        "price": 3288.84,
+        "date": "2027-01",
+        "price": 4202.4,
         "status": "verified",
-        "note": "TÜVTÜRK araç muayene ücreti, otomobil/minibüs/kamyonet grubu, KDV dahil, egzoz gazı emisyon ölçüm bedeli hariç. Ücret her yıl 1 Ocak'ta yeniden değerleme oranıyla artar; 2023 ortasında KDV %18'den %20'ye çıktı. 2010-2016 değerleri yıllık seri tablolarından (üç yayıncı aynı değerleri veriyor). Doğrulama: tamindir.com https://www.tamindir.com/haber/2026-tuvturk-arac-muayene-ucretleri_102181/.",
+        "note": "TÜVTÜRK araç muayene ücreti, otomobil/minibüs/kamyonet grubu, KDV dahil, egzoz gazı emisyon ölçümü hariç. Doğrulama: ShiftDelete https://shiftdelete.net/arac-muayene-ucreti-2027-belli-oldu",
         "source": {
-          "title": "hdisigorta.com.tr",
-          "url": "https://www.hdisigorta.com.tr/blog/arac/tuvturk-arac-muayenesi-ile-ilgili-tum-merak-edilenler",
-          "accessed": "2026-10-14",
+          "title": "Tamindir: TÜVTÜRK 2027 araç muayene ücretleri",
+          "url": "https://www.tamindir.com/haber/tuvturk-2027-arac-muayene-ucretleri_113786/",
+          "accessed": "2027-01-02",
           "kind": "news"
         }
       },
@@ -9685,6 +9296,18 @@
             "accessed": "2026-10-14",
             "kind": "news"
           }
+        },
+        {
+          "date": "2027-01",
+          "price": 4202.4,
+          "status": "verified",
+          "note": "TÜVTÜRK araç muayene ücreti, otomobil/minibüs/kamyonet grubu, KDV dahil, egzoz gazı emisyon ölçümü hariç. Doğrulama: ShiftDelete https://shiftdelete.net/arac-muayene-ucreti-2027-belli-oldu",
+          "source": {
+            "title": "Tamindir: TÜVTÜRK 2027 araç muayene ücretleri",
+            "url": "https://www.tamindir.com/haber/tuvturk-2027-arac-muayene-ucretleri_113786/",
+            "accessed": "2027-01-02",
+            "kind": "news"
+          }
         }
       ]
     },
@@ -9822,14 +9445,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026",
-        "price": 1202,
+        "date": "2027",
+        "price": 1537,
         "status": "verified",
-        "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır '7 – Aile cüzdanları'; bedel o yılın 1 Ocağından geçerli. Resmî Gazete metninin alomaliye.com yansısında okundu.",
+        "note": "Değerli Kâğıtlar tablosu, satır \"7 - Aile cüzdanları 1537,00\"; 1 Ocak 2027'den itibaren geçerli.",
         "source": {
-          "title": "Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 97) Değerli Kağıtlar",
-          "url": "https://www.hukukihaber.net/muhasebat-genel-mudurlugu-genel-tebligi-sira-no-97-degerli-kagitlar",
-          "accessed": "2026-10-16",
+          "title": "Resmî Gazete 31 Aralık 2026 (5. Mükerrer), Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 103) Değerli Kâğıtlar",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-8.pdf",
+          "accessed": "2027-01-02",
           "kind": "official"
         }
       },
@@ -9951,6 +9574,18 @@
             "title": "Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 97) Değerli Kağıtlar",
             "url": "https://www.hukukihaber.net/muhasebat-genel-mudurlugu-genel-tebligi-sira-no-97-degerli-kagitlar",
             "accessed": "2026-10-16",
+            "kind": "official"
+          }
+        },
+        {
+          "date": "2027",
+          "price": 1537,
+          "status": "verified",
+          "note": "Değerli Kâğıtlar tablosu, satır \"7 - Aile cüzdanları 1537,00\"; 1 Ocak 2027'den itibaren geçerli.",
+          "source": {
+            "title": "Resmî Gazete 31 Aralık 2026 (5. Mükerrer), Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 103) Değerli Kâğıtlar",
+            "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-8.pdf",
+            "accessed": "2027-01-02",
             "kind": "official"
           }
         }
@@ -10187,298 +9822,6 @@
       ]
     },
     {
-      "id": "surucu-belgesi-bedeli",
-      "name": "Ehliyet kartı ücreti",
-      "unit": "1 kart (harç ayrı)",
-      "region": null,
-      "source_hint": "Değerli Kâğıtlar Genel Tebliği, satır \"9 – Sürücü belgeleri\"",
-      "image": {
-        "src": "img/surucu-belgesi.svg",
-        "alt": "Sürücü belgesi",
-        "credit": "Original illustration, CC0"
-      },
-      "current": {
-        "date": "2026",
-        "price": 1690,
-        "status": "verified",
-        "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"9 – Sürücü belgeleri\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-        "source": {
-          "title": "Değerli Kâğıtlar Tebliği, Sürücü belgeleri 2026",
-          "url": "https://www.hukukihaber.net/muhasebat-genel-mudurlugu-genel-tebligi-sira-no-97-degerli-kagitlar",
-          "accessed": "2026-10-16",
-          "kind": "official"
-        }
-      },
-      "prices": [
-        {
-          "date": "2016",
-          "price": 108.5,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"9 – Sürücü belgeleri\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Sürücü belgeleri 2016",
-            "url": "https://www.alomaliye.com/2015/12/25/muhasebat-genel-mudurlugu-genel-tebligi-sira-no-50-degerli-kagitlar-2016-yili/amp/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2017",
-          "price": 117,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"9 – Sürücü belgeleri\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Sürücü belgeleri 2017",
-            "url": "https://alomaliye.com/2016/12/21/2017-yili-degerli-kagitlar/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2018",
-          "price": 134,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"9 – Sürücü belgeleri\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Sürücü belgeleri 2018",
-            "url": "https://www.alomaliye.com/2017/12/30/2018-yili-degerli-kagitlar/amp/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2019",
-          "price": 166,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"9 – Sürücü belgeleri\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Sürücü belgeleri 2019",
-            "url": "https://alomaliye.com/2018/12/31/2019-degerli-kagitlar-tebligi-60/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2020",
-          "price": 200,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"9 – Sürücü belgeleri\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Sürücü belgeleri 2020",
-            "url": "https://alomaliye.com/2019/12/31/2020-degerli-kagitlar/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2022",
-          "price": 280,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"9 – Sürücü belgeleri\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Sürücü belgeleri 2022",
-            "url": "https://www.alomaliye.com/2021/12/21/2022-degerli-kagitlar-muhasebat-tebligi-sira-no-70/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2023",
-          "price": 624,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"9 – Sürücü belgeleri\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Sürücü belgeleri 2023",
-            "url": "https://www.alomaliye.com/2022/12/30/muhasebat-genel-mudurlugu-genel-tebligi-sira-no-79/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2024",
-          "price": 990,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"9 – Sürücü belgeleri\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Sürücü belgeleri 2024",
-            "url": "https://orgtr.org/muhasebat-genel-mudurlugu-genel-tebligi-sira-no-86-2024-yili-degerli-kagit-bedelleri/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2025",
-          "price": 1420,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"9 – Sürücü belgeleri\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Sürücü belgeleri 2025",
-            "url": "https://www.alomaliye.com/2024/12/31/muhasebat-genel-mudurlugu-genel-tebligi-sira-no-92-degerli-kagitlar-2025-yili/amp/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2026",
-          "price": 1690,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"9 – Sürücü belgeleri\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Sürücü belgeleri 2026",
-            "url": "https://www.hukukihaber.net/muhasebat-genel-mudurlugu-genel-tebligi-sira-no-97-degerli-kagitlar",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        }
-      ]
-    },
-    {
-      "id": "arac-tescil-belgesi",
-      "name": "Araç ruhsatı kartı ücreti",
-      "unit": "1 ruhsat kartı (harç ayrı)",
-      "region": null,
-      "source_hint": "Değerli Kâğıtlar Genel Tebliği, satır \"12 – Motorlu araç tescil belgesi\"",
-      "image": {
-        "src": "img/arac-tescil.svg",
-        "alt": "Araç ruhsatı",
-        "credit": "Original illustration, CC0"
-      },
-      "current": {
-        "date": "2026",
-        "price": 1511,
-        "status": "verified",
-        "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"12 – Motorlu araç tescil belgesi\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-        "source": {
-          "title": "Değerli Kâğıtlar Tebliği, Motorlu araç tescil belgesi 2026",
-          "url": "https://www.hukukihaber.net/muhasebat-genel-mudurlugu-genel-tebligi-sira-no-97-degerli-kagitlar",
-          "accessed": "2026-10-16",
-          "kind": "official"
-        }
-      },
-      "prices": [
-        {
-          "date": "2016",
-          "price": 81.5,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"12 – Motorlu araç tescil belgesi\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Motorlu araç tescil belgesi 2016",
-            "url": "https://www.alomaliye.com/2015/12/25/muhasebat-genel-mudurlugu-genel-tebligi-sira-no-50-degerli-kagitlar-2016-yili/amp/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2017",
-          "price": 88,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"12 – Motorlu araç tescil belgesi\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Motorlu araç tescil belgesi 2017",
-            "url": "https://alomaliye.com/2016/12/21/2017-yili-degerli-kagitlar/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2018",
-          "price": 120,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"12 – Motorlu araç tescil belgesi\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Motorlu araç tescil belgesi 2018",
-            "url": "https://www.alomaliye.com/2017/12/30/2018-yili-degerli-kagitlar/amp/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2019",
-          "price": 148.5,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"12 – Motorlu araç tescil belgesi\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Motorlu araç tescil belgesi 2019",
-            "url": "https://alomaliye.com/2018/12/31/2019-degerli-kagitlar-tebligi-60/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2020",
-          "price": 180,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"12 – Motorlu araç tescil belgesi\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Motorlu araç tescil belgesi 2020",
-            "url": "https://alomaliye.com/2019/12/31/2020-degerli-kagitlar/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2022",
-          "price": 250,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"12 – Motorlu araç tescil belgesi\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Motorlu araç tescil belgesi 2022",
-            "url": "https://www.alomaliye.com/2021/12/21/2022-degerli-kagitlar-muhasebat-tebligi-sira-no-70/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2023",
-          "price": 557,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"12 – Motorlu araç tescil belgesi\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Motorlu araç tescil belgesi 2023",
-            "url": "https://www.alomaliye.com/2022/12/30/muhasebat-genel-mudurlugu-genel-tebligi-sira-no-79/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2024",
-          "price": 885,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"12 – Motorlu araç tescil belgesi\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Motorlu araç tescil belgesi 2024",
-            "url": "https://orgtr.org/muhasebat-genel-mudurlugu-genel-tebligi-sira-no-86-2024-yili-degerli-kagit-bedelleri/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2025",
-          "price": 1270,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"12 – Motorlu araç tescil belgesi\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Motorlu araç tescil belgesi 2025",
-            "url": "https://www.alomaliye.com/2024/12/31/muhasebat-genel-mudurlugu-genel-tebligi-sira-no-92-degerli-kagitlar-2025-yili/amp/",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2026",
-          "price": 1511,
-          "status": "verified",
-          "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır \"12 – Motorlu araç tescil belgesi\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
-          "source": {
-            "title": "Değerli Kâğıtlar Tebliği, Motorlu araç tescil belgesi 2026",
-            "url": "https://www.hukukihaber.net/muhasebat-genel-mudurlugu-genel-tebligi-sira-no-97-degerli-kagitlar",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        }
-      ]
-    },
-    {
       "id": "kimlik-karti",
       "name": "Kimlik kartı ücreti",
       "unit": "1 kart (yenilerken ya da doğumda verilen kart)",
@@ -10490,14 +9833,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026",
-        "price": 220,
+        "date": "2027",
+        "price": 281,
         "status": "verified",
-        "note": "Muhasebat Genel Müdürlüğü Değerli Kâğıtlar Genel Tebliği, satır 6 b) \"Değiştirme nedeniyle düzenlenen Türkiye Cumhuriyeti kimlik kartı\"; bedel o yılın 1 Ocağından geçerli (2024'te tebliğdeki uygulanan bedel). Resmî Gazete tebliğ metninin web yansısında okundu.",
+        "note": "Değerli Kâğıtlar tablosu, satır 6 b) \"Değiştirme nedeniyle düzenlenen Türkiye Cumhuriyeti kimlik kartı 281,00\"; 1 Ocak 2027'den itibaren geçerli.",
         "source": {
-          "title": "Değerli Kâğıtlar Tebliği, kimlik kartı (değiştirme) 2026",
-          "url": "https://www.hukukihaber.net/muhasebat-genel-mudurlugu-genel-tebligi-sira-no-97-degerli-kagitlar",
-          "accessed": "2026-10-16",
+          "title": "Resmî Gazete 31 Aralık 2026 (5. Mükerrer), Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 103) Değerli Kâğıtlar",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-8.pdf",
+          "accessed": "2027-01-02",
           "kind": "official"
         }
       },
@@ -10609,150 +9952,16 @@
             "accessed": "2026-10-16",
             "kind": "official"
           }
-        }
-      ]
-    },
-    {
-      "id": "noter-asgari-ucret",
-      "name": "Noterde en az ücret",
-      "unit": "1 noter işlemi, alınabilecek en az ücret",
-      "region": null,
-      "source_hint": "Türkiye Noterler Birliği Noterlik Ücret Tarifesi, Madde 1 (yıllık, Resmî Gazete ilanı)",
-      "image": {
-        "src": "img/noter.svg",
-        "alt": "Noter onaylı belge",
-        "credit": "Original illustration, CC0"
-      },
-      "current": {
-        "date": "2026",
-        "price": 58.82,
-        "status": "verified",
-        "note": "Noterlik Ücret Tarifesi Madde 1: harcın %30'u olarak hesaplanan noter ücreti, bir noterlik işleminde bu tutardan az olamaz. Tarife yılı esas alındı (tarife her yıl farklı bir ayda yayımlanır). Tarife metni Resmî Gazete'de (2023'ten sonra Adalet Bakanlığı HİGM kopyasında) okundu.",
-        "source": {
-          "title": "Resmî Gazete 30.12.2025 - 2026 Yılı Noterlik Ücret Tarifesi (HİGM copy)",
-          "url": "https://higm.adalet.gov.tr/Resimler/SayfaDokuman/202512301701273242026%20YILI%20NOTERL%C4%B0K%20%C3%9CCRET%20TAR%C4%B0FES%C4%B0.pdf",
-          "accessed": "2026-10-16",
-          "kind": "official"
-        }
-      },
-      "prices": [
-        {
-          "date": "2013",
-          "price": 2.5,
-          "status": "verified",
-          "note": "Noterlik Ücret Tarifesi Madde 1: harcın %30'u olarak hesaplanan noter ücreti, bir noterlik işleminde bu tutardan az olamaz. Tarife yılı esas alındı (tarife her yıl farklı bir ayda yayımlanır). Tarife metni Resmî Gazete'de (2023'ten sonra Adalet Bakanlığı HİGM kopyasında) okundu.",
-          "source": {
-            "title": "Resmî Gazete 25.02.2013 - 2013 Yılı Noterlik Ücret Tarifesi",
-            "url": "https://resmigazete.gov.tr/ilanlar/eskiilanlar/2013/02/20130225-4.htm",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
         },
         {
-          "date": "2015",
-          "price": 2.97,
+          "date": "2027",
+          "price": 281,
           "status": "verified",
-          "note": "Noterlik Ücret Tarifesi Madde 1: harcın %30'u olarak hesaplanan noter ücreti, bir noterlik işleminde bu tutardan az olamaz. Tarife yılı esas alındı (tarife her yıl farklı bir ayda yayımlanır). Tarife metni Resmî Gazete'de (2023'ten sonra Adalet Bakanlığı HİGM kopyasında) okundu.",
+          "note": "Değerli Kâğıtlar tablosu, satır 6 b) \"Değiştirme nedeniyle düzenlenen Türkiye Cumhuriyeti kimlik kartı 281,00\"; 1 Ocak 2027'den itibaren geçerli.",
           "source": {
-            "title": "Resmî Gazete 24.02.2015 - 2015 Yılı Noterlik Ücret Tarifesi",
-            "url": "https://resmigazete.gov.tr/ilanlar/eskiilanlar/2015/02/20150224-4.htm",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2018",
-          "price": 3.99,
-          "status": "verified",
-          "note": "Noterlik Ücret Tarifesi Madde 1: harcın %30'u olarak hesaplanan noter ücreti, bir noterlik işleminde bu tutardan az olamaz. Tarife yılı esas alındı (tarife her yıl farklı bir ayda yayımlanır). Tarife metni Resmî Gazete'de (2023'ten sonra Adalet Bakanlığı HİGM kopyasında) okundu.",
-          "source": {
-            "title": "Resmî Gazete 22.02.2018 - 2018 Yılı Noterlik Ücret Tarifesi",
-            "url": "https://resmigazete.gov.tr/ilanlar/eskiilanlar/2018/02/20180222-4.htm",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2019",
-          "price": 4.94,
-          "status": "verified",
-          "note": "Noterlik Ücret Tarifesi Madde 1: harcın %30'u olarak hesaplanan noter ücreti, bir noterlik işleminde bu tutardan az olamaz. Tarife yılı esas alındı (tarife her yıl farklı bir ayda yayımlanır). Tarife metni Resmî Gazete'de (2023'ten sonra Adalet Bakanlığı HİGM kopyasında) okundu.",
-          "source": {
-            "title": "Resmî Gazete 06.04.2019 - 2019 Yılı Noterlik Ücret Tarifesi (ilan)",
-            "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2019/04/20190406-4-1.pdf",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2021",
-          "price": 6.93,
-          "status": "verified",
-          "note": "Noterlik Ücret Tarifesi Madde 1: harcın %30'u olarak hesaplanan noter ücreti, bir noterlik işleminde bu tutardan az olamaz. Tarife yılı esas alındı (tarife her yıl farklı bir ayda yayımlanır). Tarife metni Resmî Gazete'de (2023'ten sonra Adalet Bakanlığı HİGM kopyasında) okundu.",
-          "source": {
-            "title": "Resmî Gazete 10.03.2021 - 2021 Yılı Noterlik Ücret Tarifesi (ilan)",
-            "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2021/03/20210310-4-8.pdf",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2022",
-          "price": 8.66,
-          "status": "verified",
-          "note": "Noterlik Ücret Tarifesi Madde 1: harcın %30'u olarak hesaplanan noter ücreti, bir noterlik işleminde bu tutardan az olamaz. Tarife yılı esas alındı (tarife her yıl farklı bir ayda yayımlanır). Tarife metni Resmî Gazete'de (2023'ten sonra Adalet Bakanlığı HİGM kopyasında) okundu.",
-          "source": {
-            "title": "Resmî Gazete 02.04.2022 - 2022 Yılı Noterlik Ücret Tarifesi (ilan)",
-            "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2022/04/20220402-4-6-1.pdf",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2023",
-          "price": 17.32,
-          "status": "verified",
-          "note": "Noterlik Ücret Tarifesi Madde 1: harcın %30'u olarak hesaplanan noter ücreti, bir noterlik işleminde bu tutardan az olamaz. Tarife yılı esas alındı (tarife her yıl farklı bir ayda yayımlanır). Tarife metni Resmî Gazete'de (2023'ten sonra Adalet Bakanlığı HİGM kopyasında) okundu.",
-          "source": {
-            "title": "2023 Yılı Noterlik Ücret Tarifesi (Adalet Bakanlığı HİGM)",
-            "url": "https://higm.adalet.gov.tr/Resimler/SayfaDokuman/90320231337552023%20Noterlik%20%C3%9Ccret%20Tarifesi.pdf",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2024",
-          "price": 30.31,
-          "status": "verified",
-          "note": "Noterlik Ücret Tarifesi Madde 1: harcın %30'u olarak hesaplanan noter ücreti, bir noterlik işleminde bu tutardan az olamaz. Tarife yılı esas alındı (tarife her yıl farklı bir ayda yayımlanır). Tarife metni Resmî Gazete'de (2023'ten sonra Adalet Bakanlığı HİGM kopyasında) okundu.",
-          "source": {
-            "title": "Resmî Gazete 06.04.2024 - 2024 Yılı Noterlik Ücret Tarifesi (Adalet Bakanlığı HİGM copy)",
-            "url": "https://higm.adalet.gov.tr/Resimler/SayfaDokuman/150420241003532024%20Noterlik%20%C3%9Ccret%20Tarifesi.pdf",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2025",
-          "price": 44.56,
-          "status": "verified",
-          "note": "Noterlik Ücret Tarifesi Madde 1: harcın %30'u olarak hesaplanan noter ücreti, bir noterlik işleminde bu tutardan az olamaz. Tarife yılı esas alındı (tarife her yıl farklı bir ayda yayımlanır). Tarife metni Resmî Gazete'de (2023'ten sonra Adalet Bakanlığı HİGM kopyasında) okundu.",
-          "source": {
-            "title": "Resmî Gazete 27.12.2024 - 2025 Yılı Noterlik Ücret Tarifesi (HİGM copy)",
-            "url": "https://higm.adalet.gov.tr/Resimler/SayfaDokuman/301220240900342025%20Noterlik%20%C3%9Ccret%20Tarifesi.pdf",
-            "accessed": "2026-10-16",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2026",
-          "price": 58.82,
-          "status": "verified",
-          "note": "Noterlik Ücret Tarifesi Madde 1: harcın %30'u olarak hesaplanan noter ücreti, bir noterlik işleminde bu tutardan az olamaz. Tarife yılı esas alındı (tarife her yıl farklı bir ayda yayımlanır). Tarife metni Resmî Gazete'de (2023'ten sonra Adalet Bakanlığı HİGM kopyasında) okundu.",
-          "source": {
-            "title": "Resmî Gazete 30.12.2025 - 2026 Yılı Noterlik Ücret Tarifesi (HİGM copy)",
-            "url": "https://higm.adalet.gov.tr/Resimler/SayfaDokuman/202512301701273242026%20YILI%20NOTERL%C4%B0K%20%C3%9CCRET%20TAR%C4%B0FES%C4%B0.pdf",
-            "accessed": "2026-10-16",
+            "title": "Resmî Gazete 31 Aralık 2026 (5. Mükerrer), Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 103) Değerli Kâğıtlar",
+            "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-8.pdf",
+            "accessed": "2027-01-02",
             "kind": "official"
           }
         }
@@ -11232,15 +10441,15 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-01",
-        "price": 1250,
+        "date": "2027-01",
+        "price": 1590,
         "status": "verified",
-        "note": "Türkiye Cumhuriyeti vatandaşlarından çıkış başına alınan Yurt Dışına Çıkış Harcı (5597 sayılı Kanun). 31 Aralık 2025 tebliği, 1 Ocak 2026'dan itibaren. Not: bazı haberler (ör. medyascope.tv) 710 TL'den 1.250 TL'ye yazıyor; oysa Eylül 2025'ten beri 1.000 TL'ydi, 1.250 tutarı ayrı sitelerde aynı. Doğrulama: 24saatgazetesi.com https://www.24saatgazetesi.com/resmi-gazetede-yayimlandi-yurt-disina-cikis-harcina-zam · egitim.net.tr https://egitim.net.tr/guncel/yurt-disi-cikis-harcina-buyuk-zam-710-tlden-1-250-tlye-yukseldi-14180h.",
+        "note": "Tebliğde \"1.250\" ibaresi \"1.590\" olarak değiştirildi; 1 Ocak 2027'den itibaren geçerli.",
         "source": {
-          "title": "medyascope.tv",
-          "url": "https://medyascope.tv/2025/12/31/resmi-gazetede-yayimlandi-yurtdisi-cikis-harci-1-250-tl-oldu/",
-          "accessed": "2026-10-21",
-          "kind": "news"
+          "title": "Resmî Gazete 31 Aralık 2026 (5. Mükerrer), Yurt Dışına Çıkış Harcı Uygulama Genel Tebliğinde Değişiklik (Seri No: 2)",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-9.pdf",
+          "accessed": "2027-01-02",
+          "kind": "official"
         }
       },
       "prices": [
@@ -11315,176 +10524,17 @@
             "accessed": "2026-10-21",
             "kind": "news"
           }
-        }
-      ]
-    },
-    {
-      "id": "basvurma-harci",
-      "name": "Dava açma harcı (asliye mahkemesi)",
-      "explain": "Mahkemeye dava açarken devlete ödenen sabit harç",
-      "unit": "1 dava açılışı (sabit harç)",
-      "region": null,
-      "source_hint": "492 sayılı Harçlar Kanunu (1) sayılı tarife I-2 (asliye mahkemelerinde başvurma harcı); tutar her yıl sonu Resmî Gazete'de yayımlanan Harçlar Kanunu Genel Tebliği ile belirlenir. Resmî kaynaklı.",
-      "image": {
-        "src": "img/basvurma-harci.svg",
-        "alt": "Mahkeme binası çizimi",
-        "credit": "Original illustration, CC0"
-      },
-      "current": {
-        "date": "2026-01",
-        "price": 732,
-        "status": "verified",
-        "note": "Resmî Gazete 31 Aralık 2025 sayı 33124 (5. Mükerrer), Harçlar Kanunu Genel Tebliği Seri No 98, (1) sayılı tarife I-2 asliye satırı (\"2.Asliye mahkemelerinde, idare mahkemelerinde\"). Ek tabloda okundu.",
-        "source": {
-          "title": "Resmî Gazete 31 Aralık 2025, Harçlar Kanunu Genel Tebliği (Seri No: 98), ek tarife",
-          "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-28.pdf",
-          "accessed": "2026-10-21",
-          "kind": "official"
-        }
-      },
-      "prices": [
-        {
-          "date": "2010-01",
-          "price": 17.15,
-          "status": "verified",
-          "note": "Resmî Gazete 31 Aralık 2009 sayı 27449, Harçlar Kanunu Genel Tebliği Seri No 60, (1) sayılı tarife I-2 asliye satırı (\"2.Asliye mahkemelerinde, idare mahkemelerinde\"). Ek tabloda okundu.",
-          "source": {
-            "title": "Resmî Gazete 31 Aralık 2009, Harçlar Kanunu Genel Tebliği (Seri No: 60), ek tarife",
-            "url": "https://www.resmigazete.gov.tr/eskiler/2009/12/20091231-11-1.pdf",
-            "accessed": "2026-10-21",
-            "kind": "official"
-          }
         },
         {
-          "date": "2012-01",
-          "price": 21.15,
+          "date": "2026-01",
+          "price": 1250,
           "status": "verified",
-          "note": "Resmî Gazete 31 Aralık 2011 sayı 28159, Harçlar Kanunu Genel Tebliği Seri No 65, (1) sayılı tarife I-2 asliye satırı (\"2.Asliye mahkemelerinde, idare mahkemelerinde\"). Ek tabloda okundu.",
+          "note": "Türkiye Cumhuriyeti vatandaşlarından çıkış başına alınan Yurt Dışına Çıkış Harcı (5597 sayılı Kanun). 31 Aralık 2025 tebliği, 1 Ocak 2026'dan itibaren. Not: bazı haberler (ör. medyascope.tv) 710 TL'den 1.250 TL'ye yazıyor; oysa Eylül 2025'ten beri 1.000 TL'ydi, 1.250 tutarı ayrı sitelerde aynı. Doğrulama: 24saatgazetesi.com https://www.24saatgazetesi.com/resmi-gazetede-yayimlandi-yurt-disina-cikis-harcina-zam · egitim.net.tr https://egitim.net.tr/guncel/yurt-disi-cikis-harcina-buyuk-zam-710-tlden-1-250-tlye-yukseldi-14180h.",
           "source": {
-            "title": "Resmî Gazete 31 Aralık 2011, Harçlar Kanunu Genel Tebliği (Seri No: 65), ek tarife",
-            "url": "https://www.resmigazete.gov.tr/eskiler/2011/12/20111231-17-1.xls",
+            "title": "medyascope.tv",
+            "url": "https://medyascope.tv/2025/12/31/resmi-gazetede-yayimlandi-yurtdisi-cikis-harci-1-250-tl-oldu/",
             "accessed": "2026-10-21",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2015-01",
-          "price": 27.7,
-          "status": "verified",
-          "note": "Resmî Gazete 30 Aralık 2014 sayı 29221, Harçlar Kanunu Genel Tebliği Seri No 73, (1) sayılı tarife I-2 asliye satırı (\"2.Asliye mahkemelerinde, idare mahkemelerinde\"). Ek tabloda okundu.",
-          "source": {
-            "title": "Resmî Gazete 30 Aralık 2014, Harçlar Kanunu Genel Tebliği (Seri No: 73), ek tarife",
-            "url": "https://www.resmigazete.gov.tr/eskiler/2014/12/20141230-14-1.xls",
-            "accessed": "2026-10-21",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2017-01",
-          "price": 31.4,
-          "status": "verified",
-          "note": "Resmî Gazete 27 Aralık 2016 sayı 29931, Harçlar Kanunu Genel Tebliği Seri No 78, (1) sayılı tarife I-2 asliye satırı (\"2.Asliye mahkemelerinde, idare mahkemelerinde\"). Ek tabloda okundu.",
-          "source": {
-            "title": "Resmî Gazete 27 Aralık 2016, Harçlar Kanunu Genel Tebliği (Seri No: 78), ek tarife",
-            "url": "https://www.resmigazete.gov.tr/eskiler/2016/12/20161227-13-1.pdf",
-            "accessed": "2026-10-21",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2018-01",
-          "price": 35.9,
-          "status": "verified",
-          "note": "Resmî Gazete 29 Aralık 2017 sayı 30285 (Mükerrer), Harçlar Kanunu Genel Tebliği Seri No 80, (1) sayılı tarife I-2 asliye satırı (\"2.Asliye mahkemelerinde, idare mahkemelerinde\"). Ek tabloda okundu.",
-          "source": {
-            "title": "Resmî Gazete 29 Aralık 2017, Harçlar Kanunu Genel Tebliği (Seri No: 80), ek tarife",
-            "url": "https://www.resmigazete.gov.tr/eskiler/2017/12/20171229M1-5-1.pdf",
-            "accessed": "2026-10-21",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2019-01",
-          "price": 44.4,
-          "status": "verified",
-          "note": "Resmî Gazete 31 Aralık 2018 sayı 30642 (3. Mükerrer), Harçlar Kanunu Genel Tebliği Seri No 82, (1) sayılı tarife I-2 asliye satırı (\"2.Asliye mahkemelerinde, idare mahkemelerinde\"). Ek tabloda okundu.",
-          "source": {
-            "title": "Resmî Gazete 31 Aralık 2018, Harçlar Kanunu Genel Tebliği (Seri No: 82), ek tarife",
-            "url": "https://www.resmigazete.gov.tr/eskiler/2018/12/20181231M3-10-1.pdf",
-            "accessed": "2026-10-21",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2020-01",
-          "price": 54.4,
-          "status": "verified",
-          "note": "Resmî Gazete 27 Aralık 2019 sayı 30991 (2. Mükerrer), Harçlar Kanunu Genel Tebliği Seri No 84, (1) sayılı tarife I-2 asliye satırı (\"2.Asliye mahkemelerinde, idare mahkemelerinde\"). Ek tabloda okundu.",
-          "source": {
-            "title": "Resmî Gazete 27 Aralık 2019, Harçlar Kanunu Genel Tebliği (Seri No: 84), ek tarife",
-            "url": "https://www.resmigazete.gov.tr/eskiler/2019/12/20191227M2-9-1.pdf",
-            "accessed": "2026-10-21",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2021-01",
-          "price": 59.3,
-          "status": "verified",
-          "note": "Resmî Gazete 29 Aralık 2020 sayı 31349 (Mükerrer), Harçlar Kanunu Genel Tebliği Seri No 86, (1) sayılı tarife I-2 asliye satırı (\"2.Asliye mahkemelerinde, idare mahkemelerinde\"). Ek tabloda okundu.",
-          "source": {
-            "title": "Resmî Gazete 29 Aralık 2020, Harçlar Kanunu Genel Tebliği (Seri No: 86), ek tarife",
-            "url": "https://www.resmigazete.gov.tr/eskiler/2020/12/20201229M1-10-1.pdf",
-            "accessed": "2026-10-21",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2022-01",
-          "price": 80.7,
-          "status": "verified",
-          "note": "Resmî Gazete 21 Aralık 2021 sayı 31696, Harçlar Kanunu Genel Tebliği Seri No 89, (1) sayılı tarife I-2 asliye satırı (\"2.Asliye mahkemelerinde, idare mahkemelerinde\"). Ek tabloda okundu.",
-          "source": {
-            "title": "Resmî Gazete 21 Aralık 2021, Harçlar Kanunu Genel Tebliği (Seri No: 89), ek tarife",
-            "url": "https://www.resmigazete.gov.tr/eskiler/2021/12/20211221-14-1.pdf",
-            "accessed": "2026-10-21",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2023-01",
-          "price": 179.9,
-          "status": "verified",
-          "note": "Resmî Gazete 30 Aralık 2022 sayı 32059 (2. Mükerrer), Harçlar Kanunu Genel Tebliği Seri No 91, (1) sayılı tarife I-2 asliye satırı (\"2.Asliye mahkemelerinde, idare mahkemelerinde\"). Ek tabloda okundu.",
-          "source": {
-            "title": "Resmî Gazete 30 Aralık 2022, Harçlar Kanunu Genel Tebliği (Seri No: 91), ek tarife",
-            "url": "https://www.resmigazete.gov.tr/eskiler/2022/12/20221230M2-10-1.pdf",
-            "accessed": "2026-10-21",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2024-01",
-          "price": 427.6,
-          "status": "verified",
-          "note": "Resmî Gazete 30 Aralık 2023 sayı 32415 (2. Mükerrer), Harçlar Kanunu Genel Tebliği Seri No 94, (1) sayılı tarife I-2 asliye satırı (\"2.Asliye mahkemelerinde, idare mahkemelerinde\"). Ek tabloda okundu.",
-          "source": {
-            "title": "Resmî Gazete 30 Aralık 2023, Harçlar Kanunu Genel Tebliği (Seri No: 94), ek tarife",
-            "url": "https://www.resmigazete.gov.tr/eskiler/2023/12/20231230M2-10.pdf",
-            "accessed": "2026-10-21",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2025-01",
-          "price": 615.4,
-          "status": "verified",
-          "note": "Resmî Gazete 30 Aralık 2024 sayı 32768 (2. Mükerrer), Harçlar Kanunu Genel Tebliği Seri No 96, (1) sayılı tarife I-2 asliye satırı (\"2.Asliye mahkemelerinde, idare mahkemelerinde\"). Ek tabloda okundu.",
-          "source": {
-            "title": "Resmî Gazete 30 Aralık 2024, Harçlar Kanunu Genel Tebliği (Seri No: 96), ek tarife",
-            "url": "https://www.resmigazete.gov.tr/eskiler/2024/12/20241230M2-10-1.pdf",
-            "accessed": "2026-10-21",
-            "kind": "official"
+            "kind": "news"
           }
         }
       ]
@@ -11992,348 +11042,6 @@
       ]
     },
     {
-      "id": "ales",
-      "name": "ALES sınav ücreti",
-      "explain": "Akademik Personel ve Lisansüstü Eğitimi Giriş Sınavı: yüksek lisans ve doktora için",
-      "unit": "1 sınav (ALES, yılın ilk oturumu)",
-      "region": null,
-      "source_hint": "ÖSYM ALES/1 kılavuzu ve başvuru duyuruları; yıl içindeki ilk ALES.",
-      "image": {
-        "src": "img/sinav.svg",
-        "alt": "Sınav kâğıdı çizimi",
-        "credit": "Original illustration, CC0"
-      },
-      "current": {
-        "date": "2026-03",
-        "price": 1200,
-        "status": "verified",
-        "note": "ÖSYM ALES sınav ücreti, yılın ilk oturumu (ALES/1); başvuru 2026/03 döneminde açıldı. Ayrıca alınan başvuru hizmet bedeli dahil değil. Kaynak alıntısı: \"Kılavuza göre ALES/1 sınav ücreti 1200 TL olarak belirlendi.\"; diğer kaynak: ekonomist.com.tr https://www.ekonomist.com.tr/egitim/-ales-basvurulari-basladi-mi-2026-ales-sinav-ve-basvuru-tarihleri--72722 (\"Sınav Ücreti: 1200 TL\").",
-        "source": {
-          "title": "ALES başvuru ekranı erişime açıldı! 2026 ALES/1",
-          "url": "https://www.haberturk.com/ales-basvuru-tarihleri-2026-ales1-basvurulari-ne-zaman-basvuru-ucreti-ne-kadar-nasil-basvuru-yapilir-3872058",
-          "accessed": "2026-10-22",
-          "kind": "news"
-        }
-      },
-      "prices": [
-        {
-          "date": "2010-03",
-          "price": 40,
-          "status": "verified",
-          "note": "ÖSYM ALES sınav ücreti, yılın ilk oturumu (ALES/1); başvuru 2010/03 döneminde açıldı. Ayrıca alınan başvuru hizmet bedeli dahil değil. ÖSYM kılavuzu: \"SINAV ÜCRETİ : 40,00 TL\".",
-          "source": {
-            "title": "ÖSYM 2010 ALES kılavuzu",
-            "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/2242.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2011-03",
-          "price": 40,
-          "status": "verified",
-          "note": "ÖSYM ALES sınav ücreti, yılın ilk oturumu (ALES/1); başvuru 2011/03 döneminde açıldı. Ayrıca alınan başvuru hizmet bedeli dahil değil. ÖSYM kılavuzu: \"SINAV ÜCRETİ : 40,00 TL\".",
-          "source": {
-            "title": "ÖSYM 2011 ALES kılavuzu",
-            "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/2232.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2013-03",
-          "price": 50,
-          "status": "verified",
-          "note": "ÖSYM ALES sınav ücreti, yılın ilk oturumu (ALES/1); başvuru 2013/03 döneminde açıldı. Ayrıca alınan başvuru hizmet bedeli dahil değil. ÖSYM kılavuzu: \"SINAV ÜCRETİ : 50,00 TL\".",
-          "source": {
-            "title": "ÖSYM 2013 ALES kılavuzu",
-            "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/2208.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2016-03",
-          "price": 70,
-          "status": "verified",
-          "note": "ÖSYM ALES sınav ücreti, yılın ilk oturumu (ALES/1); başvuru 2016/03 döneminde açıldı. Ayrıca alınan başvuru hizmet bedeli dahil değil. Kaynak alıntısı: \"ALES sınavına girecek olan adayların, 70,00 TL olan sınav ücretlerini ... 15 Mart 2016 Salı tarihinde başlayacak, 28 Mart 2016 Pazartesi tarihinde sona erecek.\". Doğrulama: istiklal.com.tr https://www.istiklal.com.tr/egitim/2016-ales-basvurulari-son-dakika-basladi-33635h (\"ALES sınavına girecek olan adayların, 70,00 TL olan sınav ücretlerini ... Sınav ücreti ödeme işlemleri 15 - 28 Mart tarihleri arasında saat 23:59'a kadar devam edecek.\").",
-          "source": {
-            "title": "egitimsistem.com",
-            "url": "https://egitimsistem.com/2016-ales-basvuru-tarihi-osym-basvuru-islemi-ve-ucreti-45630h.htm",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2018-03",
-          "price": 100,
-          "status": "verified",
-          "note": "ÖSYM ALES sınav ücreti, yılın ilk oturumu (ALES/1); başvuru 2018/03 döneminde açıldı. Ayrıca alınan başvuru hizmet bedeli dahil değil. Kaynak alıntısı: \"100 TL olan sınav ücreti ... Sınava başvurular, 7– 15 Mart 2018 tarihleri arasında elektronik ortamda alınacaktır.\". Doğrulama: karar.com https://www.karar.com/2018-ales-basvuru-ucreti-odeme-ekrani-ales-basvurulari-nasil-yapilir-777884 (\"Sınav Ücreti:100,00 TL; Başlangıç Tarihi :07.03.2018 10:00; Bitiş Tarihi :15.03.2018 23:59\").",
-          "source": {
-            "title": "hurriyet.com.tr",
-            "url": "https://www.hurriyet.com.tr/egitim/2018-ales-ilkbahar-donemi-basvurulari-basladi-40763532",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2019-03",
-          "price": 120,
-          "status": "verified",
-          "note": "ÖSYM ALES sınav ücreti, yılın ilk oturumu (ALES/1); başvuru 2019/03 döneminde açıldı. Ayrıca alınan başvuru hizmet bedeli dahil değil. Kaynak alıntısı: \"ÖSYM'den yapılan açıklamada ALES sınav ücreti 120 TL olarak açıklandı.\"; diğer kaynak: egitimsistem.com https://egitimsistem.com/2019-ales1-basvurularinin-alinmasi-64549h.htm (\"ALES/1 BAŞVURU TARİHLERİ : 05 – 13 Mart 2019 (Ücret ödeme için son gün, 14 Mart 2019) SINAV SAATİ VE SÜRESİ : 10.15, 150 dakika SINAV ÜCRETİ : 120,00 TL\").",
-          "source": {
-            "title": "2019 ALES başvuruları ÖSYM 'ais' sayfası üzerinden başladı",
-            "url": "https://www.cnnturk.com/turkiye/2019-ales-basvurulari-osym-ais-sayfasi-uzerinden-basladi-951170",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2021-03",
-          "price": 145,
-          "status": "verified",
-          "note": "ÖSYM ALES sınav ücreti, yılın ilk oturumu (ALES/1); başvuru 2021/03 döneminde açıldı. Ayrıca alınan başvuru hizmet bedeli dahil değil. Kaynak alıntısı: \"Bu yıl adaylardan istenen başvuru ücreti ise 145 TL olacak.\"; diğer kaynak: takvim.com.tr https://www.takvim.com.tr/guncel/2021/03/12/osym-giris-ales-basvuru-ekrani-20211-ales-basvuru-ucreti-ne-kadar-ales-puani-kac-yil-gecerli (\"Başvuru ücreti olarak adaylardan 145 TL talep edilecek.\").",
-          "source": {
-            "title": "ÖSYM ALES 2021 başvuru ücreti ne kadar?",
-            "url": "https://www.cnnturk.com/turkiye/ales-basvurusu-nasil-yapilir-basvurular-ne-zaman-bitecek-osym-ales-2021-basvuru-ucreti-ne-kadar-1682066",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2022-02",
-          "price": 185,
-          "status": "verified",
-          "note": "ÖSYM ALES sınav ücreti, yılın ilk oturumu (ALES/1); başvuru 2022/02 döneminde açıldı. Ayrıca alınan başvuru hizmet bedeli dahil değil. Kaynak alıntısı: \"ALES/1 başvuru ücreti 185,00 TL olarak açıklandı.\"; diğer kaynak: posta.com.tr https://www.posta.com.tr/egitim-kariyer/ales-basvuru-ucreti-ne-kadar-2022-ales-basvurusu-nasil-yapilir-iste-2022-ales-basvuru-kilavuzu-2439867 (\"2022 ALES başvuru ücreti 185 TL olarak belirlendi.\"); cnnturk.com https://www.cnnturk.com/egitim/ales-2022-basvurusu-nasil-yapilir-ales-2-basvuru-ucreti-ve-basvuru-kilavuzu-1807894 (\"ALES/1 başvuruları 21 Şubat – 3 Mart 2022 tarihleri aralığında alınmış, başvuru ücreti 185 TL olarak açıklanmıştı.\").",
-          "source": {
-            "title": "ALES başvuru ücreti 2022 ne kadar",
-            "url": "https://www.milliyet.com.tr/gundem/ales-basvuru-ucreti-2022-ne-kadar-kac-tl-nereye-odenir-ales-sinavi-ne-zaman-osymden-ales-basvuru-sinav-tarihleri-6705638",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2024-03",
-          "price": 490,
-          "status": "verified",
-          "note": "ÖSYM ALES sınav ücreti, yılın ilk oturumu (ALES/1); başvuru 2024/03 döneminde açıldı. Ayrıca alınan başvuru hizmet bedeli dahil değil. Kaynak alıntısı: \"ALES başvuru ücreti ne kadar? ÖSYM (Ölçme, Seçme ve Yerleştirme Merkezi) tarafından düzenlenen Akademik Personel ve Lisansüstü Eğitimi Giriş Sınavı (ALES) için bu yılın sınav ücreti 490 TL olarak belirlendi.\"; diğer kaynak: haberturk.com https://www.haberturk.com/son-dakika-ales-basvuru-osym-ais-ekrani-acildi-2024-ales1-basvurusu-nasil-yapilir-ucreti-ne-kadar-3665505 (\"Ales sınav başvuru ücreti: 490 TL\").",
-          "source": {
-            "title": "2024 ALES başvuruları başladı",
-            "url": "https://www.gzt.com/jurnalist/ales-basvurulari-basladi-2024-ales-basvuru-ucreti-ne-kadar-basvurular-nasil-yapiliyor-3774886",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2025-02",
-          "price": 750,
-          "status": "verified",
-          "note": "ÖSYM ALES sınav ücreti, yılın ilk oturumu (ALES/1); başvuru 2025/02 döneminde açıldı. Ayrıca alınan başvuru hizmet bedeli dahil değil. Kaynak alıntısı: \"ALES/1 başvuru ücreti, 750 TL olarak belirlendi.\"; diğer kaynak: cumhuriyet.com.tr https://www.cumhuriyet.com.tr/egitim/2025-ales-gec-basvurulari-ne-zaman-2025-ales1-basvurusu-nasil-ve-2305471 (\"ALES/1 başvuru ücreti, 750 TL olarak belirlendi.\").",
-          "source": {
-            "title": "ALES başvuruları başladı! ÖSYM 2025 ALES/1",
-            "url": "https://www.haberturk.com/ales-basvuru-ekrani-ve-ucreti-osym-ile-2025-ales1-basvurusu-nasil-ve-nereden-yapilir-ucreti-ne-kadar-3766775",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2026-03",
-          "price": 1200,
-          "status": "verified",
-          "note": "ÖSYM ALES sınav ücreti, yılın ilk oturumu (ALES/1); başvuru 2026/03 döneminde açıldı. Ayrıca alınan başvuru hizmet bedeli dahil değil. Kaynak alıntısı: \"Kılavuza göre ALES/1 sınav ücreti 1200 TL olarak belirlendi.\"; diğer kaynak: ekonomist.com.tr https://www.ekonomist.com.tr/egitim/-ales-basvurulari-basladi-mi-2026-ales-sinav-ve-basvuru-tarihleri--72722 (\"Sınav Ücreti: 1200 TL\").",
-          "source": {
-            "title": "ALES başvuru ekranı erişime açıldı! 2026 ALES/1",
-            "url": "https://www.haberturk.com/ales-basvuru-tarihleri-2026-ales1-basvurulari-ne-zaman-basvuru-ucreti-ne-kadar-nasil-basvuru-yapilir-3872058",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        }
-      ]
-    },
-    {
-      "id": "yds",
-      "name": "YDS sınav ücreti",
-      "explain": "Yabancı Dil Bilgisi Seviye Tespit Sınavı: yabancı dil düzeyini ölçen sınav",
-      "unit": "1 sınav (YDS, yılın ilk kâğıt oturumu)",
-      "region": null,
-      "source_hint": "ÖSYM YDS kılavuzları (dokuman.osym.gov.tr). Tarih o oturumun başvuru ayıdır. e-YDS ve geç başvuru ücreti dahil değil.",
-      "image": {
-        "src": "img/sinav.svg",
-        "alt": "Sınav kâğıdı çizimi",
-        "credit": "Original illustration, CC0"
-      },
-      "current": {
-        "date": "2026-02",
-        "price": 1200,
-        "status": "verified",
-        "note": "ÖSYM Yabancı Dil Bilgisi Seviye Tespit Sınavı (YDS) sınav ücreti, kâğıt sınav (e-YDS değil). YDS/1 (5 Nisan 2026), başvuru 18-26 Şubat; aynı ücret YDS/2 için de geçerli. Kılavuzda: \"SINAV ÜCRETİ : 1.200 TL\".",
-        "source": {
-          "title": "ÖSYM, 2026-YDS/1 Kılavuzu",
-          "url": "https://dokuman.osym.gov.tr/pdfdokuman/2026/YDS-1/kilavuz_yd1d18022026.pdf",
-          "accessed": "2026-10-26",
-          "kind": "official"
-        }
-      },
-      "prices": [
-        {
-          "date": "2013-02",
-          "price": 50,
-          "status": "verified",
-          "note": "ÖSYM Yabancı Dil Bilgisi Seviye Tespit Sınavı (YDS) sınav ücreti, kâğıt sınav (e-YDS değil). İlkbahar dönemi (7 Nisan 2013, YDS'nin ilk yılı), başvuru 18-27 Şubat. Kılavuzda: \"SINAV ÜCRETİ : 50,00 TL\"; 3,00 TL başvuru hizmet ücreti dahil değil.",
-          "source": {
-            "title": "ÖSYM, 2013 YDS İlkbahar Dönemi Kılavuzu",
-            "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/2439.pdf",
-            "accessed": "2026-10-26",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2015-02",
-          "price": 70,
-          "status": "verified",
-          "note": "ÖSYM Yabancı Dil Bilgisi Seviye Tespit Sınavı (YDS) sınav ücreti, kâğıt sınav (e-YDS değil). İlkbahar dönemi (5 Nisan 2015), başvuru 12-25 Şubat. Kılavuzda: \"SINAV ÜCRETİ : 70,00 TL (Bu ücrete %18 KDV dâhildir.)\"; ayrıca 3,00 TL başvuru hizmet ücreti alınıyordu, dahil değil.",
-          "source": {
-            "title": "ÖSYM, 2015 YDS İlkbahar Dönemi Kılavuzu",
-            "url": "https://dokuman.osym.gov.tr/pdfdokuman/2015/YDSILKBAHAR/2015-YDS-ilkbahar17022015yn1.pdf",
-            "accessed": "2026-10-26",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2016-02",
-          "price": 80,
-          "status": "verified",
-          "note": "ÖSYM Yabancı Dil Bilgisi Seviye Tespit Sınavı (YDS) sınav ücreti, kâğıt sınav (e-YDS değil). İlkbahar dönemi (27 Mart 2016), başvuru 3-15 Şubat. Kılavuzda: \"SINAV ÜCRETİ : 80,00 TL\"; 3,00 TL başvuru hizmet ücreti dahil değil.",
-          "source": {
-            "title": "ÖSYM, 2016 YDS İlkbahar Dönemi Kılavuzu",
-            "url": "https://dokuman.osym.gov.tr/pdfdokuman/2016/YDSILKBAHAR/2016YDSilkbhrklvz02022016.pdf",
-            "accessed": "2026-10-26",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2017-02",
-          "price": 90,
-          "status": "verified",
-          "note": "ÖSYM Yabancı Dil Bilgisi Seviye Tespit Sınavı (YDS) sınav ücreti, kâğıt sınav (e-YDS değil). İlkbahar dönemi (2 Nisan 2017), başvuru 8-16 Şubat. Kılavuzda: \"SINAV ÜCRETİ : 90,00 TL\"; 5,00 TL başvuru hizmet ücreti dahil değil.",
-          "source": {
-            "title": "ÖSYM, 2017 YDS İlkbahar Dönemi Kılavuzu",
-            "url": "https://dokuman.osym.gov.tr/pdfdokuman/2017/YDSILKBAHAR/KILAVUZ09022017.pdf",
-            "accessed": "2026-10-26",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2018-02",
-          "price": 100,
-          "status": "verified",
-          "note": "ÖSYM Yabancı Dil Bilgisi Seviye Tespit Sınavı (YDS) sınav ücreti, kâğıt sınav (e-YDS değil). İlkbahar dönemi (1 Nisan 2018), başvuru 7-15 Şubat. Kılavuzda: \"SINAV ÜCRETİ : 100,00 TL\"; 5,00 TL başvuru hizmet ücreti ve geç başvuru ücreti (150 TL) dahil değil.",
-          "source": {
-            "title": "ÖSYM, 2018 YDS İlkbahar Dönemi Kılavuzu",
-            "url": "https://dokuman.osym.gov.tr/pdfdokuman/2018/YDSILKBAHAR/BasvuruKilavuz23032018.pdf",
-            "accessed": "2026-10-26",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2019-01",
-          "price": 120,
-          "status": "verified",
-          "note": "ÖSYM Yabancı Dil Bilgisi Seviye Tespit Sınavı (YDS) sınav ücreti, kâğıt sınav (e-YDS değil). YDS/1 (24 Mart 2019), başvuru 30 Ocak-6 Şubat. Kılavuzda: \"SINAV ÜCRETİ : 120,00 TL\"; geç başvuru ücreti (180 TL) dahil değil.",
-          "source": {
-            "title": "ÖSYM, 2019-YDS/1 Kılavuzu",
-            "url": "https://dokuman.osym.gov.tr/pdfdokuman/2019/YDS-1/kilavuz30012019.pdf",
-            "accessed": "2026-10-26",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2020-02",
-          "price": 130,
-          "status": "verified",
-          "note": "ÖSYM Yabancı Dil Bilgisi Seviye Tespit Sınavı (YDS) sınav ücreti, kâğıt sınav (e-YDS değil). 2020 YDS, başvuru 19-26 Şubat (sınav salgın nedeniyle 27 Eylül 2020'ye ertelendi). Kılavuzda: \"SINAV ÜCRETİ : 130,00 TL\".",
-          "source": {
-            "title": "ÖSYM, 2020-YDS Kılavuzu (18.08.2020 güncellemesi)",
-            "url": "https://dokuman.osym.gov.tr/pdfdokuman/2020/YDS-1/kilavuz18082020.pdf",
-            "accessed": "2026-10-26",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2021-02",
-          "price": 145,
-          "status": "verified",
-          "note": "ÖSYM Yabancı Dil Bilgisi Seviye Tespit Sınavı (YDS) sınav ücreti, kâğıt sınav (e-YDS değil). YDS/1 (18 Nisan 2021), başvuru 25 Şubat-8 Mart. Kılavuzda: \"SINAV ÜCRETİ : 145,00 TL\".",
-          "source": {
-            "title": "ÖSYM, 2021-YDS/1 Kılavuzu",
-            "url": "https://dokuman.osym.gov.tr/pdfdokuman/2021/YDS-1/kilavuz18052021.pdf",
-            "accessed": "2026-10-26",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2022-02",
-          "price": 185,
-          "status": "verified",
-          "note": "ÖSYM Yabancı Dil Bilgisi Seviye Tespit Sınavı (YDS) sınav ücreti, kâğıt sınav (e-YDS değil). YDS/1 (10 Nisan 2022), başvuru 17-28 Şubat. Kılavuzda: \"SINAV ÜCRETİ : 185,00 TL\".",
-          "source": {
-            "title": "ÖSYM, 2022-YDS/1 Kılavuzu",
-            "url": "https://dokuman.osym.gov.tr/pdfdokuman/2022/YDS-1/kilavuz17022022.pdf",
-            "accessed": "2026-10-26",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2023-02",
-          "price": 185,
-          "status": "verified",
-          "note": "ÖSYM Yabancı Dil Bilgisi Seviye Tespit Sınavı (YDS) sınav ücreti, kâğıt sınav (e-YDS değil). YDS/1 (9 Nisan 2023), başvuru 15-27 Şubat. Kılavuzda: \"SINAV ÜCRETİ : 185,00 TL\" (2022 ile aynı).",
-          "source": {
-            "title": "ÖSYM, 2023-YDS/1 Kılavuzu",
-            "url": "https://dokuman.osym.gov.tr/pdfdokuman/2023/YDS-1/bkilavuz08032023.pdf",
-            "accessed": "2026-10-26",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2024-09",
-          "price": 490,
-          "status": "verified",
-          "note": "ÖSYM Yabancı Dil Bilgisi Seviye Tespit Sınavı (YDS) sınav ücreti, kâğıt sınav (e-YDS değil). YDS/2 kılavuzu (17 Eylül 2024). Kılavuzda: \"SINAV ÜCRETİ : 490,00 TL\".",
-          "source": {
-            "title": "ÖSYM, 2024-YDS/2 Kılavuzu",
-            "url": "https://dokuman.osym.gov.tr/pdfdokuman/2024/YDS-2/kilavuz17092024.pdf",
-            "accessed": "2026-10-26",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2025-01",
-          "price": 750,
-          "status": "verified",
-          "note": "ÖSYM Yabancı Dil Bilgisi Seviye Tespit Sınavı (YDS) sınav ücreti, kâğıt sınav (e-YDS değil). YDS/1 (9 Mart 2025), başvuru 22-29 Ocak. Kılavuzda: \"SINAV ÜCRETİ : 750,00 TL\".",
-          "source": {
-            "title": "ÖSYM, 2025-YDS/1 Kılavuzu",
-            "url": "https://dokuman.osym.gov.tr/pdfdokuman/2025/YDS-1/kilavuz_yd1d22012025.pdf",
-            "accessed": "2026-10-26",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2026-02",
-          "price": 1200,
-          "status": "verified",
-          "note": "ÖSYM Yabancı Dil Bilgisi Seviye Tespit Sınavı (YDS) sınav ücreti, kâğıt sınav (e-YDS değil). YDS/1 (5 Nisan 2026), başvuru 18-26 Şubat; aynı ücret YDS/2 için de geçerli. Kılavuzda: \"SINAV ÜCRETİ : 1.200 TL\".",
-          "source": {
-            "title": "ÖSYM, 2026-YDS/1 Kılavuzu",
-            "url": "https://dokuman.osym.gov.tr/pdfdokuman/2026/YDS-1/kilavuz_yd1d18022026.pdf",
-            "accessed": "2026-10-26",
-            "kind": "official"
-          }
-        }
-      ]
-    },
-    {
       "id": "dgs",
       "name": "DGS sınav ücreti",
       "explain": "Dikey Geçiş Sınavı: ön lisans mezunlarının lisans programlarına geçiş sınavı",
@@ -12567,14 +11275,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-07",
-        "price": 1170,
+        "date": "2027-01",
+        "price": 1290,
         "status": "verified",
-        "note": "Osmangazi Köprüsü otomobil (1. sınıf) tek geçiş ücreti; tarih, tarifenin yürürlüğe girdiği ay. Kaynak alıntısı: \"Osmangazi Köprüsü geçişi otomobiller için 995 TL'den 1170 TL'ye\"; diğer kaynak: karekod.org https://www.karekod.org/blog/?p=61803 (\"1 Temmuz 2026 tarihinde yürürlüğe giren son tarifeyle birlikte otomobil geçiş ücreti 995 TL’den 1.170 TL’ye yükseldi.\").",
+        "note": "Osmangazi Köprüsü, 1. sınıf otomobil, tek geçiş; 1 Ocak 2027'de 1.170 TL'den 1.290 TL'ye çıktı. Doğrulama: Cumhuriyet https://www.cumhuriyet.com.tr/siyaset/otoyol-ve-kopru-gecis-ucretlerine-yeni-yil-zammi-yeni-tarife-belli-oldu-2569716",
         "source": {
-          "title": "Otoyol ve köprü geçiş ücretlerine zam 2026",
-          "url": "https://www.haberturk.com/bilgi/foto/son-dakika-otoyol-ve-kopru-gecis-ucretlerine-zam-2026-osmangazi-ve-canakkale-koprusu-gecis-ucreti-ne-kadar-oldu-3895288",
-          "accessed": "2026-10-22",
+          "title": "KARAR: Köprü ve otoyollara yeni yıl zammı, 2027 yılı geçiş ücretleri",
+          "url": "https://www.karar.com/ekonomi-haberleri/kopru-ve-otoyollara-yeni-yil-zammi-iste-2027-yili-gecis-ucretleri-2093955",
+          "accessed": "2027-01-02",
           "kind": "news"
         }
       },
@@ -12662,115 +11370,17 @@
             "accessed": "2026-10-22",
             "kind": "news"
           }
-        }
-      ]
-    },
-    {
-      "id": "mektup-pulu",
-      "name": "Mektup pulu (PTT, yurt içi)",
-      "unit": "1 mektup, 20 grama kadar (KDV dahil)",
-      "region": null,
-      "source_hint": "BTK kurul kararları (temel ücret) ve PTT Posta ve Telgraf Ücret Tarifesi.",
-      "image": {
-        "src": "img/mektup.svg",
-        "alt": "Pullu zarf çizimi",
-        "credit": "Original illustration, CC0"
-      },
-      "current": {
-        "date": "2026-10",
-        "price": 50,
-        "status": "verified",
-        "note": "PTT yurt içi, 20 grama kadar haberleşme gönderisi (mektup) temel ücreti, KDV dahil; tarih, ücretin yürürlüğe girdiği ay. PTT Posta ve Telgraf Ücret Tarifesi, ilk satır \"20 grama kadar ₺50,00\"; yürürlük tarihi dosya adında (01.10.2026).",
-        "source": {
-          "title": "PTT Posta ve Telgraf Ücret Tarifesi 01.10.2026",
-          "url": "https://pttwebdosya.ptt.gov.tr/api/file/getFile?FileName=c8112564-3587-43cd-b03f-631c2fa01bb2*Posta+ve+Telgraf+Ucret+Tarifesi+01.10.2026.pdf",
-          "accessed": "2026-10-22",
-          "kind": "official"
-        }
-      },
-      "prices": [
+        },
         {
-          "date": "2019-10",
-          "price": 2.4,
+          "date": "2027-01",
+          "price": 1290,
           "status": "verified",
-          "note": "PTT yurt içi, 20 grama kadar haberleşme gönderisi (mektup) temel ücreti, KDV dahil; tarih, ücretin yürürlüğe girdiği ay. 7 Ekim 2019'dan itibaren 2 TL'den 2,4 TL'ye. İkinci kaynak: borsaningundemi.com https://www.borsaningundemi.com/haber/haberlesme-gonderileri-temel-ucreti-24-lira-oldu-1441587 (aynı cümle).",
+          "note": "Osmangazi Köprüsü, 1. sınıf otomobil, tek geçiş; 1 Ocak 2027'de 1.170 TL'den 1.290 TL'ye çıktı. Doğrulama: Cumhuriyet https://www.cumhuriyet.com.tr/siyaset/otoyol-ve-kopru-gecis-ucretlerine-yeni-yil-zammi-yeni-tarife-belli-oldu-2569716",
           "source": {
-            "title": "Habertürk: Tren bileti ve posta ücretlerine zam geldi",
-            "url": "https://www.haberturk.com/son-dakika-tren-bileti-ve-posta-ucretlerine-zam-geldi-haberler-2528600-ekonomi",
-            "accessed": "2026-10-22",
+            "title": "KARAR: Köprü ve otoyollara yeni yıl zammı, 2027 yılı geçiş ücretleri",
+            "url": "https://www.karar.com/ekonomi-haberleri/kopru-ve-otoyollara-yeni-yil-zammi-iste-2027-yili-gecis-ucretleri-2093955",
+            "accessed": "2027-01-02",
             "kind": "news"
-          }
-        },
-        {
-          "date": "2022-01",
-          "price": 5,
-          "status": "verified",
-          "note": "PTT yurt içi, 20 grama kadar haberleşme gönderisi (mektup) temel ücreti, KDV dahil; tarih, ücretin yürürlüğe girdiği ay. BTK Kurul Kararı 2022/DK-SRD/5 (04.01.2022): 17.01.2022'den itibaren \"5,00 TL (%18 KDV dâhil)\".",
-          "source": {
-            "title": "BTK Kurul Kararı 2022/DK-SRD/5, haberleşme gönderilerine ilişkin temel ücret",
-            "url": "https://www.btk.gov.tr/uploads/boarddecisions/haberlesme-gonderilerine-iliskin-temel-ucret/5-2022-web.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2024-02",
-          "price": 20,
-          "status": "verified",
-          "note": "PTT yurt içi, 20 grama kadar haberleşme gönderisi (mektup) temel ücreti, KDV dahil; tarih, ücretin yürürlüğe girdiği ay. BTK Kurul Kararı 2024/DK-SRD/32 (16.01.2024): 01.02.2024'ten itibaren \"20,00.-TL (KDV dahil)\".",
-          "source": {
-            "title": "BTK Kurul Kararı 2024/DK-SRD/32, haberleşme gönderilerine ilişkin temel ücret",
-            "url": "https://www.btk.gov.tr/uploads/boarddecisions/haberlesme-gonderilerine-iliskin-temel-ucret/32-2024-web.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2024-06",
-          "price": 29,
-          "status": "verified",
-          "note": "PTT yurt içi, 20 grama kadar haberleşme gönderisi (mektup) temel ücreti, KDV dahil; tarih, ücretin yürürlüğe girdiği ay. BTK Kurul Kararı 2024/DK-SRD/240 (28.05.2024): \"29,00.-TL (yirmidokuzTürkLirası) (KDV dahil)\"; Lexpera'daki karar metni.",
-          "source": {
-            "title": "Lexpera: BTK Kurul Kararı 2024/DK-SRD/240, haberleşme gönderilerine ilişkin temel ücret",
-            "url": "https://www.lexpera.com.tr/mevzuat/kurul-kararlari/haberlesme-gonderilerine-iliskin-temel-ucret-2024-dk-srd-240",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2025-03",
-          "price": 35,
-          "status": "verified",
-          "note": "PTT yurt içi, 20 grama kadar haberleşme gönderisi (mektup) temel ücreti, KDV dahil; tarih, ücretin yürürlüğe girdiği ay. PTT Posta ve Telgraf Ücret Tarifesi, ilk satır \"20 grama kadar ₺35,00\"; yürürlük tarihi dosya adında (03.03.2025).",
-          "source": {
-            "title": "PTT Posta ve Telgraf Ücret Tarifesi 03.03.2025",
-            "url": "https://pttwebdosya.ptt.gov.tr/api/file/getFile?FileName=d7a7d301-1a84-4c3f-88a4-62eadfe4485f*Posta_Telgraf_ucret_Tarifesi-03.03.2025.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2026-02",
-          "price": 45,
-          "status": "verified",
-          "note": "PTT yurt içi, 20 grama kadar haberleşme gönderisi (mektup) temel ücreti, KDV dahil; tarih, ücretin yürürlüğe girdiği ay. PTT Posta ve Telgraf Ücret Tarifesi, ilk satır \"20 grama kadar ₺45,00\"; yürürlük tarihi dosya adında (04.02.2026).",
-          "source": {
-            "title": "PTT Posta ve Telgraf Ücret Tarifesi 04.02.2026",
-            "url": "https://pttwebdosya.ptt.gov.tr/api/file/getFile?FileName=5ca0a84b-938e-4f00-8a29-40efbba33a93*POSTA+VE+TELGRAF+%C3%9CCRET+TAR%C4%B0FESi+04.02.2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2026-10",
-          "price": 50,
-          "status": "verified",
-          "note": "PTT yurt içi, 20 grama kadar haberleşme gönderisi (mektup) temel ücreti, KDV dahil; tarih, ücretin yürürlüğe girdiği ay. PTT Posta ve Telgraf Ücret Tarifesi, ilk satır \"20 grama kadar ₺50,00\"; yürürlük tarihi dosya adında (01.10.2026).",
-          "source": {
-            "title": "PTT Posta ve Telgraf Ücret Tarifesi 01.10.2026",
-            "url": "https://pttwebdosya.ptt.gov.tr/api/file/getFile?FileName=c8112564-3587-43cd-b03f-631c2fa01bb2*Posta+ve+Telgraf+Ucret+Tarifesi+01.10.2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
           }
         }
       ]
@@ -13714,14 +12324,14 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-01",
-        "price": 4354,
+        "date": "2027-01",
+        "price": 5565,
         "status": "verified",
-        "note": "Motorlu Taşıtlar Vergisi, otomobil, motor 1301-1600 cm³, 7-11 yaş, 31.12.2017'ye kadar tescilli (değer dilimi olmayan tablo); yıllık toplam, Ocak ve Temmuz'da iki eşit taksit. Değer, o yılın MTV genel tebliğindeki satırdan (\"1301 - 1600 cm3'e kadar\", sütunlar 1-3 / 4-6 / 7-11 / 12-15 / 16+ yaş). Seri 58 (RG 31.12.2025, 33124 5. Mük.): \"1301 - 1600 cm3 e kadar 10.016 7.510 4.354 3.077 1.181\". Doğrulama: alomaliye.com 2026 MTV (%18,95 artış).",
+        "note": "Motorlu Taşıtlar Vergisi, (I/A) sayılı tarife (31.12.2017 ve öncesi tescilli), 1301-1600 cm³, 7-11 yaş; yıllık toplam, iki eşit taksit. Satır: \"12.803 9.600 5.565 3.933 1.509\".",
         "source": {
-          "title": "KPMG: 2026 yılı motorlu taşıtlar vergisi tutarları",
-          "url": "https://www.kpmgvergi.com/yayinlar/mali-bultenler/vergi/2026-yili-motorlu-tasitlar-vergisi-tutarlari/3352",
-          "accessed": "2026-10-22",
+          "title": "Resmî Gazete 31 Aralık 2026 (5. Mükerrer), Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 59)",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-15.pdf",
+          "accessed": "2027-01-02",
           "kind": "official"
         }
       },
@@ -13929,6 +12539,18 @@
             "accessed": "2026-10-22",
             "kind": "official"
           }
+        },
+        {
+          "date": "2027-01",
+          "price": 5565,
+          "status": "verified",
+          "note": "Motorlu Taşıtlar Vergisi, (I/A) sayılı tarife (31.12.2017 ve öncesi tescilli), 1301-1600 cm³, 7-11 yaş; yıllık toplam, iki eşit taksit. Satır: \"12.803 9.600 5.565 3.933 1.509\".",
+          "source": {
+            "title": "Resmî Gazete 31 Aralık 2026 (5. Mükerrer), Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 59)",
+            "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-15.pdf",
+            "accessed": "2027-01-02",
+            "kind": "official"
+          }
         }
       ]
     },
@@ -14074,795 +12696,6 @@
             "url": "https://www.meb.gov.tr/meb_iys_dosyalar/2026_07/6a6b50c06daf3993652350_MTSK_e-Sinav_Kilavuzu_2026.pdf",
             "accessed": "2026-10-22",
             "kind": "official"
-          }
-        }
-      ]
-    },
-    {
-      "id": "kidem-tavani",
-      "name": "Kıdem tazminatı tavanı",
-      "explain": "İşten ayrılan işçiye her çalışma yılı için ödenen tazminatın yasal üst sınırı",
-      "unit": "1 çalışma yılı için en fazla ödenen tutar (brüt)",
-      "region": null,
-      "source_hint": "ÇSGB kıdem tazminatı tavanı tablosu; her yarıyıl.",
-      "image": {
-        "src": "img/asgari-ucret.svg",
-        "alt": "Cüzdan",
-        "credit": "Original illustration, CC0"
-      },
-      "current": {
-        "date": "2026-07",
-        "price": 73729.87,
-        "status": "verified",
-        "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2026 ... 73.729,87 ₺\".",
-        "source": {
-          "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-          "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-          "accessed": "2026-10-22",
-          "kind": "official"
-        }
-      },
-      "prices": [
-        {
-          "date": "2010-01",
-          "price": 2427.04,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2010 ... 2.427,04 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2010-07",
-          "price": 2517.01,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2010 ... 2.517,01 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2011-01",
-          "price": 2623.23,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2011 ... 2.623,23 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2011-07",
-          "price": 2731.85,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2011 ... 2.731,85 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2012-01",
-          "price": 2917.27,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2012 ... 2.917,27 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2012-07",
-          "price": 3033.98,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2012 ... 3.033,98 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2013-01",
-          "price": 3129.25,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2013 ... 3.129,25 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2013-07",
-          "price": 3254.44,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2013 ... 3.254,44 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2014-01",
-          "price": 3438.22,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2014 ... 3.438,22 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2014-07",
-          "price": 3438.22,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2014 ... 3.438,22 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2015-01",
-          "price": 3541.37,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2015 ... 3.541,37 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2015-07",
-          "price": 3709.98,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2015 ... 3.709,98 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2015-09",
-          "price": 3828.37,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.09.2015 ... 3.828,37 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2016-01",
-          "price": 4092.53,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2016 ... 4.092,53 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2016-07",
-          "price": 4297.21,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2016 ... 4.297,21 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2017-01",
-          "price": 4426.16,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2017 ... 4.426,16 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2017-07",
-          "price": 4732.48,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2017 ... 4.732,48 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2018-01",
-          "price": 5001.76,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2018 ... 5.001,76 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2018-07",
-          "price": 5434.42,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2018 ... 5.434,42 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2019-01",
-          "price": 6017.6,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2019 ... 6.017,60 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2019-07",
-          "price": 6379.86,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2019 ... 6.379,86 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2020-01",
-          "price": 6730.15,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2020 ... 6.730,15 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2020-07",
-          "price": 7117.17,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2020 ... 7.117,17 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2021-01",
-          "price": 7638.96,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2021 ... 7.638,96 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2021-07",
-          "price": 8284.51,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2021 ... 8.284,51 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2022-01",
-          "price": 10848.59,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2022 ... 10.848,59 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2022-07",
-          "price": 15371.4,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2022 ... 15.371,40 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2023-01",
-          "price": 19982.83,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2023 ... 19.982,83 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2023-07",
-          "price": 23489.83,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2023 ... 23.489,83 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2024-01",
-          "price": 35058.58,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2024 ... 35.058,58 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2024-07",
-          "price": 41828.42,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2024 ... 41.828,42 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2025-01",
-          "price": 46655.43,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2025 ... 46.655,43 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2025-07",
-          "price": 53919.68,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2025 ... 53.919,68 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2026-01",
-          "price": 64948.77,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.01.2026 ... 64.948,77 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        },
-        {
-          "date": "2026-07",
-          "price": 73729.87,
-          "status": "verified",
-          "note": "Kıdem tazminatı tavanı: bir çalışma yılı için ödenebilecek en yüksek kıdem tazminatı (en yüksek devlet memuru emekli ikramiyesine bağlı), brüt; Çalışma ve Sosyal Güvenlik Bakanlığı tablosundaki yürürlük dönemi. ÇSGB tablosu: \"01.07.2026 ... 73.729,87 ₺\".",
-          "source": {
-            "title": "ÇSGB: Kıdem tazminatı tavanı, yıllara göre (1980-2026)",
-            "url": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf",
-            "accessed": "2026-10-22",
-            "kind": "official"
-          }
-        }
-      ]
-    },
-    {
-      "id": "tmo-bugday",
-      "name": "Buğday (devletin alım fiyatı)",
-      "unit": "1 kg ekmeklik buğday, devletin (TMO) alım fiyatı",
-      "region": null,
-      "source_hint": "Hasat dönemi alım fiyatı duyuruları (haberler, iki site).",
-      "image": {
-        "src": "img/bugday.svg",
-        "alt": "Buğday başağı çizimi",
-        "credit": "Original illustration, CC0"
-      },
-      "current": {
-        "date": "2026-06",
-        "price": 16.5,
-        "status": "verified",
-        "note": "Devletin (TMO) hasat döneminde açıkladığı ekmeklik buğday alım fiyatı, kilo başına (ton fiyatının binde biri); 2013-2018 \"Anadolu kırmızı sert ekmeklik\", 2021-2023 \"kırmızı/beyaz sert ekmeklik\", 2024'ten beri \"2. grup ekmeklik\" adıyla aynı referans sınıf. 2022 yılı alınmadı (6.050 açıklandı, ay sonunda 6.450'ye çıktı). ton başına 16.500 TL. Haber: \"ekmeklik buğday alım fiyatını ton başına 16 bin 500 TL\". Doğrulama: bigpara.hurriyet.com.tr https://bigpara.hurriyet.com.tr/haberler/genel-haberler/2026-yili-hububat-alim-fiyatlari-belirlendi_ID101988781/ (\"Ekmeklik buğdayda 16.500 TL\").",
-        "source": {
-          "title": "cnbce.com",
-          "url": "https://www.cnbce.com/haberler/tmo-2026-hububat-alim-fiyatlarini-acikladi-h30887",
-          "accessed": "2026-10-22",
-          "kind": "news"
-        }
-      },
-      "prices": [
-        {
-          "date": "2017-07",
-          "price": 0.94,
-          "status": "verified",
-          "note": "Devletin (TMO) hasat döneminde açıkladığı ekmeklik buğday alım fiyatı, kilo başına (ton fiyatının binde biri); 2013-2018 \"Anadolu kırmızı sert ekmeklik\", 2021-2023 \"kırmızı/beyaz sert ekmeklik\", 2024'ten beri \"2. grup ekmeklik\" adıyla aynı referans sınıf. 2022 yılı alınmadı (6.050 açıklandı, ay sonunda 6.450'ye çıktı). ton başına 940 TL. Haber: \"2017 yılı için Anadolu ekmeklik kırmızı sert buğdayın alım fiyatı, ton başına 940 lira olarak belirlenmiştir.\". Doğrulama: cnnturk.com https://www.cnnturk.com/ekonomi/bakan-celik-bugdayin-taban-fiyatini-acikladi-657256 (\"2017 yılı için Anadolu ekmeklik kırmızı sert buğdayın alım fiyatını, ton başına 940 lira olarak açıkladı.\").",
-          "source": {
-            "title": "trthaber.com",
-            "url": "https://www.trthaber.com/haber/ekonomi/bugday-alim-fiyati-aciklandi-324125.html",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2018-05",
-          "price": 1.05,
-          "status": "verified",
-          "note": "Devletin (TMO) hasat döneminde açıkladığı ekmeklik buğday alım fiyatı, kilo başına (ton fiyatının binde biri); 2013-2018 \"Anadolu kırmızı sert ekmeklik\", 2021-2023 \"kırmızı/beyaz sert ekmeklik\", 2024'ten beri \"2. grup ekmeklik\" adıyla aynı referans sınıf. 2022 yılı alınmadı (6.050 açıklandı, ay sonunda 6.450'ye çıktı). ton başına 1.050 TL. Haber: \"Bu sene 1050 lira olacak.\". Doğrulama: dunya.com https://www.dunya.com/kose-yazisi/bugdaya-1050-lira-secim-fiyati/415492 (\"bu sene 1050 liradan alacak\").",
-          "source": {
-            "title": "memurlar.net",
-            "url": "https://www.memurlar.net/haber/748320/ciftcilere-hububat-alim-fiyati-mujdesi.html",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2021-05",
-          "price": 2.25,
-          "status": "verified",
-          "note": "Devletin (TMO) hasat döneminde açıkladığı ekmeklik buğday alım fiyatı, kilo başına (ton fiyatının binde biri); 2013-2018 \"Anadolu kırmızı sert ekmeklik\", 2021-2023 \"kırmızı/beyaz sert ekmeklik\", 2024'ten beri \"2. grup ekmeklik\" adıyla aynı referans sınıf. 2022 yılı alınmadı (6.050 açıklandı, ay sonunda 6.450'ye çıktı). ton başına 2.250 TL. Haber: \"Geçen yıl tonu 1650 olan Kırmızı/Beyaz Sert Ekmeklik Buğday fiyatı bu yıl yüzde 36,4 artırılarak ton başına 2 bin 250 lira olarak belirlendi.\". Doğrulama: ntv.com.tr https://www.ntv.com.tr/ekonomi/hububat-ve-bakliyat-alim-detaylari-belirlendi,ftaMps6KW0OWTm_iUHyt5Q (\"Geçen yıl tonu 1650 olan Kırmızı/Beyaz Sert Ekmeklik Buğday fiyatı bu yıl yüzde 36,4 artırılarak ton başına 2 bin 250 lira olarak belirlendi.\").",
-          "source": {
-            "title": "ekonomim.com",
-            "url": "https://www.ekonomim.com/ekonomik-veriler/tmo-2021-hububat-ve-bakliyat-alim-fiyatlarini-acikladi-haberi-621460",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2023-06",
-          "price": 8.25,
-          "status": "verified",
-          "note": "Devletin (TMO) hasat döneminde açıkladığı ekmeklik buğday alım fiyatı, kilo başına (ton fiyatının binde biri); 2013-2018 \"Anadolu kırmızı sert ekmeklik\", 2021-2023 \"kırmızı/beyaz sert ekmeklik\", 2024'ten beri \"2. grup ekmeklik\" adıyla aynı referans sınıf. 2022 yılı alınmadı (6.050 açıklandı, ay sonunda 6.450'ye çıktı). ton başına 8.250 TL. Haber: \"ekmeklik buğdayda ton başına 8 bin 250 lira\". Doğrulama: ahaber.com.tr https://www.ahaber.com.tr/ekonomi/2023/06/07/bugday-ve-arpa-fiyatlari-2023-arpa-ve-bugday-alim-fiyatlari-ne-kadar-kac-tl-oldu-tmo-1-ton-bugday-taban-fiyati (\"ekmeklik buğdayda ton başına 8 bin 250 lira\").",
-          "source": {
-            "title": "istiklal.com.tr",
-            "url": "https://www.istiklal.com.tr/gundem/bugday-ve-arpa-alim-fiyatlari-belli-oldu-ciftciye-mujde-verildi-765728h",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2024-06",
-          "price": 9.25,
-          "status": "verified",
-          "note": "Devletin (TMO) hasat döneminde açıkladığı ekmeklik buğday alım fiyatı, kilo başına (ton fiyatının binde biri); 2013-2018 \"Anadolu kırmızı sert ekmeklik\", 2021-2023 \"kırmızı/beyaz sert ekmeklik\", 2024'ten beri \"2. grup ekmeklik\" adıyla aynı referans sınıf. 2022 yılı alınmadı (6.050 açıklandı, ay sonunda 6.450'ye çıktı). ton başına 9.250 TL. Haber: \"ekmeklik buğdayda 9 bin 250 lira ve arpada 7 bin 250 lira olarak belirlendiği\". Doğrulama: cnnturk.com https://www.cnnturk.com/ekonomi/hububat-alim-fiyatlari-belli-oldu-2121275 (\"Ekmeklik buğdayda 9.250 TL\").",
-          "source": {
-            "title": "sozcu.com.tr",
-            "url": "https://www.sozcu.com.tr/2024-hububat-alim-fiyatlari-belli-oldu-p55728",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2025-06",
-          "price": 13.5,
-          "status": "verified",
-          "note": "Devletin (TMO) hasat döneminde açıkladığı ekmeklik buğday alım fiyatı, kilo başına (ton fiyatının binde biri); 2013-2018 \"Anadolu kırmızı sert ekmeklik\", 2021-2023 \"kırmızı/beyaz sert ekmeklik\", 2024'ten beri \"2. grup ekmeklik\" adıyla aynı referans sınıf. 2022 yılı alınmadı (6.050 açıklandı, ay sonunda 6.450'ye çıktı). ton başına 13.500 TL. Haber: \"makarnalık buğday ve ekmeklik buğdayda ton başına 13 bin 500 lira\". Doğrulama: politikam.com https://www.politikam.com/2025-hububat-alim-fiyatlari-belli-oldu-hububat-alim-odemeleri-ne-zaman-gerceklestirilecek (\"Ekmeklik Buğday: 13.500 TL\").",
-          "source": {
-            "title": "dha.com.tr",
-            "url": "https://www.dha.com.tr/gundem/2025-yili-hububat-alim-fiyatlari-belli-oldu-2652022",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2026-06",
-          "price": 16.5,
-          "status": "verified",
-          "note": "Devletin (TMO) hasat döneminde açıkladığı ekmeklik buğday alım fiyatı, kilo başına (ton fiyatının binde biri); 2013-2018 \"Anadolu kırmızı sert ekmeklik\", 2021-2023 \"kırmızı/beyaz sert ekmeklik\", 2024'ten beri \"2. grup ekmeklik\" adıyla aynı referans sınıf. 2022 yılı alınmadı (6.050 açıklandı, ay sonunda 6.450'ye çıktı). ton başına 16.500 TL. Haber: \"ekmeklik buğday alım fiyatını ton başına 16 bin 500 TL\". Doğrulama: bigpara.hurriyet.com.tr https://bigpara.hurriyet.com.tr/haberler/genel-haberler/2026-yili-hububat-alim-fiyatlari-belirlendi_ID101988781/ (\"Ekmeklik buğdayda 16.500 TL\").",
-          "source": {
-            "title": "cnbce.com",
-            "url": "https://www.cnbce.com/haberler/tmo-2026-hububat-alim-fiyatlarini-acikladi-h30887",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        }
-      ]
-    },
-    {
-      "id": "findik-alim",
-      "name": "Fındık (devletin alım fiyatı)",
-      "unit": "1 kg kabuklu fındık, devletin alım fiyatı",
-      "region": null,
-      "source_hint": "Hasat dönemi alım fiyatı duyuruları (haberler, iki site).",
-      "image": {
-        "src": "img/findik.svg",
-        "alt": "Fındık çizimi",
-        "credit": "Original illustration, CC0"
-      },
-      "current": {
-        "date": "2026-08",
-        "price": 250,
-        "status": "verified",
-        "note": "Devletin hasat döneminde açıkladığı Levant kalite kabuklu fındık alım fiyatı, kilo başına (Giresun kalitesi biraz daha yüksek). Haber: \"levant kalite için kilogram başına 250 lira\". Doğrulama: cnnturk.com https://www.cnnturk.com/ekonomi/findik-alim-fiyatlari-belli-oldu-tmo-2026-2027-sezonu-fiyatlarini-acikladi-3451152 (\"levant kalite fındık için ise 250 lira alım fiyatı uygulanacak\").",
-        "source": {
-          "title": "ntv.com.tr",
-          "url": "https://www.ntv.com.tr/ntvpara/tmonun-2026-2027-sezonu-findik-alim-fiyati-belli-oldu-1736241",
-          "accessed": "2026-10-22",
-          "kind": "news"
-        }
-      },
-      "prices": [
-        {
-          "date": "2018-10",
-          "price": 14,
-          "status": "verified",
-          "note": "Devletin hasat döneminde açıkladığı Levant kalite kabuklu fındık alım fiyatı, kilo başına (Giresun kalitesi biraz daha yüksek). Haber: \"1. kalite levant fındığın kilosunu 14\". Doğrulama: cnnturk.com https://www.cnnturk.com/ekonomi/tmonun-karari-sonrasi-findik-fiyatlari-yukseldi-883852 (\"levant kalite fındığın kilogramının 14, Giresun kalite fındığın kilogramının ise 14,5 liradan\").",
-          "source": {
-            "title": "takvim.com.tr",
-            "url": "https://www.takvim.com.tr/ekonomi/2018/10/26/son-dakika-findik-fiyatlari-aciklandi-findik-fiyati-kilogrami-ne-kadar-oldu",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2020-07",
-          "price": 22,
-          "status": "verified",
-          "note": "Devletin hasat döneminde açıkladığı Levant kalite kabuklu fındık alım fiyatı, kilo başına (Giresun kalitesi biraz daha yüksek). Haber: \"levant kalite kabuklu için 22 lira olarak belirlediklerini açıkladı\". Doğrulama: cnnturk.com https://www.cnnturk.com/ekonomi/findik-fiyati-ureticileri-sevindirdi-1549879 (\"Giresun kalite fındık 22,5 TL, levant kalite fındığın 22 TL\").",
-          "source": {
-            "title": "capital.com.tr",
-            "url": "https://www.capital.com.tr/haberler/tum-haberler/findik-alim-fiyatlarini-acikladi",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2022-07",
-          "price": 52,
-          "status": "verified",
-          "note": "Devletin hasat döneminde açıkladığı Levant kalite kabuklu fındık alım fiyatı, kilo başına (Giresun kalitesi biraz daha yüksek). Haber: \"Levant kalite için 52 lira\". Doğrulama: bloomberght.com https://www.bloomberght.com/tmo-findik-alim-fiyatlarinin-detayini-acikladi-2311990 (\"Levant kalite için 52,00 TL/Kg\").",
-          "source": {
-            "title": "istiklal.com.tr",
-            "url": "https://www.istiklal.com.tr/ekonomi/findik-alim-fiyatlarinin-detaylari-belli-oldu-704733h",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2024-08",
-          "price": 130,
-          "status": "verified",
-          "note": "Devletin hasat döneminde açıkladığı Levant kalite kabuklu fındık alım fiyatı, kilo başına (Giresun kalitesi biraz daha yüksek). Haber: \"Levant kalite için 130TL/Kg, Giresun kalite için 132TL/Kg\". Doğrulama: milliyet.com.tr https://www.milliyet.com.tr/galeri/tmo-findik-fiyatlari-2024-levant-ve-giresun-findik-alim-fiyati-aciklandi-mi-ne-kadar-oldu-7165305 (\"levant kalite için kilogram başına 130 lira\").",
-          "source": {
-            "title": "posta.com.tr",
-            "url": "https://www.posta.com.tr/ekonomi/findik-alim-fiyati-belirlendi-2736220",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2025-08",
-          "price": 195,
-          "status": "verified",
-          "note": "Devletin hasat döneminde açıkladığı Levant kalite kabuklu fındık alım fiyatı, kilo başına (Giresun kalitesi biraz daha yüksek). Haber: \"Levant kalite fındık ise 195 TL/Kg\". Doğrulama: bloomberght.com https://www.bloomberght.com/tmo-findik-alim-fiyatini-acikladi-3754237 (\"Levant kalite için 195 TL/Kg\").",
-          "source": {
-            "title": "sozcu.com.tr",
-            "url": "https://www.sozcu.com.tr/son-dakika-findik-alim-fiyati-belli-oldu-p203128",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2026-08",
-          "price": 250,
-          "status": "verified",
-          "note": "Devletin hasat döneminde açıkladığı Levant kalite kabuklu fındık alım fiyatı, kilo başına (Giresun kalitesi biraz daha yüksek). Haber: \"levant kalite için kilogram başına 250 lira\". Doğrulama: cnnturk.com https://www.cnnturk.com/ekonomi/findik-alim-fiyatlari-belli-oldu-tmo-2026-2027-sezonu-fiyatlarini-acikladi-3451152 (\"levant kalite fındık için ise 250 lira alım fiyatı uygulanacak\").",
-          "source": {
-            "title": "ntv.com.tr",
-            "url": "https://www.ntv.com.tr/ntvpara/tmonun-2026-2027-sezonu-findik-alim-fiyati-belli-oldu-1736241",
-            "accessed": "2026-10-22",
-            "kind": "news"
-          }
-        }
-      ]
-    },
-    {
-      "id": "cig-sut",
-      "name": "Çiğ süt (çiftçinin satış fiyatı)",
-      "unit": "1 litre çiğ inek sütü (Ulusal Süt Konseyi tavsiye fiyatı)",
-      "region": null,
-      "source_hint": "Ulusal Süt Konseyi tavsiye fiyatı duyuruları (haberler, iki site).",
-      "image": {
-        "src": "img/sut.svg",
-        "alt": "Süt güğümü çizimi",
-        "credit": "Original illustration, CC0"
-      },
-      "current": {
-        "date": "2026-05",
-        "price": 24.3,
-        "status": "verified",
-        "note": "Ulusal Süt Konseyi (USK) soğutulmuş çiğ inek sütü tavsiye satış fiyatı, litre başına, %3,6 yağ ve %3,2 protein; çiğ süt destek primi hariç (2022 sonundan beri \"üreticinin eline net\" diye açıklanıyor), soğutma ve nakliye ayrı. Tarih fiyatın geçerli olduğu ay. 24,30 TL/litre. Haber: \"1 Mayıs 2026 tarihinden itibaren geçerli olmak üzere ... 24,30 TL (önceki 22,22 TL)\". Doğrulama: haberturk.com https://www.haberturk.com/usk-cig-sut-satis-fiyatini-acikladi-3881511-ekonomi (\"24,30 TL olarak belirlendi ... 1 Mayıs 2026 tarihinden itibaren geçerli; 22,22 TL'den\").",
-        "source": {
-          "title": "bloomberght.com",
-          "url": "https://www.bloomberght.com/usk-cig-sut-tavsiye-satis-fiyatini-2-08-tl-artirdi-3776367",
-          "accessed": "2026-10-26",
-          "kind": "news"
-        }
-      },
-      "prices": [
-        {
-          "date": "2021-01",
-          "price": 2.8,
-          "status": "verified",
-          "note": "Ulusal Süt Konseyi (USK) soğutulmuş çiğ inek sütü tavsiye satış fiyatı, litre başına, %3,6 yağ ve %3,2 protein; çiğ süt destek primi hariç (2022 sonundan beri \"üreticinin eline net\" diye açıklanıyor), soğutma ve nakliye ayrı. Tarih fiyatın geçerli olduğu ay. 2,80 TL/litre. Haber: \"1 Ocak 2021-30 Nisan 2021 tarihlerini kapsamak üzere litre başına 2,8 lira olarak belirlendiği\". Doğrulama: ntv.com.tr https://www.ntv.com.tr/ekonomi/bakan-pakdemirli-cig-sut-tavsiye-fiyatina-litre-basina-30-kurus-destek-verilecek,1nHvLAQCCkqtDgP4fdsEYA (\"Ulusal Süt Konseyi 2021 Ocak - Nisan ayları için geçerli çiğ süt tavsiye satış fiyatını 2,80 lira/litre olarak açıklamıştır.\").",
-          "source": {
-            "title": "ekonomist.com.tr",
-            "url": "https://www.ekonomist.com.tr/gida/ulusal-sut-konseyi-cig-sut-tavsiye-fiyatini-belirledi.html",
-            "accessed": "2026-10-26",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2021-12",
-          "price": 4.7,
-          "status": "verified",
-          "note": "Ulusal Süt Konseyi (USK) soğutulmuş çiğ inek sütü tavsiye satış fiyatı, litre başına, %3,6 yağ ve %3,2 protein; çiğ süt destek primi hariç (2022 sonundan beri \"üreticinin eline net\" diye açıklanıyor), soğutma ve nakliye ayrı. Tarih fiyatın geçerli olduğu ay. 4,70 TL/litre. Haber: \"8 Aralık 2021 tarihinden geçerli olmak üzere ... 4,70 lira olarak belirlenmiştir\". Doğrulama: ntv.com.tr https://www.ntv.com.tr/ekonomi/cig-sut-tavsiye-satis-litre-fiyati-4-lira-70-kurus-oldu,mPYxgmzFtUq0CTLHsdC2rg (\"8 Aralık 2021 tarihinden geçerli olmak üzere; soğutulmuş çiğ süt tavsiye satış litre fiyatı (çiğ süt destek primi hariç) 4,70 lira olarak belirlenmiştir.\").",
-          "source": {
-            "title": "haberturk.com",
-            "url": "https://www.haberturk.com/ulusal-sut-konseyi-cig-sut-fiyatlari-belli-oldu-iste-cig-sut-fiyati-2021-3268995-ekonomi",
-            "accessed": "2026-10-26",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2022-04",
-          "price": 5.7,
-          "status": "verified",
-          "note": "Ulusal Süt Konseyi (USK) soğutulmuş çiğ inek sütü tavsiye satış fiyatı, litre başına, %3,6 yağ ve %3,2 protein; çiğ süt destek primi hariç (2022 sonundan beri \"üreticinin eline net\" diye açıklanıyor), soğutma ve nakliye ayrı. Tarih fiyatın geçerli olduğu ay. 5,70 TL/litre. Haber: \"soğutulmuş çiğ süt tavsiye satış fiyatı (çiğ süt destek primi hariç) 5,70 TL/Litre (1 Nisan 2022 tarihinden itibaren)\". Doğrulama: cumhuriyet.com.tr https://www.cumhuriyet.com.tr/ekonomi/cig-sute-yuzde-21-zam-geldi-1917208 (\"1 Nisan 2022 tarihinden itibaren ... 5,70 TL/Litre olarak oy çokluğu ile belirlenmiştir\").",
-          "source": {
-            "title": "bloomberght.com",
-            "url": "https://www.bloomberght.com/usk-cig-sut-tavsiye-fiyatini-acikladi-2301982",
-            "accessed": "2026-10-26",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2022-10",
-          "price": 8.5,
-          "status": "verified",
-          "note": "Ulusal Süt Konseyi (USK) soğutulmuş çiğ inek sütü tavsiye satış fiyatı, litre başına, %3,6 yağ ve %3,2 protein; çiğ süt destek primi hariç (2022 sonundan beri \"üreticinin eline net\" diye açıklanıyor), soğutma ve nakliye ayrı. Tarih fiyatın geçerli olduğu ay. 8,50 TL/litre. Haber: \"14 Ekim 2022 tarihinden geçerli olmak üzere ... üreticinin eline litre başına net 8,5 lira geçecek şekilde belirlenmesine\". Doğrulama: cnnturk.com https://www.cnnturk.com/ekonomi/cig-sut-fiyati-2022-son-dakika-cig-sut-fiyatlari-ne-kadar-kac-para-oldu (\"14 Ekim 2022 tarihinden itibaren geçerli olmak üzere ... üreticinin eline net 8,50 TL geçecek şekilde belirlemiştir.\").",
-          "source": {
-            "title": "bloomberght.com",
-            "url": "https://www.bloomberght.com/cig-sute-zam-2316927",
-            "accessed": "2026-10-26",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2024-01",
-          "price": 13.5,
-          "status": "verified",
-          "note": "Ulusal Süt Konseyi (USK) soğutulmuş çiğ inek sütü tavsiye satış fiyatı, litre başına, %3,6 yağ ve %3,2 protein; çiğ süt destek primi hariç (2022 sonundan beri \"üreticinin eline net\" diye açıklanıyor), soğutma ve nakliye ayrı. Tarih fiyatın geçerli olduğu ay. 13,50 TL/litre. Haber: \"22 Ocak 2024'ten itibaren geçerli olmak üzere ... üreticinin eline litre başına net geçecek şekilde (çiğ süt desteği hariç) 13,5 lira olarak belirlenmiştir.\". Doğrulama: politikam.com https://www.politikam.com/cig-sut-tavsiye-fiyatini-belirlendi (\"22 Ocak 2024'ten itibaren geçerli olmak üzere ... (çiğ süt desteği hariç) 13,5 lira\").",
-          "source": {
-            "title": "benguturk.com",
-            "url": "https://www.benguturk.com/ekonomi/usk-cig-sut-tavsiye-fiyatini-ureticinin-eline-135-lira-gececek-sekilde-belirledi-140951h",
-            "accessed": "2026-10-26",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2025-01",
-          "price": 17.15,
-          "status": "verified",
-          "note": "Ulusal Süt Konseyi (USK) soğutulmuş çiğ inek sütü tavsiye satış fiyatı, litre başına, %3,6 yağ ve %3,2 protein; çiğ süt destek primi hariç (2022 sonundan beri \"üreticinin eline net\" diye açıklanıyor), soğutma ve nakliye ayrı. Tarih fiyatın geçerli olduğu ay. 17,15 TL/litre. Haber: \"1 Ocak 2025'ten itibaren geçerli olmak üzere üreticinin eline litre başına net 17,15 lira geçecek şekilde\". Doğrulama: bloomberght.com https://www.bloomberght.com/cig-sut-fiyati-yuzde-17-artirildi-3737228 (\"Çiğ sütte tavsiye fiyat yüzde 17,1 artırılarak 14,65 liradan 17,15 liraya çıkarıldı. Yeni fiyat 1 Ocak 2025 tarihinden itibaren geçerli olacak.\").",
-          "source": {
-            "title": "aa.com.tr",
-            "url": "https://www.aa.com.tr/tr/ekonomi/usk-cig-sut-tavsiye-fiyatini-ureticinin-eline-17-15-lira-gececek-sekilde-belirledi/3427066",
-            "accessed": "2026-10-26",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2025-10",
-          "price": 19.6,
-          "status": "verified",
-          "note": "Ulusal Süt Konseyi (USK) soğutulmuş çiğ inek sütü tavsiye satış fiyatı, litre başına, %3,6 yağ ve %3,2 protein; çiğ süt destek primi hariç (2022 sonundan beri \"üreticinin eline net\" diye açıklanıyor), soğutma ve nakliye ayrı. Tarih fiyatın geçerli olduğu ay. 19,60 TL/litre. Haber: \"1 Ekim 2025 tarihinden itibaren geçerli olmak üzere ... 19,60 TL olarak oy birliği ile belirlenmiştir.\". Doğrulama: karar.com https://www.karar.com/ekonomi-haberleri/cig-sut-fiyatlarina-zam-geldi-1-ekimden-itibaren-gecerli-olacak-1992420 (\"1 Ekim 2025 tarihinden itibaren geçerli olmak üzere ... 19,60 TL olarak oy birliği ile belirlenmiştir.\").",
-          "source": {
-            "title": "bloomberght.com",
-            "url": "https://www.bloomberght.com/usk-cig-sut-tavsiye-satis-fiyatini-1-25-tl-artirdi-3757320",
-            "accessed": "2026-10-26",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2026-01",
-          "price": 22.22,
-          "status": "verified",
-          "note": "Ulusal Süt Konseyi (USK) soğutulmuş çiğ inek sütü tavsiye satış fiyatı, litre başına, %3,6 yağ ve %3,2 protein; çiğ süt destek primi hariç (2022 sonundan beri \"üreticinin eline net\" diye açıklanıyor), soğutma ve nakliye ayrı. Tarih fiyatın geçerli olduğu ay. 22,22 TL/litre. Haber: \"üreticinin eline litre başına net 22,22 lira geçecek şekilde belirlendi ... 22 Ocak'tan itibaren geçerli\". Doğrulama: ekonomim.com https://www.ekonomim.com/ekonomi/cig-sutun-yeni-fiyati-belli-oldu-yuzde-1336-zam-yapildi-haberi-867255 (\"22 Ocak 2026 tarihinden itibaren geçerli olmak üzere, ... 22,22 TL olarak belirlendi.\").",
-          "source": {
-            "title": "cnbce.com",
-            "url": "https://www.cnbce.com/haberler/usk-cig-sut-satis-fiyatini-acikladi-h22639",
-            "accessed": "2026-10-26",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2026-05",
-          "price": 24.3,
-          "status": "verified",
-          "note": "Ulusal Süt Konseyi (USK) soğutulmuş çiğ inek sütü tavsiye satış fiyatı, litre başına, %3,6 yağ ve %3,2 protein; çiğ süt destek primi hariç (2022 sonundan beri \"üreticinin eline net\" diye açıklanıyor), soğutma ve nakliye ayrı. Tarih fiyatın geçerli olduğu ay. 24,30 TL/litre. Haber: \"1 Mayıs 2026 tarihinden itibaren geçerli olmak üzere ... 24,30 TL (önceki 22,22 TL)\". Doğrulama: haberturk.com https://www.haberturk.com/usk-cig-sut-satis-fiyatini-acikladi-3881511-ekonomi (\"24,30 TL olarak belirlendi ... 1 Mayıs 2026 tarihinden itibaren geçerli; 22,22 TL'den\").",
-          "source": {
-            "title": "bloomberght.com",
-            "url": "https://www.bloomberght.com/usk-cig-sut-tavsiye-satis-fiyatini-2-08-tl-artirdi-3776367",
-            "accessed": "2026-10-26",
-            "kind": "news"
           }
         }
       ]
@@ -15074,250 +12907,6 @@
       ]
     },
     {
-      "id": "ankara-ulasim",
-      "name": "Ankara toplu taşıma bileti",
-      "unit": "1 biniş, tam bilet (EGO otobüs, metro, Ankaray)",
-      "region": "Ankara",
-      "source_hint": "Ankara UKOME kararıyla belirlenen tam biniş ücreti (2019'dan beri Ankarakart ile tek biniş); haber kaynaklı, her değer için iki ayrı haber sitesi. Tarih zammın ayıdır. 2010-2013 ve 2015-2016 değerleri için iki bağımsız kaynak bulunamadı.",
-      "image": {
-        "src": "img/otobus.svg",
-        "alt": "Şehir otobüsü çizimi",
-        "credit": "Original illustration, CC0"
-      },
-      "current": {
-        "date": "2026-08",
-        "price": 40,
-        "status": "verified",
-        "note": "Ankara EGO otobüs, metro ve Ankaray tam biniş ücreti. \"tam bilet 35 liradan 40 liraya\"; \"Artış, 23 Ağustos'tan itibaren uygulanacaktır.\" (2026). Doğrulama: gzt.com https://www.gzt.com/gundem/ankara-toplu-tasima-ucretleri-zamlandi-ankara-ego-bilet-fiyatlari-2026-ankara-ogrenci-ego-kac-tl-ankara-otobus-ucretleri-ne-kadar-oldu-tam-ve-ogrenci-tarifesi-4251323 (\"Tam bilet: 35 TL → 40 TL\").",
-        "source": {
-          "title": "Dünya, Ankara'da toplu taşıma ücretlerine zam (14.08.2026)",
-          "url": "https://www.dunya.com/gundem/ankarada-toplu-tasima-ucretlerine-zam-haberi-836251",
-          "accessed": "2026-11-05",
-          "kind": "news"
-        }
-      },
-      "prices": [
-        {
-          "date": "2014-06",
-          "price": 2,
-          "status": "verified",
-          "note": "Ankara EGO otobüs, metro ve Ankaray tam biniş ücreti. \"1,75 TL olan tam biniş 2 TL’ye\"; yeni tarife 15 Haziran 2014 Pazar gününden itibaren. Doğrulama: bigpara.hurriyet.com.tr https://bigpara.hurriyet.com.tr/haberler/genel-haberler/ankarada-ulasima-zam_ID939990/ (\"EGO otobüsleri, Metro ve Ankara'da 1,75 TL olan tam biniş 2 TL'ye\").",
-          "source": {
-            "title": "Timeturk, Ankara'da zam yaptı (13.06.2014)",
-            "url": "https://www.timeturk.com/tr/2014/06/13/ankara-da-zam-yapti.html",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2017-01",
-          "price": 2.5,
-          "status": "verified",
-          "note": "Ankara EGO otobüs, metro ve Ankaray tam biniş ücreti. \"EGO-Metro ve Ankaray'da, tam bilet 2 lira 35 kuruştan 2,5 liraya\"; 15 Ocak 2017 Pazar gününden itibaren. Doğrulama: gazetevatan.com https://www.gazetevatan.com/gundem/baskentte-toplu-tasima-ucretlerine-yuzde-6-3-zam-1025852 (\"EGO-Metro-Ankaray tam 2,35 TL'den 2,50 TL'ye\").",
-          "source": {
-            "title": "A Haber, Ankara'da toplu taşıma ücretlerine zam (06.01.2017)",
-            "url": "https://www.ahaber.com.tr/Ekonomi/2017/01/06/ankarada-toplu-tasima-ucretlerine-zam",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2019-09",
-          "price": 3.25,
-          "status": "verified",
-          "note": "Ankara EGO otobüs, metro ve Ankaray tam biniş ücreti. \"2,5 lira olan Ankarakart ile bir biniş ücretinin 3 lira 25 kuruşa yükseltildiği bildirildi.\"; 2 Eylül 2019 Pazartesi 06.00'dan itibaren. Doğrulama: ntv.com.tr https://www.ntv.com.tr/turkiye/baskentte-toplu-tasimaya-zam,dTCjfp1bqkabAKsru_bwuQ (\"bir binişlik Ankarakart ücreti 2,5 liradan 3,25 liraya\").",
-          "source": {
-            "title": "Yeni Akit, Başkent'te toplu taşımaya zam (31.08.2019)",
-            "url": "https://www.yeniakit.com.tr/haber/baskentte-toplu-tasimaya-zam--909210.html",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2022-01",
-          "price": 4.5,
-          "status": "verified",
-          "note": "Ankara EGO otobüs, metro ve Ankaray tam biniş ücreti. \"3,25 lira olan Ankarakart tam biniş ücreti 4,5 lira\"; 5 Ocak 2022'den itibaren. Doğrulama: iscihaber.net https://www.iscihaber.net/gundem/baskentte-toplu-tasimaya-zam/23927 (\"3,25 lira olan Ankarakart tam biniş ücreti 4,5 lira\").",
-          "source": {
-            "title": "Yeni Akit, Ankara'da tam biniş ücreti 4,5 lira oldu (31.12.2021)",
-            "url": "https://www.yeniakit.com.tr/haber/ankarada-toplu-tasima-ucretleri-ne-kadar-oldu-ankarakart-tam-binis-ucreti-ne-kadar-1612670.html",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2022-03",
-          "price": 6.5,
-          "status": "verified",
-          "note": "Ankara EGO otobüs, metro ve Ankaray tam biniş ücreti. \"tam bilet ücreti 4,5 liradan 6,5, öğrenci biniş ücreti de 2,5 liradan 3,5 liraya yükseldi\"; 15 Mart 2022'den itibaren. Doğrulama: trthaber.com https://www.trthaber.com/haber/turkiye/ankarada-toplu-tasima-ucretleri-artti-662936.html (\"tam biniş ücreti 4,5 liradan 6,5\").",
-          "source": {
-            "title": "NTV, Başkentte toplu taşıma ücretine zam (11.03.2022)",
-            "url": "https://www.ntv.com.tr/turkiye/baskentte-toplu-tasima-ucretine-zam-ankara-ego-fiyatlari-2022,ybHhjO1kfEmXyz8uHWjokg",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2023-07",
-          "price": 15,
-          "status": "verified",
-          "note": "Ankara EGO otobüs, metro ve Ankaray tam biniş ücreti. \"tam bilet fiyatı 9.5 TL’den 15 TL’ye\"; 24 Temmuz 2023 Pazartesi tarihi itibariyle. Doğrulama: diken.com.tr https://www.diken.com.tr/?p=1345182 (\"tam bilet 9,5’dan 15 liraya\").",
-          "source": {
-            "title": "NTV, Ankara'da toplu taşımaya zam (18.07.2023)",
-            "url": "https://www.ntv.com.tr/turkiye/ankarada-toplu-tasimaya-zam,FlzP-SZMgki0lSQuPuw9Pg",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2024-08",
-          "price": 21,
-          "status": "verified",
-          "note": "Ankara EGO otobüs, metro ve Ankaray tam biniş ücreti. \"tam biniş ücreti 15 liradan 21 liraya\"; 1 Ağustos 2024'ten itibaren. Doğrulama: ekonomim.com https://www.ekonomim.com/ekonomi/ankarada-toplu-ulasima-yuzde-40-zam-haberi-756606 (\"tam biniş ücreti 15 liradan 21 liraya\").",
-          "source": {
-            "title": "Dünya, Ankara'da toplu ulaşıma zam (24.07.2024)",
-            "url": "https://www.dunya.com/ekonomi/son-dakika-ankarada-toplu-ulasima-zam-yeni-tarife-belli-oldu-haberi-738103",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2025-02",
-          "price": 26,
-          "status": "verified",
-          "note": "Ankara EGO otobüs, metro ve Ankaray tam biniş ücreti. \"Tam bilet 26 lira, öğrenci bileti 13 lira oldu.\"; \"16 Şubat’tan itibaren\". Doğrulama: posta.com.tr https://www.posta.com.tr/ekonomi/ankarada-toplu-ulasim-zam-2827382 (\"16 Şubat 2025’ten itibaren tam bilet 26 TL, öğrenci bileti 13 TL\").",
-          "source": {
-            "title": "Diken, Ankara'da ulaşıma zam (13.02.2025)",
-            "url": "https://www.diken.com.tr/?p=1536345",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2026-08",
-          "price": 40,
-          "status": "verified",
-          "note": "Ankara EGO otobüs, metro ve Ankaray tam biniş ücreti. \"tam bilet 35 liradan 40 liraya\"; \"Artış, 23 Ağustos'tan itibaren uygulanacaktır.\" (2026). Doğrulama: gzt.com https://www.gzt.com/gundem/ankara-toplu-tasima-ucretleri-zamlandi-ankara-ego-bilet-fiyatlari-2026-ankara-ogrenci-ego-kac-tl-ankara-otobus-ucretleri-ne-kadar-oldu-tam-ve-ogrenci-tarifesi-4251323 (\"Tam bilet: 35 TL → 40 TL\").",
-          "source": {
-            "title": "Dünya, Ankara'da toplu taşıma ücretlerine zam (14.08.2026)",
-            "url": "https://www.dunya.com/gundem/ankarada-toplu-tasima-ucretlerine-zam-haberi-836251",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        }
-      ]
-    },
-    {
-      "id": "izmir-ulasim",
-      "name": "İzmir toplu taşıma bileti",
-      "unit": "1 biniş, tam bilet (İzmirim Kart; ESHOT otobüs, metro, tramvay)",
-      "region": "İzmir",
-      "source_hint": "İzmir Büyükşehir UKOME/meclis kararıyla belirlenen tam biniş (ilk biniş) ücreti; 90/120 dakika aktarma indirimleri ve İZBAN dahil değildir. Haber kaynaklı, her değer için iki ayrı haber sitesi. Tarih zammın ayıdır. 2022-2023 arasında ÜFE'ye bağlı aylık küçük artışlar uygulandığı için yalnızca belirgin basamaklar alındı; 2014-2021 ve 2024-10 (20 TL) değerleri için iki bağımsız kaynak bulunamadı.",
-      "image": {
-        "src": "img/otobus.svg",
-        "alt": "Şehir otobüsü çizimi",
-        "credit": "Original illustration, CC0"
-      },
-      "current": {
-        "date": "2026-04",
-        "price": 35,
-        "status": "verified",
-        "note": "İzmirim Kart ile ESHOT otobüs, metro ve tramvay tam biniş (ilk biniş) ücreti. \"tam biniş ücreti 30 TL’den 35 TL’ye\"; 1 Nisan 2026'dan itibaren. Doğrulama: memurlar.net https://www.memurlar.net/haber/1162026/izmir-de-ulasima-zam-yeni-tarifeler-1-nisan-da-basliyor.html (tam bilet 30 TL'den 35 TL'ye ... yükseldi). Hâlâ geçerli: evrensel.net https://www.evrensel.net/haber/6007486/izmir-de-ulasim-pahali-erisim-sorunlu-ulasimda-zam-halka-milyonlar-sirketlere (01.11.2026, \"ESHOT, metro ve tramvayda tam biniş ücreti 30 TL’den 35 TL’ye yükseldi\"). İZBAN ayrı raylı tarifedir (40 TL), kapsam dışı.",
-        "source": {
-          "title": "Karar, İzmir'de toplu ulaşıma zam (14.03.2026)",
-          "url": "https://www.karar.com/sehir-haberleri/izmirde-toplu-ulasima-zam-3-2035863",
-          "accessed": "2026-11-05",
-          "kind": "news"
-        }
-      },
-      "prices": [
-        {
-          "date": "2022-01",
-          "price": 4.7,
-          "status": "verified",
-          "note": "İzmirim Kart ile ESHOT otobüs, metro ve tramvay tam biniş (ilk biniş) ücreti. \"3,46 TL olan tam biniş ücreti, 4,70 TL’ye çıkarıldı\"; 1 Ocak 2022 Cumartesi gününden itibaren. Doğrulama: memurlar.net https://www.memurlar.net/haber/1008288/izmir-de-ulasima-zam-iste-yeni-tarifeler.html (3,46 TL olan tam biniş ücreti 4,70 TL'ye çıkarıldı).",
-          "source": {
-            "title": "Sözcü, İzmir'de 2022'de uygulanacak toplu ulaşım zammı açıklandı (30.12.2021)",
-            "url": "https://www.sozcu.com.tr/izmirde-2022de-uygulanacak-toplu-ulasim-zammi-aciklandi-wp6858329",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2022-03",
-          "price": 6.5,
-          "status": "verified",
-          "note": "İzmirim Kart ile ESHOT otobüs, metro ve tramvay tam biniş (ilk biniş) ücreti. \"4,7 lira olan tam biniş ücreti, yüzde 38 artışla 6,5 liraya çıkarıldı\"; 20 Mart 2022 Pazar gününden itibaren. Doğrulama: istiklal.com.tr https://www.istiklal.com.tr/ekonomi/izmirde-ulasima-zam-677356h (4.70 TL olan toplu ulaşım araçlarına birinci biniş fiyatı, 20 Mart'tan itibaren 6.5 TL olacak).",
-          "source": {
-            "title": "Bloomberg HT, İzmir'de toplu ulaşıma zam (17.03.2022)",
-            "url": "https://www.bloomberght.com/izmir-de-toplu-ulasima-zam-2301861",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2023-08",
-          "price": 13,
-          "status": "verified",
-          "note": "İzmirim Kart ile ESHOT otobüs, metro ve tramvay tam biniş (ilk biniş) ücreti. \"8,78 lira olan tam ilk biniş, 13 liraya yükseldi\"; yeni tarife 1 Ağustos 2023'ten itibaren. Doğrulama: turkgun.com https://www.turkgun.com/ekonomi/izmirde-toplu-ulasima-zam/215490 (8,78 TL olan tam ilk biniş ücreti 13 TL'ye yükseldi. ... Yeni tarife 1 Ağustos'tan itibaren geçerli olacak).",
-          "source": {
-            "title": "İstiklal, İzmir'de toplu taşımaya yüzde 48 zam geldi (31.07.2023)",
-            "url": "https://www.istiklal.com.tr/gundem/izmirde-toplu-tasimaya-yuzde-48-zam-geldi-779356h",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2024-06",
-          "price": 17.5,
-          "status": "verified",
-          "note": "İzmirim Kart ile ESHOT otobüs, metro ve tramvay tam biniş (ilk biniş) ücreti. \"tam biniş ücreti bugün itibariyle 17,5 TL’ye çıkarken\"; 24 Haziran 2024 Pazartesi gününden itibaren. Doğrulama: istiklal.com.tr https://www.istiklal.com.tr/gundem/o-buyuksehirde-toplu-ulasim-ucretlerine-zam-839902h (24 Haziran Pazartesi gününden itibaren geçerli olacak tarifeye göre tam biniş ücreti 17,5 TL oldu).",
-          "source": {
-            "title": "Milli Gazete, İzmir'de toplu ulaşıma zam geldi (24.06.2024)",
-            "url": "https://www.milligazete.com.tr/izmirde-toplu-ulasima-zam-geldi-yeni-ucret-tarifesi-belli-oldu/amp",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2025-04",
-          "price": 25,
-          "status": "verified",
-          "note": "İzmirim Kart ile ESHOT otobüs, metro ve tramvay tam biniş (ilk biniş) ücreti. \"İzmirim Kart ile tam biniş ücreti 25 TL’ye çıkarken\"; 12 Nisan 2025 Cumartesi gününden itibaren. Doğrulama: habergazetesi.com.tr https://www.habergazetesi.com.tr/toplu-ulasim-ucretlerine-zam-geldi/amp (İzmirim Kart ile tam biniş ücreti 25 liraya yükselirken).",
-          "source": {
-            "title": "Ekonomim, İzmir'de toplu ulaşıma zam: Tam biniş ücreti 25 TL oldu (Nisan 2025)",
-            "url": "https://www.ekonomim.com/ekonomi/izmirde-toplu-ulasima-zam-tam-binis-ucreti-25-tl-oldu-haberi-811638",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2025-09",
-          "price": 30,
-          "status": "verified",
-          "note": "İzmirim Kart ile ESHOT otobüs, metro ve tramvay tam biniş (ilk biniş) ücreti. \"tam biniş ücreti 25 liradan 30 liraya yükseldi\"; \"1 Eylül’den itibaren\" (meclis kararı Ağustos 2025). Doğrulama: iscihaber.net https://www.iscihaber.net/izmir/izmirde-toplu-ulasima-zam-yeni-ucretler-ne-kadar-olacak/175575 (şehir içi ulaşımda tam biniş ücreti 25 TL’den 30 TL’ye çıkarıldı).",
-          "source": {
-            "title": "Karar, İzmir’de toplu ulaşıma zam (Ağustos 2025)",
-            "url": "https://www.karar.com/guncel-haberler/izmirde-toplu-ulasima-zam-2-1983954",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        },
-        {
-          "date": "2026-04",
-          "price": 35,
-          "status": "verified",
-          "note": "İzmirim Kart ile ESHOT otobüs, metro ve tramvay tam biniş (ilk biniş) ücreti. \"tam biniş ücreti 30 TL’den 35 TL’ye\"; 1 Nisan 2026'dan itibaren. Doğrulama: memurlar.net https://www.memurlar.net/haber/1162026/izmir-de-ulasima-zam-yeni-tarifeler-1-nisan-da-basliyor.html (tam bilet 30 TL'den 35 TL'ye ... yükseldi). Hâlâ geçerli: evrensel.net https://www.evrensel.net/haber/6007486/izmir-de-ulasim-pahali-erisim-sorunlu-ulasimda-zam-halka-milyonlar-sirketlere (01.11.2026, \"ESHOT, metro ve tramvayda tam biniş ücreti 30 TL’den 35 TL’ye yükseldi\"). İZBAN ayrı raylı tarifedir (40 TL), kapsam dışı.",
-          "source": {
-            "title": "Karar, İzmir'de toplu ulaşıma zam (14.03.2026)",
-            "url": "https://www.karar.com/sehir-haberleri/izmirde-toplu-ulasima-zam-3-2035863",
-            "accessed": "2026-11-05",
-            "kind": "news"
-          }
-        }
-      ]
-    },
-    {
       "id": "yemek-karti",
       "name": "Yemek kartı (günlük vergisiz tutar)",
       "explain": "İşverenin yemek için vergi kesmeden verebileceği günlük en yüksek tutar",
@@ -15330,15 +12919,15 @@
         "credit": "Original illustration, CC0"
       },
       "current": {
-        "date": "2026-01",
-        "price": 300,
+        "date": "2027-01",
+        "price": 380,
         "status": "verified",
-        "note": "Vergi kesilmeden işverenin çalışana yemek için verebileceği günlük en yüksek tutar, KDV hariç (Gelir Vergisi Kanunu 23/8). Oyunda KDV hariç tutar kullanılır; yemek kartı fişlerinde dolaşan KDV dahil tutar (2025: 264, 2026: 330 TL) değildir. Kaynaktan alıntı: \"vergiden müstesna yemek bedeli 300 TL olarak Gelir Vergisi 332 Seri Nolu Genel Tebliinde\". İkinci kaynak: https://multinet.com.tr/gunluk-yemek-bedeli-istisnasi (\"330 TL (300 TL + %10 KDV)\").",
+        "note": "Vergi kesilmeden verilebilecek günlük en yüksek yemek tutarı, KDV hariç. Tebliğ: \"bir günlük yemek bedeline ilişkin istisna tutarı 380 TL\". KDV dahil 418 TL ayrı bir tutardır.",
         "source": {
-          "title": "muhasebetr.com",
-          "url": "https://www.muhasebetr.com/vergiden-mustesna-yemek-bedeli/",
-          "accessed": "2026-11-18",
-          "kind": "news"
+          "title": "Resmî Gazete 31 Aralık 2026 (5. Mükerrer), Gelir Vergisi Genel Tebliği (Seri No: 337)",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-20.pdf",
+          "accessed": "2027-01-02",
+          "kind": "official"
         }
       },
       "prices": [
@@ -15494,6 +13083,18 @@
           "source": {
             "title": "dunya.com",
             "url": "https://www.dunya.com/ekonomi/resmi-gazetede-yayimlandi-2025-yili-icin-gunluk-yemek-ve-ulasim-bedeli-aciklandi-haberi-758793",
+            "accessed": "2026-11-18",
+            "kind": "news"
+          }
+        },
+        {
+          "date": "2026-01",
+          "price": 300,
+          "status": "verified",
+          "note": "Vergi kesilmeden işverenin çalışana yemek için verebileceği günlük en yüksek tutar, KDV hariç (Gelir Vergisi Kanunu 23/8). Oyunda KDV hariç tutar kullanılır; yemek kartı fişlerinde dolaşan KDV dahil tutar (2025: 264, 2026: 330 TL) değildir. Kaynaktan alıntı: \"vergiden müstesna yemek bedeli 300 TL olarak Gelir Vergisi 332 Seri Nolu Genel Tebliinde\". İkinci kaynak: https://multinet.com.tr/gunluk-yemek-bedeli-istisnasi (\"330 TL (300 TL + %10 KDV)\").",
+          "source": {
+            "title": "muhasebetr.com",
+            "url": "https://www.muhasebetr.com/vergiden-mustesna-yemek-bedeli/",
             "accessed": "2026-11-18",
             "kind": "news"
           }
