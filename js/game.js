@@ -260,7 +260,6 @@ export const COUNT_UNITS = {
   'gram-altin': 'gram altın',
   dolar: 'dolar',
   euro: 'euro',
-  sterlin: 'sterlin',
   benzin: 'litre benzin',
   motorin: 'litre motorin',
   otogaz: 'litre otogaz',
@@ -273,7 +272,6 @@ export const COUNT_UNITS = {
   'gram-gumus': 'gram gümüş',
   bitcoin: 'Bitcoin',
   yks: 'YKS sınav ücreti',
-  yds: 'YDS sınav ücreti',
   dgs: 'DGS sınav ücreti',
   msu: 'MSÜ sınav ücreti',
   'kpss-onlisans': 'KPSS önlisans sınav ücreti',
@@ -288,7 +286,6 @@ export const COUNT_UNITS = {
   airpods: 'AirPods',
   'bedelli-askerlik': 'bedelli askerlik bedeli',
   'kpss-lisans': 'KPSS sınav ücreti',
-  ales: 'ALES sınav ücreti',
   'osmangazi-koprusu': 'Osmangazi Köprüsü geçişi',
   'avrasya-tuneli': 'Avrasya Tüneli geçişi',
   'pasaport-harci': 'pasaport harcı',
@@ -302,37 +299,26 @@ export const COUNT_UNITS = {
   'imei-kayit-harci': 'yurt dışı telefon kaydı',
   'istanbul-ulasim': 'otobüs/metro binişi',
   'istanbul-ogrenci-bileti': 'öğrenci binişi',
-  'ankara-ulasim': 'otobüs/metro binişi',
-  'izmir-ulasim': 'otobüs/metro binişi',
   'kurban-vekalet-bedeli': 'kurban bedeli',
   'arac-muayene-ucreti': 'araç muayenesi',
   'sigara-marlboro': 'paket sigara',
   'aile-cuzdani': 'aile cüzdanı ücreti',
   'milli-piyango-ceyrek': 'çeyrek bilet',
-  'surucu-belgesi-bedeli': 'ehliyet kartı ücreti',
-  'arac-tescil-belgesi': 'ruhsat kartı ücreti',
   'kimlik-karti': 'kimlik kartı ücreti',
-  'noter-asgari-ucret': 'noter işlemi',
   simit: 'simit',
   yumurta: 'yumurta',
   tavuk: 'kilo tavuk',
   'dana-eti': 'kilo dana eti',
-  'mektup-pulu': 'mektup pulu',
   'sinema-ortalama-bilet': 'sinema bileti',
   'fiat-egea-easy': 'Fiat Egea',
   'togg-t10x': 'Togg T10X',
   'okul-servisi': 'aylık okul servisi',
   mtv: 'yıllık araba vergisi',
   'ehliyet-esinav': 'ehliyet yazılı sınavı ücreti',
-  'kidem-tavani': 'kıdem tazminatı tavanı',
   'yemek-karti': 'günlük yemek bedeli',
-  'tmo-bugday': 'kilo buğday (devletin alım fiyatıyla)',
-  'findik-alim': 'kilo kabuklu fındık (devletin alım fiyatıyla)',
-  'cig-sut': 'litre çiğ süt (çiftçinin satış fiyatıyla)',
   'anadolu-otoyolu': 'tek yön İstanbul-Ankara otoyol geçişi',
   'iski-su': 'ton musluk suyu',
   'yurtdisi-cikis-harci': 'yurt dışı çıkış harcı',
-  'basvurma-harci': 'dava harcı',
   'ea-fc-oyun': 'FIFA/EA FC oyunu',
   gta: 'GTA oyunu',
   'kyk-yurt-ucreti': 'aylık yurt ücreti',
@@ -341,10 +327,10 @@ export const COUNT_UNITS = {
 
 // Fees, fines and tolls are paid, not bought: "3 ehliyet harcı ödenebiliyordu".
 export const PAID = new Set([
-  'yks', 'ales', 'yds', 'dgs', 'msu', 'kpss-onlisans', 'osmangazi-koprusu', 'avrasya-tuneli', 'trafik-cezasi', 'alkol-cezasi', 'fitre', 'kopru', 'taksi-acilis', 'ispark-otopark', 'kpss-lisans', 'pasaport-harci', 'ehliyet-harci',
-  'schengen-vize', 'imei-kayit-harci', 'istanbul-ulasim', 'istanbul-ogrenci-bileti', 'ankara-ulasim', 'izmir-ulasim', 'kurban-vekalet-bedeli', 'arac-muayene-ucreti',
-  'noter-asgari-ucret', 'yurtdisi-cikis-harci', 'basvurma-harci', 'bedelli-askerlik', 'kyk-yurt-ucreti',
-  'spotify', 'netflix', 'youtube-premium', 'amazon-prime', 'disney-plus', 'iski-su', 'okul-servisi', 'mtv', 'ehliyet-esinav', 'anadolu-otoyolu', 'aile-cuzdani', 'surucu-belgesi-bedeli', 'arac-tescil-belgesi', 'kimlik-karti',
+  'yks', 'dgs', 'msu', 'kpss-onlisans', 'osmangazi-koprusu', 'avrasya-tuneli', 'trafik-cezasi', 'alkol-cezasi', 'fitre', 'kopru', 'taksi-acilis', 'ispark-otopark', 'kpss-lisans', 'pasaport-harci', 'ehliyet-harci',
+  'schengen-vize', 'imei-kayit-harci', 'istanbul-ulasim', 'istanbul-ogrenci-bileti', 'kurban-vekalet-bedeli', 'arac-muayene-ucreti',
+  'yurtdisi-cikis-harci', 'bedelli-askerlik', 'kyk-yurt-ucreti',
+  'spotify', 'netflix', 'youtube-premium', 'amazon-prime', 'disney-plus', 'iski-su', 'okul-servisi', 'mtv', 'ehliyet-esinav', 'anadolu-otoyolu', 'aile-cuzdani', 'kimlik-karti',
 ]);
 
 // Money people receive (pensions, grants) or a cost-of-living line cannot be "bought" with a wage:
@@ -362,7 +348,7 @@ export const WAGE_SHARE = {
 
 /** Receipt label for the answer: a pension or a wage is an amount, not a price. */
 // Money people receive or a legal limit, not something bought: the receipt says "Tutar".
-const AMOUNTS = new Set(['asgari-ucret', 'kidem-tavani']);
+const AMOUNTS = new Set(['asgari-ucret']);
 
 // True for money people get or a limit (wage, pension, grant), not something they buy.
 export function isAmount(productId) {
@@ -374,13 +360,11 @@ export function actualLabel(productId) {
 }
 
 /** Count word for the purchasing-power line: the product's plain name, else the short unit. */
-// Some fees read better as what they let you do: "13 kez YDS'ye girilebiliyordu",
+// Some fees read better as what they let you do: "13 kez DGS'ye girilebiliyordu",
 // "303 saat park edilebiliyordu". `stem` takes -ebiliyordu / -ebiliyor / -emiyor.
 const ACTIONS = {
   yks: { unit: 'kez', object: "YKS'ye", stem: 'giril' },
-  ales: { unit: 'kez', object: "ALES'e", stem: 'giril' },
   'kpss-lisans': { unit: 'kez', object: "KPSS'ye", stem: 'giril' },
-  yds: { unit: 'kez', object: "YDS'ye", stem: 'giril' },
   dgs: { unit: 'kez', object: "DGS'ye", stem: 'giril' },
   msu: { unit: 'kez', object: "MSÜ sınavına", stem: 'giril' },
   'kpss-onlisans': { unit: 'kez', object: "KPSS'ye", stem: 'giril' },
@@ -724,7 +708,7 @@ export function openerFor(questions, id) {
 export const FOLLOW_UP_IDS = [
   'ekmek', 'simit', 'yumurta', 'tavuk', 'dana-eti', 'cay', 'big-mac', 'benzin', 'dolar', 'gram-altin', 'ceyrek-altin', 'iphone',
   'netflix', 'spotify', 'sigara-marlboro', 'taksi-acilis', 'istanbul-ulasim', 'kopru', 'asgari-ucret',
-  'sinema-ortalama-bilet', 'playstation', 'gta', 'mektup-pulu', 'pasaport-harci', 'fiat-egea-easy',
+  'sinema-ortalama-bilet', 'playstation', 'gta', 'pasaport-harci', 'fiat-egea-easy',
 ];
 
 /**

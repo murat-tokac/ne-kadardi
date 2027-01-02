@@ -157,12 +157,6 @@ export const PRODUCT_POOLS = {
     'Dönüşte bir şey istemiyorlar, o da bir teselli.',
     'Teyze "bize de bir şey getir" dedi, harcı sorunca sustu.',
   ],
-  'basvurma-harci': [
-    'Haklı olsan da önce harcı yatırırsın, sonra dertleşirsin.',
-    'Avukat "önce harcı yatıralım" dedi, dayım kara kara düşündü.',
-    'Komşuyla küsmek bedava, mahkemeye gitmek değil.',
-    'Adliye koridorunda bekleyen herkes birbirine dert anlatır.',
-  ],
   'schengen-vize': [
     'Evrak listesini görünce tatilden vazgeçesim geldi bilader.',
     'Randevu bulan, piyango çıkmış gibi herkese haber verir.',
@@ -186,18 +180,6 @@ export const PRODUCT_POOLS = {
     'Mesai çıkışı test çözen abilere kolay gelsin.',
     'Sınav sabahı kalemin ucu kırılırsa yandın.',
     'Komşu teyze "bizim oğlan da girecek" diye her gün sorar.',
-  ],
-  yds: [
-    'Kelime ezberlerken uyuyakalan çok, ben de dahilim.',
-    'Paragraf sorusu bitmez, sınav süresi biter yeğenim.',
-    'Dayım "biz İngilizceyi filmlerden öğrendik" der.',
-    'Sınav çıkışı herkes "kolaydı" der, kimse inanmaz.',
-  ],
-  sterlin: [
-    'Sterlin deyince annem hâlâ "İngiliz lirası" der.',
-    'Cebine girince insan kendini lord gibi hisseder.',
-    'Londra\'dan dönen kuzen bozukluklarını hediye diye verir.',
-    'Kraliçeli parayı görünce dedem "bu kim?" diye sordu.',
   ],
   'gram-gumus': [
     'Anneannenin vitrinindeki gümüş tepsiler bayramda parlar.',
@@ -343,29 +325,11 @@ export const PRODUCT_POOLS = {
     'Annem "cüzdanı kaybetme, sonra uğraşırsın" diye tembihledi.',
     'Düğünde takılar konuşulur, cüzdanı kimse sormaz.',
   ],
-  'surucu-belgesi-bedeli': [
-    'Fotoğraftaki sen ile aynadaki sen pek anlaşamaz.',
-    'Polis "ehliyet ruhsat" deyince cüzdanda kazı başlar.',
-    'Kâğıt ehliyetin buruşuğuna alışmıştık, bu kart fazla şık.',
-    'Kartı aldın gardaş, şimdi babayı arabaya ikna etmek kaldı.',
-  ],
-  'arac-tescil-belgesi': [
-    'Arabanın nüfus cüzdanı, torpidonun baş tacı.',
-    'Torpidoda peçete, şeker, fatura; ruhsat en dipte.',
-    'Araba senin ama bunu kanıtlayan bu küçük kart.',
-    'Galerici "evrak tamam abi" dedi, biz yine de dönüp baktık.',
-  ],
   'kimlik-karti': [
     'Fotoğrafçı "gülmeyin" dedi, sonuç ortada.',
     'Eski mavi pembe cüzdan gitti, cebe sığan kart geldi.',
     'Banka, kargo, hastane; herkesin ilk istediği kart bu.',
     'Nüfus müdürlüğünde sıra beklerken bütün mahalleyle tanıştık.',
-  ],
-  'noter-asgari-ucret': [
-    '"Aslı gibidir" damgası yiyen fotokopi bir anda ağırlaşır.',
-    'Mühür sesi gelmeden bizim memlekette hiçbir iş bitmez.',
-    'Tek imza için geldik, sıra numarası aldık, çay da içtik.',
-    'Noterden çıkınca insan kendini avukat gibi hisseder.',
   ],
   mtv: [
     'Araba otoparkta yatsa da vergi takvimi yürür, abi.',
@@ -391,18 +355,6 @@ export const PRODUCT_POOLS = {
     'Kantinde tost, otobüste kart: öğrenci bütçesi ay sonuna yetmiyor.',
     'Mezun olup tam bilete geçince herkes birden büyüdüğünü anlıyor.',
   ],
-  'ankara-ulasim': [
-    'Kızılay\'a kadar bakiye yeter mi diye hesap yapan bir ben miyim?',
-    'Ankaray\'da ayakta giden herkes durağı aynı telaşla sayar.',
-    '"Aktarma süresi doldu" uyarısı hep tam inerken gelir.',
-    'Öğrenciyken bilet ucuzdu, şimdi tam bilet yüzüme bakıyor.',
-  ],
-  'izmir-ulasim': [
-    'Konak\'tan Bornova\'ya kart bakiyesi yeter mi diye hesap yapıyorum.',
-    'İzban\'a koşarken kartı okutmayı unutan bir ben değilim herhalde.',
-    'Boyoz parası, vapur parası derken ay sonu yine zor geliyor.',
-    'Aktarma süresi var ama ben hep son dakikada inen oluyorum.',
-  ],
   'osmangazi-koprusu': [
     'Körfezi dolaşmaya gerek kalmadı, ama hesap ayrı tabii.',
     'Manzaraya doyamadan kendini öbür yakada buldun.',
@@ -420,12 +372,6 @@ export const PRODUCT_POOLS = {
     'Bolu Dağı\'nda mola vermeden geçen yolcu değildir.',
     'Arka koltuktan "daha gelmedik mi baba?" sesi hiç eksilmez.',
     'Gişeden geçince radyo açılır, türküler sırayla gelir.',
-  ],
-  'mektup-pulu': [
-    'Pulu dilinle ıslatmadıysan mektup yazmış sayılmazsın.',
-    'Askerdeki oğluna yazan anaların mektubu bu pulla giderdi.',
-    'Postacı amca kapıya gelince bütün sokak pencereye çıkardı.',
-    'Mektubu yazdın, pulu yapıştırdın; şimdi bekle yeğenim.',
   ],
   'iski-su': [
     'Fatura gelince evdeki bütün musluklar elden geçer.',
@@ -450,24 +396,6 @@ export const PRODUCT_POOLS = {
     'İlk yardım sorularında herkes bir anda doktor kesilir.',
     'Kursta "bu soru kesin çıkar" diyen hocaya inanacaksın.',
     'Trafik işaretlerini yolda değil, test kitabında öğrendik.',
-  ],
-  'tmo-bugday': [
-    'Silo önündeki traktör kuyruğunda çay termosu elden ele.',
-    'Nem ölçen cihazın başında köylü derin bir nefes alır.',
-    'Dedem bir avuç buğdayı koklayıp "bu sene iyi" derdi.',
-    'Harmandan sonra kahvede ilk konu hep buğday olur.',
-  ],
-  'findik-alim': [
-    'Fındık zamanı memlekete dönmeyen akrabaya iyi gözle bakılmaz.',
-    'Fındığı yola serip başında bekleyen dayının bakışı başka.',
-    'Patoz sesi gelince bütün köy harman yerine toplanır.',
-    'Dik yamaçta çuval taşımayan, fındığın kıymetini bilmez.',
-  ],
-  'cig-sut': [
-    'Sağım bitmeden süt kamyonu köy meydanında korna çalar.',
-    'Konseyin kararı açıklanınca kahvede okey masası dağılır.',
-    'Evin hanımının ayırdığı süt yoğurt olup komşuya gider.',
-    'Yem parası konuşulurken inekler ahırdan kulak kabartır.',
   ],
   'emekli-en-dusuk-aylik': [
     'Maaş yatar yatmaz torun harçlığı ilk kalem olur.',
@@ -505,12 +433,6 @@ export const PRODUCT_POOLS = {
     'Bayram şekeri babaanneden, harçlık dededen; hesap tamam.',
     'Bayramlaşma bitmeden ikramiye çoktan dağıtılmış.',
   ],
-  'kidem-tavani': [
-    '"İstifa edersem yanar mı?" sorusunun cevabı burada.',
-    'Patronla vedalaşırken en çok konuşulan madde bu.',
-    'Hesap makinesini en çok işten ayrılırken kullanırız.',
-    'Babam "tazminatı almadan çıkma oğlum" diye tembihler.',
-  ],
   'yemek-karti': [
     'Öğle arası kartı okutunca bakiye bir tuhaf eriyor.',
     'Kartta üç kuruş kaldı; simit mi alsam, su mu?',
@@ -534,12 +456,6 @@ export const PRODUCT_POOLS = {
     'Test kitabı alınır, ilk on sayfadan sonrası bembeyaz kalır.',
     'Paragraf soruları çay demlemekten uzun sürer.',
     'Sınav yeri uzak çıktıysa sabah ilk minibüse yetişeceksin.',
-  ],
-  ales: [
-    'Sayısal mantık soruları bizi bizden aldı, hocam.',
-    'Havuzu dolduran musluk soruları yine karşımızda, hocam.',
-    'Sözelde paragraf, sayısalda saç baş.',
-    'Puan geldi, annem "bu iyi mi kötü mü?" diye sordu.',
   ],
   msu: [
     'Kısa saç, düzgün yaka, yedek kalem; hazırız komutanım.',

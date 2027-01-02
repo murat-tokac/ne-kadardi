@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.176.0] - 2027-01-02
+### Changed
+- 2027 fiyatları geldi: asgari ücret, pasaport ve ehliyet harcı, yurt dışı çıkış harcı, telefon kayıt harcı, MTV, araç muayenesi, Boğaz ve Osmangazi köprüleri, plastik poşet, yemek kartı, kimlik kartı ve aile cüzdanı. Vergi ve harçların çoğu doğrudan Resmî Gazete'den okundu.
+### Removed
+- Çoğu kişinin fiyatını bilemeyeceği 14 ürün çıktı: dava açma harcı, noterde en az ücret, ehliyet kartı ve araç ruhsatı kartı ücreti, Ankara ve İzmir toplu taşıma bileti, İngiliz sterlini, ALES ve YDS, mektup pulu, kıdem tazminatı tavanı, çiğ süt, buğday ve fındık alım fiyatı.
+
 ## [0.175.0] - 2026-12-29
 ### Added
 - Önceki soruya geri bakma: yeni sorunun altındaki "← Önceki sorunun cevabı" düğmesi bir önceki fişi yeniden açıyor, "Soruya dön" ile yazdığın tahmin silinmeden soruya dönüyorsun. Geçilen sorudan sonra çıkmıyor, çünkü cevabı zaten kartın üstünde.

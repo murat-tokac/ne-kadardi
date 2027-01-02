@@ -365,7 +365,6 @@ test('the newest value is not compared with itself: it is told once, as today', 
 test('pensions and wages are labelled as an amount, prices as a price', () => {
   assert.equal(actualLabel('emekli-en-dusuk-aylik'), 'Gerçek tutar');
   assert.equal(actualLabel('asgari-ucret'), 'Gerçek tutar');
-  assert.equal(actualLabel('kidem-tavani'), 'Gerçek tutar');
   assert.equal(actualLabel('simit'), 'Gerçek fiyat');
 });
 
@@ -393,8 +392,8 @@ test('openers: one product per slot, each with a real question, oldest first', a
 });
 
 test('exam fees and car parks read as what they let you do', () => {
-  const yds = { productId: 'yds', name: 'YDS', unit: '1 sınav', date: '2010-03', price: 50, current: { price: 1000 } };
-  assert.equal(buildContextLine(yds, wages), "O tarihte 1 asgari ücretle 10 kez YDS'ye girilebiliyordu, bugün 20 kez girilebiliyor.");
+  const dgs = { productId: 'dgs', name: 'DGS', unit: '1 sınav', date: '2010-03', price: 50, current: { price: 1000 } };
+  assert.equal(buildContextLine(dgs, wages), "O tarihte 1 asgari ücretle 10 kez DGS'ye girilebiliyordu, bugün 20 kez girilebiliyor.");
   const park = { productId: 'ispark-otopark', name: 'İSPARK', unit: '1 saat', date: '2010-03', price: 100, current: { price: 30000 } };
   assert.equal(buildContextLine(park, wages), 'O tarihte 1 asgari ücretle 5 saat park edilebiliyordu; bugün 1 asgari ücretle bir saat bile park edilemiyor.');
   const train = { productId: 'yht-bilet', name: 'YHT', unit: '1 bilet', date: '2010-03', price: 100, current: { price: 1000 } };
@@ -1142,7 +1141,7 @@ test('pickFromCategory softly applies excludeProducts, cutoff, seen and picks pr
 
 test('pickFollowUp keeps an everyday product even when only obscure ones are unseen', () => {
   const mk = (productId) => ({ id: `${productId}@2015`, productId, date: '2015', price: 1 });
-  const all = [mk('dolar'), mk('benzin'), mk('noter-asgari-ucret')];
+  const all = [mk('dolar'), mk('benzin'), mk('aile-cuzdani')];
   const pick = followUp(all[0], all, [], () => 0, null, { seen: new Set(['benzin@2015']) });
   assert.equal(pick.productId, 'benzin');
 });
