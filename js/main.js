@@ -29,6 +29,7 @@ import { sessionTendencyLine, advanceColdStreak } from './tendency.js';
 import { startReveal, stopReveal } from './reveal.js';
 import { renderBelt } from './belt.js';
 import { initBadge, openBadge, closeBadge } from './badge-ui.js';
+import { addRoundScore } from './round-summary.js';
 
 const DATA_URL = 'data/prices.json';
 const $ = (id) => document.getElementById(id);
@@ -50,6 +51,10 @@ const state = {
   sessionDirections: [], // this sitting only, free play only: 'under' | 'over' | 'exact'
   coldStreak: { zeros: 0, shown: false }, // this sitting only, free play only
   tendencyShown: false, // this sitting only: the tendency note appears once
+  roundScores: [], // this sitting only: answers since the last round summary (round-summary.js)
+  lastAnswered: null, // the question whose receipt the result screen still holds
+  review: null, // the previous question the open card can look back at ("Önceki sorunun cevabı")
+  reviewing: false, // the result screen is showing that previous receipt, not a fresh one
   factYear: null
 };
 
@@ -246,8 +251,12 @@ function pinArchive(productId, date, fromResult) {
 // avoid asking the dates just shown on the fact card; `excludeId` / `excludeIds` avoid spoiled
 // `product@date` entries on fallback.
 function nextQuestion(productId = null, date = null, { excludeDate = null, excludeDates = null, excludeId = null, excludeIds = null } = {}) {
+  // Coming from a receipt, that receipt is still in the DOM and is exactly the previous question.
+  // After a skip it is not: the skipped answer is already printed on the new card instead.
+  const reviewable = state.lastGameScreen === 'result-screen' ? state.lastAnswered : null;
+  state.reviewing = false;
+  resetResultActions();
   lastScoredQuestion = null; // the same question can come back (fact card, friend link): it must be answerable again
-  $('next-btn').textContent = 'Sonraki soru →';
   stopPrinting();
   state.archiveFromResult = false;
   state.archivePin = null;
@@ -290,6 +299,8 @@ function nextQuestion(productId = null, date = null, { excludeDate = null, exclu
   // The first question appears without a tap, so only later ones sound like a card being dealt.
   if (state.question) sound.play('flip');
   state.question = q;
+  state.review = reviewable && reviewable.id !== q.id ? reviewable : null;
+  $('prev-btn').hidden = !state.review;
   state.recentProducts.push(q.productId);
   if (state.recentProducts.length > 20) state.recentProducts.shift();
   const cat = CATEGORIES.find((c) => c.id === categoryOf(q.productId));
@@ -437,6 +448,10 @@ function onGuess(event) {
   state.wrap.count += 1;
   state.wrap.sum += state.result.score;
   state.recentScores = [...state.recentScores, state.result.score].slice(-RECENT_MAX);
+  const roundStep = addRoundScore(state.roundScores, state.result.score);
+  state.roundScores = roundStep.round;
+  state.result.roundSummary = roundStep.summary;
+  state.lastAnswered = q;
   state.result.badge = sessionBadge({ prevBest, score: state.result.score, playedAfter: state.played, recent: state.recentScores });
   state.sessionDirections.push(state.result.direction);
   const cold = advanceColdStreak(state.coldStreak, state.result.score);
@@ -780,8 +795,44 @@ function renderContext(text, pair) {
   box.replaceChildren(el('span', 'visually-hidden', text), visual);
 }
 
+// A fresh receipt (or a new card) gets the normal buttons back after a look at the previous answer.
+function resetResultActions() {
+  $('next-btn').textContent = 'Sonraki soru →';
+  $('share-btn').hidden = false;
+}
+
+// "Önceki sorunun cevabı": shows the previous receipt again, still in the DOM, without its one-shot animations.
+// It uses show(), not showGameScreen(): the open card stays the game screen, so "Devam et" on the menu
+// and "Soruya dön" both lead back to it with the typed guess and any bought hint untouched.
+function openReview() {
+  if (!state.review) return;
+  state.reviewing = true;
+  $('next-btn').textContent = 'Soruya dön →';
+  // Sharing reads state.question (the open card) and the follow-up would swap the open card for another
+  // question without counting it, so both stay out of the look back.
+  $('share-btn').hidden = true;
+  $('followup-btn').hidden = true;
+  renderTaxDetails(state.review); // nextQuestion closed the previous receipt's tax table
+  $('result-screen').classList.add('revisit');
+  show('result-screen');
+  window.scrollTo(0, 0);
+  $('r-receipt').focus({ preventScroll: true });
+}
+
+function closeReview() {
+  state.reviewing = false;
+  resetResultActions();
+  showGameScreen('question-screen');
+  window.scrollTo(0, 0);
+  // Like a new card: a mouse goes back to the price box, a phone keyboard stays down.
+  if (!matchMedia('(pointer: coarse)').matches) $('guess-input').focus();
+  else rescueFocus({ includeBody: true });
+}
+
 function renderResult(q, r) {
   $('result-screen').classList.remove('revisit');
+  state.reviewing = false;
+  resetResultActions();
   stopCountUp();
   stopScoreRoll();
   $('r-stamp').classList.remove('stamped');
@@ -843,6 +894,8 @@ function renderResult(q, r) {
   }
   $('r-rank').textContent = r.promotion || '';
   $('r-rank').hidden = !r.promotion;
+  $('r-round').textContent = r.roundSummary || '';
+  $('r-round').hidden = !r.roundSummary;
   if ($('r-tip')) {
     $('r-tip').textContent = r.coldTip || '';
     $('r-tip').hidden = !r.coldTip;
@@ -1635,7 +1688,9 @@ async function init() {
     nextQuestion(); // its card sound doubles as the skip sound
     enterCard();
   });
+  $('prev-btn').addEventListener('click', openReview);
   $('next-btn').addEventListener('click', () => {
+    if (state.reviewing) { closeReview(); return; }
     resetShareBtn();
     nextQuestion();
   });

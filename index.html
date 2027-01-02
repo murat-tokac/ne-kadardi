@@ -64,6 +64,7 @@
   <link rel="modulepreload" href="js/touch-tick.js">
   <link rel="modulepreload" href="js/season.js">
   <link rel="modulepreload" href="js/rank.js">
+  <link rel="modulepreload" href="js/round-summary.js">
   <link rel="modulepreload" href="js/belt.js">
   <link rel="modulepreload" href="js/badge-ui.js">
 </head>
@@ -156,6 +157,7 @@
           <button type="button" id="hint-btn" class="hint-btn" hidden>İpucu al (puanın %20 düşer)</button>
           <div id="hint-text" class="hint-slip" role="status" aria-live="polite" hidden></div>
           <button type="button" id="skip-btn" class="skip-btn">Bu soruyu geç <span class="skip-note">(puanın düşmez)</span></button>
+          <button type="button" id="prev-btn" class="skip-btn prev-btn" hidden>← Önceki sorunun cevabı</button>
         </form>
       </div>
     </section>
@@ -190,6 +192,7 @@
           </div>
           <p id="r-rank" class="rank-line" hidden></p>
           <p id="r-friend" class="ytl-note" hidden></p>
+          <p id="r-round" class="rank-line round-line" hidden></p>
           <hr>
           <p id="r-cashier" class="cashier-line"></p>
           <p id="r-tendency" class="session-note" hidden></p>
